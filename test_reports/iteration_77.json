@@ -1,0 +1,30 @@
+{
+  "summary": "Tested removal of the world selection page and the iteration_76 fixes. All requested checks pass. Backend (checked against the public URL): /api/ 200; GET /api/world/public/selection-images 404; PUT /api/admin/world/selection-images 404; POST /api/uploads/world-selection-image 405; /api/offers/active has signup.enabled=false, and the referral text is 'You earn ₹10 in cash winnings when your friend signs up...' with no token wording. Frontend: /choose-world redirects to / and the Home page renders (header, QuickNav below ticker, slider, Recent Winners, game arena). No 'choose your world' or 'Paid Leagues' text. Logging in at /login with no next param lands on /. The 'Winnings ₹0' pill is on one line (16px tall). /admin/world-selection redirects to /. No 'World Selection' text in the admin menu or pages. /admin/free-world, /admin/referrals, /admin/cash-out, /admin/special-challenge and /admin/acquisition all load. The acquisition page filter has 'Home' and no 'World Selection'. /admin/referrals: Signup Bonus card is hidden. The field 'Referral cash winning (₹) paid to the inviter when a friend signs up' is bound to referral_reward_tokens. Setting it to 15 and saving (PUT /api/admin/offers/config 200) made /refer show ₹15. It was set back to 10 (PUT 200); /refer shows ₹10 and the API confirms referrer 10 and signup 0. Code checks: Login.jsx, AuthCallback.jsx and SignupWizard.jsx default to '/'; PrizeLeagueWorld onExit navigates to '/'.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "tests", "issue": "Old test /app/backend/tests/test_world_selection_spacing.py still references the removed world_routes.WorldSelectionImagesInput and _mirror_selection_manifest, so it now fails. Delete it."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Orphan test", "issues": ["frontend/src/components/admin/WorldSelectionImages.test.jsx imports the deleted ./WorldSelectionImages component, so it will fail in jest. Delete it."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_iter77_world_selection_removed.py"],
+  "action_items": [
+    "Minor: delete the old backend test tests/test_world_selection_spacing.py",
+    "Minor: delete the orphan frontend test components/admin/WorldSelectionImages.test.jsx"
+  ],
+  "critical_code_review_comments": [
+    "Only stale tests remain for the removed feature; the production code paths are clean."
+  ],
+  "updated_files": ["/app/backend/tests/test_iter77_world_selection_removed.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None. The referral reward was changed 10→15 and restored to 10 (verified).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "The backend conftest makes pytest target an isolated local backend (127.0.0.1:8002) that wasn't running, so the pytest tests skipped. The same checks were run against the public URL with a standalone script (/tmp/t/api.py). The analytics filter lives inside /admin/acquisition; /admin/analytics/acquisition is not a route. Referral reward input: the label text with following-sibling input on /admin/referrals; save button text 'Save Reward Settings'."
+}

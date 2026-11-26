@@ -235,7 +235,7 @@ async def ensure_generated_instant_config(db, contest: dict, actor_email: str = 
     tiers = _instant_prize_tiers(contest)
     if not contest.get('instant_prize_enabled') or not tiers:
         return {}
-    existing = await db.instant_win_configs.find_one({'contest_id': contest['contest_id']})
+    existing = await db.instant_win_configs.find_one({'contest_id': contest['contest_id']}, {'_id': 0})
     if existing:
         return existing
     count = sum(int(tier['count']) for tier in tiers)
@@ -272,7 +272,7 @@ async def ensure_generated_instant_config(db, contest: dict, actor_email: str = 
         'locked': True,
         'generated': True,
     }
-    await db.instant_win_configs.insert_one(doc)
+    await db.instant_win_configs.insert_one(dict(doc))
     await db.audit_log.insert_one({
         'audit_id': f'aud_{uuid.uuid4().hex[:12]}', 'kind': 'instant_win_generated',
         'admin_email': actor_email, 'contest_id': contest['contest_id'],

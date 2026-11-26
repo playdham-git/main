@@ -877,3 +877,7 @@ Root causes fixed:
 
 ## 2026-06 Dial code auto-pick
 - DialPhoneInput: mobile field locked to country-of-residence dial code (DIAL_CODES in country_policy, /api/countries returns dial). Backend rejects OTP send/register/Google finalize when phone does not match country. Verified via screenshot (GB +44).
+
+## 2026-11 — World selection page removed
+- Removed /choose-world selector, admin World Selection Design page, selection-image APIs/uploads and assets; login/signup/Free World exit now land on Home (/).
+- Referral admin label fixed (₹ cash winning), signup token bonus disabled, Winnings pill no-wrap. Tested: iteration_77 (100%).

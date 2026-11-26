@@ -429,7 +429,7 @@ async def submit_score(inp: SubmitScoreInput, request: Request):
         if integrity['status'] == 'high_risk':
             score_data['quarantined'] = True
             score_data['quarantine_reason'] = 'Automated gameplay integrity review required'
-        await db.game_scores.insert_one(score_data)
+        await db.game_scores.insert_one(dict(score_data))
         if integrity['status'] != 'clear':
             await db.gameplay_integrity_events.insert_one({
                 'event_id': f'gie_{secrets.token_hex(12)}',
