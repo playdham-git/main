@@ -21,6 +21,9 @@ import RequireSuperAdmin from './components/admin/RequireSuperAdmin';
 
 const Stories = lazy(() => import('./pages/Stories'));
 const FAQ = lazy(() => import('./pages/FAQ'));
+const Home = lazy(() => import('./pages/Home'));
+const SpecialChallenge = lazy(() => import('./pages/SpecialChallenge'));
+const SpecialChallengeAdmin = lazy(() => import('./pages/admin/SpecialChallengeAdmin'));
 const Login = lazy(() => import('./pages/Login'));
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const MyAccount = lazy(() => import('./pages/MyAccount'));
@@ -179,7 +182,7 @@ function AppRouter() {
 
         <Route
           path="/"
-          element={<GameArena />}
+          element={<Home />}
         />
 
         <Route
@@ -190,6 +193,11 @@ function AppRouter() {
         <Route
           path="/world"
           element={<PrizeLeagueWorld />}
+        />
+
+        <Route
+          path="/challenge"
+          element={<SpecialChallenge />}
         />
 
         <Route
@@ -475,6 +483,11 @@ function AppRouter() {
         <Route
           path="winnings-payouts"
           element={<WinningsPayoutsAdmin />}
+        />
+
+        <Route
+          path="special-challenge"
+          element={<SpecialChallengeAdmin />}
         />
 
         <Route

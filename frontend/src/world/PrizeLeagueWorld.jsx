@@ -643,13 +643,13 @@ export default function PrizeLeagueWorld() {
         <button
           type="button"
           onClick={() =>
-            navigate('/')
+            navigate('/challenge')
           }
         >
           <Crown size={19} />
 
           <span>
-            FREE GAMES
+            CHALLENGES
           </span>
         </button>
 

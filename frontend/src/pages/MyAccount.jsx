@@ -6,6 +6,7 @@ import SetPasswordCard from '../components/account/SetPasswordCard';
 import { VerifiedReviewerBadge } from '../components/VerifiedReviewerBadge';
 import { useEffect, useState } from 'react';
 import { userAPI, referralAPI, pushAPI } from '../lib/api';
+import WinningsWallet from './WinningsWallet';
 import PhoneOtpModal from '../components/auth/PhoneOtpModal';
 import CashOutCard from '../components/account/CashOutCard';
 import SupportPanel from '../components/account/SupportPanel';
@@ -510,8 +511,9 @@ export default function MyAccount() {
         )}
 
         {active === 'wallet' && (
-          <div data-testid="panel-wallet">
+          <div data-testid="panel-wallet" className="space-y-6">
             <CashOutCard />
+            <WinningsWallet />
           </div>
         )}
 

@@ -16,8 +16,10 @@ import { walletAPI } from '../../lib/api';
 import { tokenCount } from '../../lib/format';
 
 const NAV = [
- { label: 'Free Games', href: '/' },
+ { label: 'Home', href: '/' },
+ { label: 'Free Games', href: '/games' },
  { label: 'Free World', href: '/world' },
+ { label: 'Challenges', href: '/challenge' },
  { label: 'Leaderboard', href: '/games/leaderboard' },
  { label: 'How It Works', href: '/how-it-works' },
  { label: 'Refer & Earn', href: '/refer' },
