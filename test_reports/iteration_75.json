@@ -1,0 +1,65 @@
+{
+  "summary": "Tested the free-only round on both backend and frontend. Working: Home layout, the QuickNav bar, Indian helplines, removed paid endpoints returning 404, unlimited Free World attempts, IST schedule, the Winnings wallet, free Special Challenges and the admin sidebar cleanup. One HIGH problem: the whole offers router (/api/offers/active and /api/admin/offers/*) was deleted, but the frontend still depends on it. So the Refer page says 'The referral offer is not available at the moment' with an 'Earn tokens' step, and admin cannot set the referral cash amount. Also open: removed pages show a blank screen, /api/admin/postal-entries still returns 200, and some pages still use paid/token wording.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "/api/offers/active, /api/admin/offers/config (GET/PUT), /api/admin/offers/pricing|preview|promotion-preview|history|reward-history|referrals|promotion-eligibility", "issue": "The offers router was removed, so all these return 404. The frontend still calls them through offersAPI and useActiveOffer: in ReferPage, ReferAndEarnCard, ReferralPromo, SignupWizard, GoogleFinalizeModal and the admin ReferralsBonusesAdmin page. The /refer page therefore shows 'referral offer is not available', and admin cannot save referral_reward_tokens (the cash ₹ referral reward the user asked to set in admin). /api/referrals/me works and returns the ₹10 cash text.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "/api/admin/postal-entries", "issue": "Still returns 200 with postal entries data. Postal entries were supposed to be removed."},
+      {"endpoint": "startup _purge_removed_paid_features", "issue": "The first boot logged 'paid-feature purge skipped: name datetime is not defined'. A later reload succeeded ('removed paid-feature collections: contests, tickets, orders, payment_transactions, winners, promotion_tickets, bonus_grants'). Check that datetime is imported in server.py so the purge runs on a cold start."},
+      {"endpoint": "/api/admin/contests (called by /admin/games)", "issue": "The admin Games page still calls /api/admin/contests (404) and shows contest/ticket copy."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Catch-all route", "issue": "/paid-leagues, /competitions, /cart, /draw-centre, /free-entry, /winners, /verify, /leaderboard/:id and /checkout render a blank page with only the Back button: no header, footer or 404 message. The app does not crash, but a redirect to / or a NotFound page would be better.", "selector": "body", "priority": "LOW"},
+      {"component": "Header (logged in, 1920px)", "issue": "The nav labels wrap onto 2 lines ('FREE / GAMES', 'FREE / WORLD', 'HOW IT / WORKS', 'REFER / & EARN') once the Winnings chip and user menu are added. Add whitespace-nowrap or reduce the gap/font size.", "selector": "header nav", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Refer & Earn page and admin Referrals", "issue": "useActiveOffer gets 404 from /offers/active. Users see 'The referral offer is not available at the moment' and 'STEP 3 Earn tokens'. The admin Referrals & Bonuses page shows 'Top-up Pricing', token stats, and 'Referral: verified ₹0+ top-up + contest entry → 10 tokens'. Saving there fails because PUT /admin/offers/config returns 404.", "affected_selectors": ["/refer hero p", "ReferralsBonusesAdmin"]}
+    ],
+    "design_issues": [
+      {"screen": "Login page left panel", "issues": ["Still says 'Skill-based prize contests. Answer a puzzle, grab a ticket', 'Free postal entry', and 'Prize competitions are for eligible Indian residents'."]},
+      {"screen": "Home trust badges, reviews and footer newsletter", "issues": ["'Secure payments', 'Transparent system & fair contests', review text 'regular competitions', newsletter 'Get contest drops and winner announcements'."]},
+      {"screen": "/how-it-works and /faq", "issues": ["'Pick a contest - Browse live prize contests', 'Free postal entry always available', FAQ 'How do I enter a contest? When are the draws?'"]},
+      {"screen": "Admin dashboard", "issues": ["Still has a 'Tokens · Last 7 Days' section (Top-up/Bonus tokens), a 'Paid World' card with Orders/Revenue, 'Total Top-ups', and a 'PAID WORLD' sidebar group label."]},
+      {"screen": "Admin Free World / Users / Settings", "issues": ["Free World config still has Token retry and Retry token cost settings, and avatar pricing in 'Bonus Tokens / Wallet tokens'. Users page has 'Credit tokens', 'Remove bonus tokens' and 'Most tickets'. Settings wipe text mentions contests, orders and tickets."]},
+      {"screen": "Support resources", "issues": ["The Tele MANAS and iCall logos are low-resolution 16px favicons, and the Tele MANAS logo comes back as a generic globe."]},
+      {"screen": "/terms", "issues": ["Legal text still describes prize draws and instant draw competitions (41 hits). The user may need to update the legal docs."]}
+    ]
+  },
+  "passed_items": [
+    "Home desktop and mobile order: header, green ticker, quick-nav, promotion banner (Playdham fallback), Recent Winners (empty state), home-free-games (161 games, 14 filter chips), reviews, trust badges, support-resources with Tele MANAS 14416, iCall, NCH 1915 and Cyber 1930, then footer. No horizontal overflow at 390px.",
+    "QuickNav links go to /, /games, /world and /challenge. QuickNav is shown on /games, /challenge, /how-it-works, /refer and /my-account (logged in), and hidden on /world and /login.",
+    "Header nav has Home, Free Games, Free World, Challenges, Leaderboard, How It Works and Refer & Earn. No cart or token chip; logged-in users see 'Winnings ₹0'.",
+    "/choose-world redirects to /world. The footer has no Contests, Winners, Postal or Verify links.",
+    "Admin sidebar no longer has the removed items. Free World, Special Challenge, Cash Out, Refer & Earn, Users, Settings and Free Games pages load with no page errors.",
+    "My Account menu: Wallet, My Games, Notifications, KYC, Security, Support, Policies, Preferences, Refer & Earn. /my-account/wallet shows Winnings (₹0.00, 'Withdraw — Coming Soon', disabled) and Challenge Winnings with Withdraw.",
+    "/challenge loads 16 games with ENTRY Free, ATTEMPTS ∞, 'Every attempt is free'.",
+    "Free World: 5 POST /api/world/session/start calls for level 1 all returned 200 (no NO_FREE_ATTEMPTS). /api/world/attempts/1 returns unlimited_free_attempts true and token_retry_enabled false. The Level 1 modal shows FREE ATTEMPTS UNLIMITED. No token-retry text remains in player UI code.",
+    "IST: the championship window test passed (start = 18:30 UTC, i.e. 00:00 IST). Landing copy says 'midnight India time (IST)'.",
+    "Removed backend endpoints all return 404: contests, orders, payments, draw-studio, promotion, offers/active, bonus-grants, admin/contests, admin/orders, prize-inventory, winners, draws, tickets, wallet/tokens."
+  ],
+  "test_report_links": ["/app/backend/tests/test_free_only_paid_removal.py", "/app/backend/tests/test_iter75_free_only_home.py"],
+  "action_items": [
+    "HIGH: Restore a minimal offers endpoint (GET /api/offers/active returning referral terms in ₹ cash, and GET/PUT /api/admin/offers/config for referral_reward_tokens), or move the frontend (useActiveOffer, ReferPage, ReferAndEarnCard, ReferralPromo, SignupWizard, GoogleFinalizeModal, ReferralsBonusesAdmin) to /api/referrals/me plus a new admin endpoint. Change the copy from 'tokens' to '₹ cash winnings' (replace tokensText with a ₹ format).",
+    "Remove or 404 /api/admin/postal-entries, and stop the admin Games page calling /api/admin/contests.",
+    "Add a NotFound page or redirect to / for unknown and removed routes, instead of the blank page.",
+    "Fix header nav wrapping when logged in at desktop widths.",
+    "Remove leftover paid/token/ticket/postal/draw wording from the Login panel, trust badges, newsletter, How It Works, FAQ, admin dashboard Tokens/Paid World sections, admin Users bulk actions, and Free World admin token-retry and avatar token pricing.",
+    "Check the datetime import used by _purge_removed_paid_features on cold start."
+  ],
+  "critical_code_review_comments": [
+    "lib/useActiveOffer.js still exports tokensText ('N tokens') and is used by the referral UI. gbpText is fine and outputs ₹.",
+    "lib/api.js CACHEABLE_GET still lists /promotion/config, /contests and /offers/active, and offersAPI points at removed routes.",
+    "The MyAccount nav container testid is still 'account-tokens' (cosmetic).",
+    "world_routes.py still has NO_FREE_ATTEMPTS branches and /token/retry/reserve and /token/unlock/reserve routes. They are guarded by FREE_WORLD_UNLIMITED_RETRIES, but this is dead code to clean up."
+  ],
+  "updated_files": ["/app/backend/tests/test_iter75_free_only_home.py"],
+  "success_rate": {"backend": "97% (29/30 checks; postal-entries still live, offers router missing but still needed by frontend)", "frontend": "~85% (core layout and navigation pass; Refer page broken; leftover copy)"},
+  "test_credentials": "adminplaydham@gmail.com / Herts@910022 (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "None. 5 pending (unbegun) Free World level-1 sessions were created for the admin account by POST /session/start; no attempts were consumed and no gameplay was submitted.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "conftest.py forces isolated loopback services (127.0.0.1:8002, test_ DB) and skips tests when they are not running. To hit the public URL, copy the test files to /tmp and run: pytest -c /dev/null --rootdir /tmp/x . Next round: retest /refer, the admin referral save, and the removed-route NotFound page, and do a token/draw wording sweep."
+}

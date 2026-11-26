@@ -265,7 +265,7 @@ export default function GoogleFinalizeModal({ open, onComplete, onSignOut }) {
               By ticking the box you agree to Playdham&apos;s{' '}
               <Link to="/terms" target="_blank" className="text-[#1BD961] underline">Terms &amp; Conditions</Link>,{' '}
               <Link to="/privacy" target="_blank" className="text-[#1BD961] underline">Privacy Policy</Link>, and confirm you&apos;re 18+, {data.country === 'IN' ? 'an Indian resident' : 'the country of residence you selected is correct'},
-              and play responsibly. Prizes are subject to KYC. Free postal entry is always available.
+              and play responsibly. Prizes are subject to KYC. All games are free to play.
             </div>
             <label className="flex items-start gap-3 cursor-pointer select-none py-2">
               <Checkbox data-testid="gf-accept-terms" checked={data.accept_terms} onCheckedChange={(v) => set('accept_terms', !!v)} className="mt-0.5" />

@@ -1,3 +1,13 @@
+## Tokens/draws removal + new Home (2026-11, preview only)
+- Removed permanently: token top-ups (payments/offers), bonus-token grants, Paid World contests, tickets, orders, cart, draws (mega/instant/daily), Draw Studio, Production panel, promotion giveaways, postal entry, winners/hall pages. Backend router files deleted; admin_routes paid endpoints removed; startup migration `purge_paid_world_v1` (system_migrations) drops their collections once. Backups: /root/removed_backup/*.tgz.
+- Free World: FREE_WORLD_UNLIMITED_RETRIES=True (world_routes) -> unlimited free retries, no token retry/unlock.
+- Referral: pays referral_reward_tokens (default ₹10) as cash winnings via credit_withdrawable at signup; no top-up/contest needed. Signup token bonus forced 0.
+- Special Challenge kept, now free (backend cost already 0; UI token text removed).
+- Home (/): QuickNav (Home/Free Games/Free World/Challenges, below announcement bar on public pages) + PromotionBanner (fallback /og-image.png) + Recent Winners + GameArena grid + Reviews + TrustBadges. /games = GameArena. /choose-world -> /world.
+- Wallet (/my-account/wallet): CashOutCard (Free World/referral winnings, Withdraw) + Challenge Winnings card. Header shows "Winnings ₹X".
+- Also this round: India helplines footer, IST schedule (LONDON_TZ=Asia/Kolkata + _realign_season_to_ist), India maps 6-10 true 4K.
+- Next: 100 new games in batches of 25 (user approved batches).
+
 ## India launch round (2026-11, preview only, NOT deployed)
 - Super admin adminplaydham@gmail.com (PL10000) via scripts/bootstrap_admin.py (preview DB only).
 - Worlds "not opening": root cause = imported repo had no .env so backend crashed; fixed. Selector/Free World verified (iteration_74). Paid World routes intentionally disabled earlier (empty /paid-leagues).

@@ -32,13 +32,11 @@ export const HOW_IT_WORKS = [
 ];
 
 export const FAQ_ITEMS = [
-  { q: 'Is Playdham gambling?', a: 'No. Playdham is an Indian skill-based prize competition platform. Every entry requires you to correctly answer a genuine skill question. Entries with an incorrect answer are excluded from eligibility. Playdham competitions use genuine skill requirements as part of the entry process.' },
-  { q: 'How do I enter a contest?', a: 'Pick a contest, correctly answer the skill question, choose the number of tickets you want, and pay the entry fee at checkout.' },
-  { q: 'When are the draws?', a: 'Every competition displays its published closing and result information on the competition page.' },
-  { q: 'Is there a free entry route?', a: 'Yes — Indian law requires a free postal entry alternative. Details are printed on every contest page under "Free Entry".' },
-  { q: 'How do winners get paid?', a: 'Cash and physical prizes are fulfilled after winner verification in accordance with the competition rules.' },
-  { q: 'What happens if I answer wrong?', a: 'Incorrect answers are excluded from eligibility, so please double-check before submitting. Playdham competitions include genuine skill requirements.' },
-  { q: 'Who can enter?', a: 'You must be 18+ and an Indian resident. Verification may be required before payout.' },
+  { q: 'Is Playdham gambling?', a: 'No. Playdham is a free skill games platform. There are no deposits, tickets or draws — results depend only on your skill.' },
+  { q: 'Do I have to pay to play?', a: 'No. Every game, Free World level and Challenge is free, with unlimited levels and retries.' },
+  { q: 'How do I win cash?', a: 'Finish in the top 5 of a Free World Championship, win a Challenge, or refer friends. Winnings go to your wallet.' },
+  { q: 'How do winners get paid?', a: 'Withdraw your winnings from My Account → Wallet to your Indian bank account after verification.' },
+  { q: 'Who can win prizes?', a: 'You must be 18+ and an Indian resident. Verification may be required before payout.' },
   { q: 'How do I contact support?', a: 'Email support@playdham.com — we typically reply within one business day.' },
 ];
 

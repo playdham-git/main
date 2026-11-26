@@ -1,8 +1,8 @@
 import { ShieldCheck, Award, Brain, HeartHandshake } from 'lucide-react';
 
 const BADGES = [
-  { Icon: ShieldCheck,    title: 'Safe & Secure',      text: 'Secure payments & fair play',   tint: 'from-emerald-400 to-emerald-600' },
-  { Icon: Award,          title: 'Trusted Platform',   text: 'Transparent system & fair contests', tint: 'from-[#FFD54A] to-[#F5B800]' },
+  { Icon: ShieldCheck,    title: 'Safe & Secure',      text: 'Safe accounts & fair play',   tint: 'from-emerald-400 to-emerald-600' },
+  { Icon: Award,          title: 'Trusted Platform',   text: 'Transparent, verified winners', tint: 'from-[#FFD54A] to-[#F5B800]' },
   { Icon: Brain,          title: 'Skill-Based Play',   text: 'Win based on your knowledge & skills', tint: 'from-[#36E677] to-[#1BD961]' },
   { Icon: HeartHandshake, title: 'Responsible Play',   text: 'Play responsibly. 18+ only',    tint: 'from-rose-400 to-rose-600' },
 ];

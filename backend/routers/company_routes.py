@@ -13,12 +13,12 @@ Postal Entry Admin Queue:
 """
 from __future__ import annotations
 from datetime import datetime, timezone
-from fastapi import APIRouter, HTTPException, Request, Query
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 from typing import Optional, Literal
 import uuid
 
-from auth import get_current_user, require_admin
+from auth import require_admin
 
 public_router = APIRouter(prefix='/api/public', tags=['public'])
 admin_router = APIRouter(prefix='/api/admin', tags=['admin'])
@@ -194,119 +194,12 @@ class PostalUpdate(BaseModel):
     allocated_ticket_number: Optional[int] = None
 
 
-@admin_router.get('/postal-entries')
-async def list_postal_entries(
-    request: Request,
-    status: Optional[str] = Query(None),
-    contest_slug: Optional[str] = Query(None),
-):
-    await require_admin(request)
-    from deps import get_db
-    db = get_db()
-    q: dict = {}
-    if status and status in POSTAL_STATUSES:
-        q['status'] = status
-    if contest_slug:
-        q['contest_slug'] = contest_slug
-    rows = await db.postal_entries.find(q, {'_id': 0}).sort('received_at', -1).limit(500).to_list(500)
-    counts = {}
-    for s in POSTAL_STATUSES:
-        counts[s] = await db.postal_entries.count_documents({'status': s})
-    return {'entries': rows, 'counts': counts}
 
 
-@admin_router.post('/postal-entries')
-async def create_postal_entry(payload: PostalCreate, request: Request):
-    admin = await require_admin(request)
-    from deps import get_db
-    db = get_db()
-    now = datetime.now(timezone.utc)
-    received_at = now
-    if payload.received_at:
-        try:
-            received_at = datetime.fromisoformat(payload.received_at.replace('Z', '+00:00'))
-        except Exception:
-            pass
-    postmark_date = None
-    if payload.postmark_date:
-        try:
-            postmark_date = datetime.fromisoformat(payload.postmark_date.replace('Z', '+00:00'))
-        except Exception:
-            postmark_date = None
-    entry_id = f'pe_{uuid.uuid4().hex[:12]}'
-    doc = {
-        'entry_id': entry_id,
-        'entrant_name': payload.entrant_name,
-        'entrant_email': payload.entrant_email,
-        'entrant_public_id': payload.entrant_public_id,
-        'contest_slug': payload.contest_slug,
-        'contest_id': payload.contest_id,
-        'envelope_reference': payload.envelope_reference,
-        'skill_answer': payload.skill_answer,
-        'received_at': received_at,
-        'postmark_date': postmark_date,
-        'status': 'received',
-        'internal_notes': payload.internal_notes or '',
-        'rejection_reason': None,
-        'allocated_ticket_number': None,
-        'created_at': now,
-        'audit': [{
-            'at': now,
-            'status': 'received',
-            'reviewer': admin['email'],
-            'note': 'Logged into admin queue',
-        }],
-    }
-    await db.postal_entries.insert_one(doc)
-    return {'ok': True, 'entry_id': entry_id}
 
 
-@admin_router.put('/postal-entries/{entry_id}')
-async def update_postal_entry(entry_id: str, payload: PostalUpdate, request: Request):
-    admin = await require_admin(request)
-    from deps import get_db
-    db = get_db()
-    row = await db.postal_entries.find_one({'entry_id': entry_id}, {'_id': 0})
-    if not row:
-        raise HTTPException(404, 'Postal entry not found')
-    now = datetime.now(timezone.utc)
-    updates = {}
-    audit_entry: dict = {'at': now, 'reviewer': admin['email']}
-    if payload.status:
-        updates['status'] = payload.status
-        audit_entry['status'] = payload.status
-    if payload.rejection_reason is not None:
-        updates['rejection_reason'] = payload.rejection_reason
-        audit_entry['rejection_reason'] = payload.rejection_reason
-    if payload.internal_notes is not None:
-        updates['internal_notes'] = payload.internal_notes
-        audit_entry['note'] = payload.internal_notes
-    if payload.allocated_ticket_number is not None:
-        updates['allocated_ticket_number'] = payload.allocated_ticket_number
-        audit_entry['allocated_ticket_number'] = payload.allocated_ticket_number
-    if not updates:
-        raise HTTPException(400, 'No fields to update')
-    await db.postal_entries.update_one(
-        {'entry_id': entry_id},
-        {
-            '$set': updates,
-            '$push': {'audit': audit_entry},
-        },
-    )
-    return {'ok': True}
 
 
-@admin_router.delete('/postal-entries/{entry_id}')
-async def delete_postal_entry(entry_id: str, request: Request):
-    admin = await require_admin(request)
-    if admin.get('role') != 'super_admin':
-        raise HTTPException(403, 'Only Super Admin can delete postal entries')
-    from deps import get_db
-    db = get_db()
-    r = await db.postal_entries.delete_one({'entry_id': entry_id})
-    if r.deleted_count == 0:
-        raise HTTPException(404, 'Not found')
-    return {'ok': True}
 
 
 # ---------- Contest Skill Leaderboard (Engine 1) ----------

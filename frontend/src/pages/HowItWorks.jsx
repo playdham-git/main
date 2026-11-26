@@ -4,18 +4,18 @@ import { Link } from 'react-router-dom';
 import useSeo from '../hooks/useSeo';
 
 const NOTES = [
-  { Icon: ShieldCheck,    title: 'Fair & transparent', text: 'Every winner is verified per contest rules. Competition results are verified according to the published rules.' },
-  { Icon: Trophy,         title: 'Real prizes',        text: 'From cash to gadgets to travel — real prizes, delivered after verification.' },
-  { Icon: HeartHandshake, title: 'Responsible play',   text: '18+ only. Set spend limits from your account. Free postal entry always available.' },
+  { Icon: ShieldCheck,    title: 'Fair & transparent', text: 'Every winner is verified. Free World and Challenge results follow the published rules.' },
+  { Icon: Trophy,         title: 'Real prizes',        text: 'Real cash winnings, paid to your bank after verification.' },
+  { Icon: HeartHandshake, title: 'Responsible play',   text: '18+ only. Every game is free to play — no deposit needed.' },
 ];
 
 export default function HowItWorks() {
   useSeo({
-    title: 'How Playdham Works | Skill-Based Prize Competitions India',
+    title: 'How Playdham Works | Free Skill Games India',
     description:
-      'Learn how Playdham works — an Indian skill-based prize competition platform. Play skill games, enter competitions and win real prizes in four simple steps. 18+, free postal entry always available.',
+      'Learn how Playdham works — India\u2019s free skill games platform. Play 100+ free games, climb the Free World and win real cash. 18+, no deposit needed.',
     keywords:
-      'how prize competitions work India, skill-based prize competitions, play skill games India, win prizes India, free postal entry competitions',
+      'free skill games India, play and win, no deposit games, skill games India, Playdham',
     canonical: 'https://www.playdham.com/how-it-works',
     robots: 'index, follow, max-image-preview:large',
     ogUrl: 'https://www.playdham.com/how-it-works',

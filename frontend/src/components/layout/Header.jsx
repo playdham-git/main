@@ -206,13 +206,13 @@ const minimalWorldHeader =
  </Link>
 
  {/* Desktop nav */}
- <nav className={isFreeWorldHeader ? "hidden" : "hidden lg:flex items-center gap-8"} aria-label="Main">
+ <nav className={isFreeWorldHeader ? "hidden" : "hidden lg:flex items-center gap-4 xl:gap-6"} aria-label="Main">
  {NAV.map((l) => (
  <Link
  key={l.href}
  to={l.href}
  data-testid={`nav-${l.label.toLowerCase().replace(/[\s&]+/g,'-')}`}
- className={`text-sm font-bold uppercase tracking-wider transition-colors ${isActive(l.href) ? 'text-white pl-nav-active' : 'text-white/70 hover:text-white'}`}
+ className={`whitespace-nowrap text-[13px] font-bold uppercase tracking-wide transition-colors ${isActive(l.href) ? 'text-white pl-nav-active' : 'text-white/70 hover:text-white'}`}
  >
  {l.label}
  </Link>

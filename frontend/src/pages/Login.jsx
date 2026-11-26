@@ -198,7 +198,7 @@ export default function Login() {
  Play. Compete.<br />
  <span className="pl-gold-text">Win amazing prizes.</span>
  </h2>
- <p className="text-white/80 text-lg max-w-md">Skill-based prize contests. Answer a puzzle, grab a ticket, climb the leaderboard.</p>
+ <p className="text-white/80 text-lg max-w-md">100+ free skill games with unlimited levels. Climb the Free World and win real cash.</p>
  <div className="space-y-3 pt-4">
  <div className="flex items-center gap-3">
  <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 backdrop-blur flex items-center justify-center"><Trophy className="w-5 h-5 text-[#FFD54A]" /></div>
@@ -206,11 +206,11 @@ export default function Login() {
  </div>
  <div className="flex items-center gap-3">
  <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 backdrop-blur flex items-center justify-center"><Zap className="w-5 h-5 text-[#FFD54A]" /></div>
- <div><div className="font-semibold">Free postal entry</div><div className="text-xs text-white/60">No purchase necessary · 18+ only</div></div>
+ <div><div className="font-semibold">Always free</div><div className="text-xs text-white/60">No deposit needed · 18+ only</div></div>
  </div>
  </div>
  </div>
- <p className="relative text-xs text-white/50">18+ only. Please play responsibly. Prize competitions are for eligible Indian residents.</p>
+ <p className="relative text-xs text-white/50">18+ only. Please play responsibly. Cash prizes are for eligible Indian residents.</p>
  </div>
 
  {/* Right form panel */}

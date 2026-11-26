@@ -19,7 +19,7 @@ const LINKS = [
    { to: '/admin/settings/otp', label: 'Settings · OTP & SMS Costs', icon: Shield, superOnly: true },
    { to: '/admin/announcements', label: 'Announcement Management', icon: Megaphone, superOnly: true },
  ] },
- { group: 'Paid World', items: [
+ { group: 'Games & Payouts', items: [
    { to: '/admin/games', label: 'Games', icon: Gamepad2 },
    { to: '/admin/leaderboards', label: 'All Leaderboards', icon: Medal },
    { to: '/admin/cash-out', label: 'Cash Out', icon: Banknote },

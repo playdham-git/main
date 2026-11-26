@@ -67,7 +67,7 @@ export default function Footer() {
 
  <div>
  <h4 className="text-white font-bold mb-3 text-sm uppercase tracking-widest">Newsletter</h4>
- <p className="text-sm mb-3">Get contest drops and winner announcements.</p>
+ <p className="text-sm mb-3">Get new game drops and winner announcements.</p>
  <form onSubmit={subscribe} className="flex gap-2">
  <Input type="email" required placeholder="you@email.com" className="bg-white/5 border-white/10 text-white placeholder:text-white/40" />
  <Button type="submit" className="pl-btn-gold text-slate-900 hover:opacity-90"><Mail className="w-4 h-4" /></Button>

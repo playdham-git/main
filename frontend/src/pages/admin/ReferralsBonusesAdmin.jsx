@@ -576,7 +576,7 @@ export default function ReferralsBonusesAdmin() {
               </label>
 
               <label className="block text-xs font-semibold mt-4 mb-1">
-                Reward tokens
+                Referral cash winning (₹) paid to the inviter when a friend signs up
               </label>
 
               <Input
@@ -774,7 +774,7 @@ export default function ReferralsBonusesAdmin() {
         </section>
       )}
 
-      <section className="grid gap-4 xl:grid-cols-2" data-testid="offer-pricing-preview">
+      <section className="hidden" data-testid="offer-pricing-preview">
         <div className="rounded-2xl border border-slate-200 bg-white p-5">
           <h2 className="font-display text-lg font-bold text-slate-900">Top-up Pricing</h2>
           <p className="mt-1 text-xs text-slate-500">Purchased tokens are credited separately from Signup Bonus Tokens.</p>
@@ -1282,12 +1282,8 @@ export default function ReferralsBonusesAdmin() {
         <div className="text-xs text-green-800 mt-1 leading-5">
           Signup: {Number(rules.signup_qualifying_topup_gbp) === 0 ? 'no top-up required' : `verified ₹${rules.signup_qualifying_topup_gbp}+ top-up`} →{' '}
           {rules.signup_bonus_tokens ?? 0} tokens.
-          {' '}Referral: verified ₹
-          {rules.referral_qualifying_topup_gbp ?? 0}+ top-up
-          {rules.referral_required_contest_entries
-            ? ' + contest entry'
-            : ''}
-          {' '}→ {rules.referral_reward_tokens ?? 0} tokens.
+          {' '}Referral: friend signs up with the code
+          {' '}→ ₹{rules.referral_reward_tokens ?? 0} cash winning.
           {' '}Signup/referral bonus expiry is configured above and applies to future grants only.
         </div>
       </div>
