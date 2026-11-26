@@ -34,7 +34,7 @@ export default function WorldSelectionAdmin() {
       </div>
       <WorldSelectionImages />
       <section className="rounded-2xl border border-slate-200 bg-white p-5">
-        <div className="flex items-center gap-2 text-lg font-extrabold text-slate-900"><Gamepad2 className="h-5 w-5 text-[#6C2BFF]" /> Demo attempts</div>
+        <div className="flex items-center gap-2 text-lg font-extrabold text-slate-900"><Gamepad2 className="h-5 w-5 text-[#1BD961]" /> Demo attempts</div>
         <p className="mt-1 text-xs text-slate-500">Limit is tracked separately for each user, level, championship stage, and game. Default is one demo per game on every level.</p>
         <div className="mt-4 flex flex-wrap items-end gap-3">
           <label className="text-xs font-bold text-slate-600">Demo attempts allowed per game and level<input type="number" min="0" max="20" value={demoLimit} onChange={event => setDemoLimit(Math.max(0, Math.min(20, Number(event.target.value) || 0)))} className="mt-1 block h-10 w-32 border border-slate-200 bg-white px-3 font-normal" /></label>

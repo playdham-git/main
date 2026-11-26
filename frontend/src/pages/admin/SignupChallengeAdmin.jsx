@@ -28,7 +28,7 @@ function AuditList({ challengeId }) {
   useEffect(() => { signupChallengeAdminAPI.audit(challengeId).then((r) => setRows(r.audit)).catch(() => {}); }, [challengeId]);
   return (
     <ul className="space-y-1 text-sm" data-testid="sc-admin-audit">
-      {rows.map((r) => <li key={r.audit_id} className="rounded border px-3 py-2">{new Date(r.created_at).toLocaleString('en-GB', { timeZone: 'Europe/London' })} · <b>{r.action}</b> · {r.admin_email}</li>)}
+      {rows.map((r) => <li key={r.audit_id} className="rounded border px-3 py-2">{new Date(r.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' })} · <b>{r.action}</b> · {r.admin_email}</li>)}
       {!rows.length && <li className="text-slate-400">No changes recorded yet.</li>}
     </ul>
   );
@@ -57,7 +57,7 @@ export default function SignupChallengeAdmin() {
   return (
     <div className="space-y-6 p-4 md:p-8" data-testid="sc-admin-page">
       <header className="flex flex-wrap items-center gap-4">
-        <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-100"><Gift className="h-5 w-5 text-violet-700" /></span>
+        <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-100"><Gift className="h-5 w-5 text-green-700" /></span>
           <div><h1 className="text-2xl font-black">Signup Challenge Management</h1><p className="text-sm text-slate-500">One-time Welcome Challenge shown to new users after verified signup.</p></div></div>
         <label className="ml-auto flex items-center gap-3 rounded-xl border px-4 py-2">
           <Switch checked={enabled} onCheckedChange={toggle} data-testid="sc-admin-feature-toggle" />
@@ -68,7 +68,7 @@ export default function SignupChallengeAdmin() {
       <div className="flex flex-wrap gap-2" data-testid="sc-admin-list">
         {list.map((c) => (
           <button key={c.challenge_id} type="button" onClick={() => setSel(c)} data-testid={`sc-admin-item-${c.challenge_id}`}
-            className={`rounded-xl border px-4 py-2 text-left transition-colors ${sel?.challenge_id === c.challenge_id ? 'border-violet-500 bg-violet-50' : 'bg-white hover:bg-slate-50'}`}>
+            className={`rounded-xl border px-4 py-2 text-left transition-colors ${sel?.challenge_id === c.challenge_id ? 'border-green-500 bg-green-50' : 'bg-white hover:bg-slate-50'}`}>
             <span className="block text-sm font-bold">{c.prize_label} · {c.title}</span>
             <span className="text-xs text-slate-500"><span className={`mr-1 rounded px-1.5 py-0.5 ${BADGE[c.status]}`}>{c.status}</span>{c.participants} players · v{c.version}</span>
           </button>

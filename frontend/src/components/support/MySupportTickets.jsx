@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { supportAPI } from '../../lib/api';
 
 const statusLabel = status => ({ open: 'Open', in_progress: 'In Progress', awaiting_user: 'In Progress', resolved: 'Resolved', closed: 'Closed' }[status] || status || 'Open');
-const when = value => value ? new Date(value).toLocaleString('en-GB') : '—';
+const when = value => value ? new Date(value).toLocaleString('en-IN') : '—';
 
 export default function MySupportTickets({ user, onBack, focusCaseId = null }) {
   const [cases, setCases] = useState([]);

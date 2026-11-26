@@ -77,8 +77,8 @@ function drawShareImage({ context, logo, image, title, subtitle, rows }) {
   const height = SHARE_LAYOUT_HEIGHT;
   const background = context.createLinearGradient(0, 0, width, height);
   background.addColorStop(0, '#07041a');
-  background.addColorStop(0.55, '#15103b');
-  background.addColorStop(1, '#08051f');
+  background.addColorStop(0.55, '#153621');
+  background.addColorStop(1, '#081c0f');
   context.fillStyle = background;
   context.fillRect(0, 0, width, height);
 
@@ -88,7 +88,7 @@ function drawShareImage({ context, logo, image, title, subtitle, rows }) {
   context.fillStyle = glow;
   context.fillRect(0, 0, width, height);
 
-  roundedRect(context, 34, 30, width - 68, 128, 24, 'rgba(9,6,35,0.88)', 'rgba(255,255,255,0.12)');
+  roundedRect(context, 34, 30, width - 68, 128, 24, 'rgba(9,32,17,0.88)', 'rgba(255,255,255,0.12)');
   if (logo) context.drawImage(logo, 66, 45, 76, 96);
   context.textAlign = 'left';
   context.textBaseline = 'middle';
@@ -98,12 +98,12 @@ function drawShareImage({ context, logo, image, title, subtitle, rows }) {
   context.fillStyle = '#ffffff';
   context.fillText('DHAM', 164 + context.measureText('PLAY').width, 83);
   context.font = '600 19px Arial, sans-serif';
-  context.fillStyle = '#c9c4e7';
+  context.fillStyle = '#c8e3d2';
   context.fillText('OFFICIAL RESULTS', 164, 123);
 
   context.textAlign = 'right';
   context.font = '700 17px Arial, sans-serif';
-  context.fillStyle = '#c9c4e7';
+  context.fillStyle = '#c8e3d2';
   context.fillText('OFFICIAL', width - 66, 94);
 
   const titleText = String(title || 'Playdham');
@@ -114,7 +114,7 @@ function drawShareImage({ context, logo, image, title, subtitle, rows }) {
   context.fillText(titleText, 66, 224, width - 132);
   if (subtitle) {
     context.font = '500 22px Arial, sans-serif';
-    context.fillStyle = '#c9c4e7';
+    context.fillStyle = '#c8e3d2';
     context.fillText(String(subtitle), 68, 265, width - 136);
   }
 
@@ -124,7 +124,7 @@ function drawShareImage({ context, logo, image, title, subtitle, rows }) {
     const tableWidth = width - 104;
     const headerHeight = 48;
     const rowHeight = Math.min(88, Math.floor((height - tableY - headerHeight - 42) / Math.max(rows.length, 1)));
-    roundedRect(context, tableX, tableY, tableWidth, headerHeight + rowHeight * rows.length + 2, 20, 'rgba(15,11,45,0.92)', 'rgba(255,255,255,0.13)');
+    roundedRect(context, tableX, tableY, tableWidth, headerHeight + rowHeight * rows.length + 2, 20, 'rgba(15,41,24,0.92)', 'rgba(255,255,255,0.13)');
     roundedRect(context, tableX + 1, tableY + 1, tableWidth - 2, headerHeight, 19, 'rgba(255,255,255,0.06)');
     context.font = '800 16px Arial, sans-serif';
     context.fillStyle = BRAND.gold;
@@ -144,14 +144,14 @@ function drawShareImage({ context, logo, image, title, subtitle, rows }) {
       const result = row && typeof row === 'object' ? row.result ?? row.prize ?? row.time ?? '' : '';
       context.textAlign = 'left';
       context.font = `900 ${Math.min(20, rowHeight * 0.52)}px Arial, sans-serif`;
-      context.fillStyle = Number(rank) <= 5 ? BRAND.gold : '#e5e2f4';
+      context.fillStyle = Number(rank) <= 5 ? BRAND.gold : '#e4f2e9';
       context.fillText(`#${rank}`, tableX + 24, y + rowHeight / 2, 76);
       context.font = `700 ${Math.min(19, rowHeight * 0.48)}px Arial, sans-serif`;
       context.fillStyle = '#ffffff';
       context.fillText(String(name), tableX + 118, y + rowHeight / 2, tableWidth * 0.45);
       if (detail) {
         context.font = `500 ${Math.min(14, rowHeight * 0.34)}px Arial, sans-serif`;
-        context.fillStyle = '#bdb8d9';
+        context.fillStyle = '#bcd5c5';
         context.fillText(String(detail), tableX + tableWidth * 0.54, y + rowHeight / 2, tableWidth * 0.25);
       }
       if (result) {
@@ -163,7 +163,7 @@ function drawShareImage({ context, logo, image, title, subtitle, rows }) {
       context.textAlign = 'left';
     });
   } else {
-    roundedRect(context, 52, 310, width - 104, 650, 22, 'rgba(15,11,45,0.88)', 'rgba(255,255,255,0.13)');
+    roundedRect(context, 52, 310, width - 104, 650, 22, 'rgba(15,41,24,0.88)', 'rgba(255,255,255,0.13)');
     if (image) drawCover(context, image, 72, 330, width - 144, 610);
     else {
       context.textAlign = 'center';
@@ -177,7 +177,7 @@ function drawShareImage({ context, logo, image, title, subtitle, rows }) {
   context.textAlign = 'left';
   context.textBaseline = 'alphabetic';
   context.font = '600 15px Arial, sans-serif';
-  context.fillStyle = 'rgba(220,216,240,0.68)';
+  context.fillStyle = 'rgba(219,237,226,0.68)';
   context.fillText('Shared with Playdham', 66, height - 32);
   context.textAlign = 'right';
   context.fillText(`${rows.length ? 'OFFICIAL STANDINGS' : 'PLAYDHAM'}`, width - 66, height - 32);

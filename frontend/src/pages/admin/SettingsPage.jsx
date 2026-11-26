@@ -153,7 +153,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6 max-w-4xl">
       <div className="flex items-center gap-2">
-        <SettingsIcon className="w-6 h-6 text-[#6C2BFF]" />
+        <SettingsIcon className="w-6 h-6 text-[#1BD961]" />
         <h2 className="font-display text-2xl font-extrabold">Site Settings</h2>
       </div>
 
@@ -240,7 +240,7 @@ export default function SettingsPage() {
                   )}
                 </div>
 
-                <label className="mt-3 inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-[#6C2BFF] hover:bg-[#4A15D9] text-white text-sm font-bold cursor-pointer">
+                <label className="mt-3 inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-[#1BD961] hover:bg-[#23A051] text-white text-sm font-bold cursor-pointer">
                   <Upload className="w-4 h-4" />
                   {slide.url ? 'Replace image / video' : 'Upload image or video'}
 
@@ -267,7 +267,7 @@ export default function SettingsPage() {
           ))}
         </div>
 
-        <div className="rounded-xl bg-violet-50 border border-violet-100 px-4 py-3 text-xs text-violet-800">
+        <div className="rounded-xl bg-green-50 border border-green-100 px-4 py-3 text-xs text-green-800">
           Upload all required images, then use the main
           <strong> Save settings </strong>
           button below. The homepage slider updates from these saved settings.
@@ -290,7 +290,7 @@ export default function SettingsPage() {
       <section className="bg-white rounded-2xl border border-slate-100 p-6 space-y-4">
         <h3 className="font-display font-bold text-lg">Payouts &amp; KYC</h3>
         <div className="grid md:grid-cols-2 gap-4">
-          <div><Label>Currency</Label><Input value={s.currency || 'GBP'} onChange={e => upd('currency', e.target.value)} /></div>
+          <div><Label>Currency</Label><Input value={s.currency || 'INR'} onChange={e => upd('currency', e.target.value)} /></div>
           <div><Label>Minimum withdrawal</Label><Input type="number" value={s.min_withdrawal || 0} onChange={e => upd('min_withdrawal', parseFloat(e.target.value) || 0)} /></div>
         </div>
         <div className="flex items-center justify-between p-3 rounded-lg border border-slate-100">
@@ -317,7 +317,7 @@ export default function SettingsPage() {
       </section>
 
       <div className="flex justify-end sticky bottom-0 py-4 bg-slate-50/80 backdrop-blur">
-        <Button onClick={save} disabled={busy} className="bg-[#6C2BFF] hover:bg-[#4A15D9]"><Save className="w-4 h-4 mr-1" /> {busy ? 'Saving…' : 'Save settings'}</Button>
+        <Button onClick={save} disabled={busy} className="bg-[#1BD961] hover:bg-[#23A051]"><Save className="w-4 h-4 mr-1" /> {busy ? 'Saving…' : 'Save settings'}</Button>
       </div>
 
       <WipeDemoDataPanel />
@@ -362,7 +362,7 @@ function WipeDemoDataPanel() {
         <div className="flex-1">
           <h3 className="font-display font-extrabold text-rose-900 text-lg">Danger Zone — Wipe Demo Data</h3>
           <p className="text-sm text-rose-800 mt-1">
-            Deletes ALL contests, orders, tickets, wallet transactions, KYC records, notifications, audit logs and every regular player account. <strong>Staff accounts (admin / super_admin / operator / support) are preserved</strong> and their wallets reset to £0. Legal documents and company settings are untouched. This is irreversible — use only right after a fresh production deploy to clear leftover test data.
+            Deletes ALL contests, orders, tickets, wallet transactions, KYC records, notifications, audit logs and every regular player account. <strong>Staff accounts (admin / super_admin / operator / support) are preserved</strong> and their wallets reset to ₹0. Legal documents and company settings are untouched. This is irreversible — use only right after a fresh production deploy to clear leftover test data.
           </p>
 
           {!open ? (

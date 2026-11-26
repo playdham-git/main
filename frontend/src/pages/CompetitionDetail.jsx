@@ -45,7 +45,7 @@ function MiniContest({ contest, selectedQty = 0, onAdd }) {
 
   return (
     <article className="w-[calc(50%-0.25rem)] min-w-[calc(50%-0.25rem)] snap-start overflow-hidden border border-slate-200 bg-white" data-testid={`mini-contest-${contest.contest_id}`} data-selected-quantity={added ? quantity : 0}>
-      <Link to={`/competition/${contest.slug}`} className="relative block h-28 bg-[#161433] sm:h-32" aria-label={`Open ${contest.title}`}>
+      <Link to={`/competition/${contest.slug}`} className="relative block h-28 bg-[#0D2A1A] sm:h-32" aria-label={`Open ${contest.title}`}>
         <img src={resolveMediaUrl(contest.image)} alt={contest.title} className="h-full w-full object-contain" loading="lazy" />
       </Link>
       <div className="px-1.5 py-1.5">
@@ -55,7 +55,7 @@ function MiniContest({ contest, selectedQty = 0, onAdd }) {
         </div>
         <div className="mt-1 h-1.5 w-full overflow-hidden bg-slate-100"><div className="h-full bg-emerald-500" style={{ width: `${sold}%` }} /></div>
         <div className="mt-1.5 flex items-center justify-between gap-1 text-[10px] font-bold text-slate-700">
-          <span><TokenIcon className="mr-0.5 inline h-3 w-3" />{tokenPrice(contest.price)} token{Number(contest.price) === 1 ? '' : 's'} · £{Number(contest.price || 0).toFixed(2)}</span>
+          <span><TokenIcon className="mr-0.5 inline h-3 w-3" />{tokenPrice(contest.price)} token{Number(contest.price) === 1 ? '' : 's'} · ₹{Number(contest.price || 0).toFixed(2)}</span>
           <span className="font-black text-slate-900">{exactTokens(Number(contest.price || 0) * quantity)}</span>
         </div>
         <div className="mt-1 text-[9px] font-bold text-slate-500">You can add up to {maxQuantity.toLocaleString()} ticket{maxQuantity === 1 ? '' : 's'}.</div>
@@ -317,7 +317,7 @@ export default function CompetitionDetail() {
       <div className="grid min-w-0 gap-3 md:grid-cols-2 lg:gap-5">
         {/* IMAGE COLUMN - dark neutral bg, object-contain, loading + fallback */}
         <div className="min-w-0">
-          <div className="relative aspect-[2/1] md:sticky md:top-2 md:aspect-[16/10] lg:max-h-[560px] overflow-hidden border border-slate-200 bg-[#0B0D1F]">
+          <div className="relative aspect-[2/1] md:sticky md:top-2 md:aspect-[16/10] lg:max-h-[560px] overflow-hidden border border-slate-200 bg-[#071A10]">
             {imgState === 'loading' && (
               <div className="absolute inset-0 flex items-center justify-center animate-pulse">
                 <ImageIcon className="w-12 h-12 text-white/20" />
@@ -342,7 +342,7 @@ export default function CompetitionDetail() {
 
           {/* Countdown */}
           {c.has_time_limit !== false ? <div className="mt-2 border border-slate-100 bg-slate-50 p-2">
-            <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold text-slate-600"><Clock className="h-3.5 w-3.5 text-[#6C2BFF]" /> Draw ends in</div>
+            <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold text-slate-600"><Clock className="h-3.5 w-3.5 text-[#1BD961]" /> Draw ends in</div>
             <div className="flex gap-2">
               {[{k:'Days',v:t.days},{k:'Hours',v:t.hours},{k:'Mins',v:t.mins},{k:'Secs',v:t.secs}].map((x) => (
                 <div key={x.k} className="min-w-0 flex-1 border border-slate-100 bg-white p-1.5 text-center">
@@ -356,7 +356,7 @@ export default function CompetitionDetail() {
           <div className="mt-3" data-testid="sale-progress">
             <div className="flex justify-between gap-3 text-xs font-bold text-slate-600 mb-1">
               <span>{Math.max(0, Number(c.tickets_total || 0) - Number(c.tickets_sold || 0)).toLocaleString()} tickets left</span>
-              <span className="text-[#6C2BFF]">{status.pct}% sold</span>
+              <span className="text-[#1BD961]">{status.pct}% sold</span>
             </div>
             <Progress value={status.pct} className="h-10 w-full" />
           </div>
@@ -366,14 +366,14 @@ export default function CompetitionDetail() {
               <div className="inline-flex items-center rounded-full bg-amber-500 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-white">{c.status === 'drawn' ? 'Completed' : 'Entries closed'}</div>
               <h2 className="mt-4 font-display text-2xl font-extrabold text-slate-900">{c.status === 'drawn' ? 'Winners have been drawn' : 'Draw coming soon'}</h2>
               <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-slate-600">{c.status === 'drawn' ? 'See who won in the Hall of Winners.' : 'This contest has ended and no new entries are accepted. The live draw will take place shortly.'}</p>
-              <Link to="/winners" className="mt-4 inline-flex rounded-full bg-[#6C2BFF] px-5 py-2 text-sm font-bold text-white" data-testid="awaiting-draw-winners-link">Hall of Winners</Link>
+              <Link to="/winners" className="mt-4 inline-flex rounded-full bg-[#1BD961] px-5 py-2 text-sm font-bold text-white" data-testid="awaiting-draw-winners-link">Hall of Winners</Link>
             </div>
           ) : isComingSoon ? (
             <div
-              className="mt-6 rounded-2xl border-2 border-[#6C2BFF]/20 bg-[#6C2BFF]/5 p-6 md:p-8 text-center"
+              className="mt-6 rounded-2xl border-2 border-[#1BD961]/20 bg-[#1BD961]/5 p-6 md:p-8 text-center"
               data-testid="coming-soon-detail-lock"
             >
-              <div className="inline-flex items-center rounded-full bg-[#6C2BFF] px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-white">
+              <div className="inline-flex items-center rounded-full bg-[#1BD961] px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-white">
                 Coming Soon
               </div>
 
@@ -391,12 +391,12 @@ export default function CompetitionDetail() {
 
           {/* Skill Question or Random Draw notice */}
           {needsSkill ? (
-            <div className="mt-2 border-2 border-[#6C2BFF]/20 bg-[#6C2BFF]/5 p-2.5" data-testid="skill-question-block">
+            <div className="mt-2 border-2 border-[#1BD961]/20 bg-[#1BD961]/5 p-2.5" data-testid="skill-question-block">
               <div className="mb-2 flex min-w-0 items-center gap-1.5 whitespace-nowrap">
-                <Brain className="h-4 w-4 shrink-0 text-[#6C2BFF]" />
-                <div className="truncate text-xs sm:text-sm font-black text-slate-900">Skill Question <span className="text-[9px] uppercase text-[#6C2BFF]">Required</span></div>
+                <Brain className="h-4 w-4 shrink-0 text-[#1BD961]" />
+                <div className="truncate text-xs sm:text-sm font-black text-slate-900">Skill Question <span className="text-[9px] uppercase text-[#1BD961]">Required</span></div>
                 {challenge?.op && (
-                  <span className="hidden sm:inline-flex truncate border border-[#6C2BFF]/20 bg-white px-1.5 py-0.5 text-[9px] font-bold uppercase text-[#6C2BFF]" data-testid="skill-op-badge">
+                  <span className="hidden sm:inline-flex truncate border border-[#1BD961]/20 bg-white px-1.5 py-0.5 text-[9px] font-bold uppercase text-[#1BD961]" data-testid="skill-op-badge">
                     {challenge.op}
                     {challenge.difficulty ? ` - ${challenge.difficulty}` : ''}
                   </span>
@@ -405,7 +405,7 @@ export default function CompetitionDetail() {
                   type="button"
                   onClick={loadChallenge}
                   disabled={challengeLoading || verified}
-                  className="ml-auto shrink-0 text-[10px] font-bold text-[#6C2BFF] hover:underline disabled:opacity-40"
+                  className="ml-auto shrink-0 text-[10px] font-bold text-[#1BD961] hover:underline disabled:opacity-40"
                   data-testid="new-question-btn"
                 >
                   {challengeLoading ? 'Loading...' : 'New question'}
@@ -421,7 +421,7 @@ export default function CompetitionDetail() {
                   return (
                     <button key={opt} onClick={() => submitAnswer(opt)} disabled={verified}
                       data-testid={`skill-option-${opt}`}
-                      className={`min-w-0 h-9 truncate px-1 text-xs sm:text-sm font-bold border-2 transition-colors ${state === 'correct' ? 'bg-emerald-500 border-emerald-500 text-white' : state === 'wrong' ? 'bg-rose-500 border-rose-500 text-white' : isSel ? 'bg-white border-[#6C2BFF] text-[#6C2BFF]' : 'bg-white border-slate-200 hover:border-[#6C2BFF]/60'}`}>
+                      className={`min-w-0 h-9 truncate px-1 text-xs sm:text-sm font-bold border-2 transition-colors ${state === 'correct' ? 'bg-emerald-500 border-emerald-500 text-white' : state === 'wrong' ? 'bg-rose-500 border-rose-500 text-white' : isSel ? 'bg-white border-[#1BD961] text-[#1BD961]' : 'bg-white border-slate-200 hover:border-[#1BD961]/60'}`}>
                       <span className="inline-flex items-center gap-2 justify-center">
                         {state === 'correct' && <Check className="w-4 h-4" />}
                         {state === 'wrong' && <X className="w-4 h-4" />}
@@ -453,7 +453,7 @@ export default function CompetitionDetail() {
                 <div className="font-display font-extrabold text-2xl text-slate-900 flex items-baseline gap-1">
                   <TokenIcon className="h-5 w-5" />
                   <span>{tokenPrice(c.price)}</span>
-                  <span className="text-[9px] font-bold text-slate-500">1 token = £1.00</span>
+                  <span className="text-[9px] font-bold text-slate-500">1 token = ₹1.00</span>
                 </div>
               </div>
               <div>
@@ -484,7 +484,7 @@ export default function CompetitionDetail() {
                 <button
                   key={n}
                   onClick={() => setTickets(n)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${tickets === n ? 'bg-[#6C2BFF] text-white border-[#6C2BFF]' : 'bg-white text-slate-600 border-slate-200 hover:border-[#6C2BFF]/40'}`}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${tickets === n ? 'bg-[#1BD961] text-white border-[#1BD961]' : 'bg-white text-slate-600 border-slate-200 hover:border-[#1BD961]/40'}`}
                 >{n}</button>
               ))}
             </div>
@@ -512,11 +512,11 @@ export default function CompetitionDetail() {
                 checked={confirmed}
                 onChange={(e) => setConfirmed(e.target.checked)}
                 data-testid="before-you-buy-check"
-                className="mt-0.5 w-4 h-4 accent-[#6C2BFF]"
+                className="mt-0.5 w-4 h-4 accent-[#1BD961]"
               />
               <span>
-                <strong>Before you buy -</strong> I confirm I have read the selected contest information, I&apos;m aged 18+ and resident in the UK, and I am purchasing <strong>{checkoutTicketTotal}</strong> ticket{checkoutTicketTotal === 1 ? '' : 's'} across {checkoutItems.length} contest{checkoutItems.length === 1 ? '' : 's'} for <strong>{exactTokens(checkoutTotal)}</strong>. I accept the {' '}
-                <Link to="/legal/terms" className="text-[#6C2BFF] underline">Terms &amp; Conditions</Link>.
+                <strong>Before you buy -</strong> I confirm I have read the selected contest information, I&apos;m aged 18+ and resident in India, and I am purchasing <strong>{checkoutTicketTotal}</strong> ticket{checkoutTicketTotal === 1 ? '' : 's'} across {checkoutItems.length} contest{checkoutItems.length === 1 ? '' : 's'} for <strong>{exactTokens(checkoutTotal)}</strong>. I accept the {' '}
+                <Link to="/legal/terms" className="text-[#1BD961] underline">Terms &amp; Conditions</Link>.
               </span>
             </label>
 
@@ -543,8 +543,8 @@ export default function CompetitionDetail() {
             <div className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700" style={descriptionExpanded ? undefined : { display: '-webkit-box', WebkitLineClamp: 15, WebkitBoxOrient: 'vertical', overflow: 'hidden' }} data-testid="contest-description">
               {description}
             </div>
-            {(description.split('\n').length > 15 || description.length > 700) && <button type="button" onClick={() => setDescriptionExpanded(value => !value)} className="mt-2 text-sm font-black text-[#6C2BFF]" data-testid="description-more">{descriptionExpanded ? 'Show less' : 'More'}</button>}
-            <Link to="/legal/terms" className="mt-3 block text-xs font-bold text-[#6C2BFF] hover:underline">Terms &amp; Conditions</Link>
+            {(description.split('\n').length > 15 || description.length > 700) && <button type="button" onClick={() => setDescriptionExpanded(value => !value)} className="mt-2 text-sm font-black text-[#1BD961]" data-testid="description-more">{descriptionExpanded ? 'Show less' : 'More'}</button>}
+            <Link to="/legal/terms" className="mt-3 block text-xs font-bold text-[#1BD961] hover:underline">Terms &amp; Conditions</Link>
           </div>
 
           {instantStatus?.enabled && <section className="mt-3 border border-amber-300 bg-amber-50 p-3" data-testid="instant-winners-summary">

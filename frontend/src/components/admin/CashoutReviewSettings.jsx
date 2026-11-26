@@ -19,7 +19,7 @@ function Proof({ r, onDecide, onOpen }) {
       <button type="button" onClick={() => url && onOpen(url)} className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-100" aria-label="View screenshot" data-testid={`cashout-proof-open-${r.review_id}`}>{url && <img src={url} alt="" className="h-full w-full object-cover" />}</button>
       <div className="min-w-0 flex-1">
         <div className="font-semibold">{r.name || r.email} <span className="text-xs font-normal capitalize text-slate-500">· {r.platform}</span></div>
-        <div className="text-xs text-slate-400">{r.created_at ? new Date(r.created_at).toLocaleString('en-GB') : ''}{r.withdrawal_id ? ` · ${r.withdrawal_id}` : ''}{r.bonus_tokens ? ` · ${r.bonus_tokens} Bonus Tokens sent` : ''}</div>
+        <div className="text-xs text-slate-400">{r.created_at ? new Date(r.created_at).toLocaleString('en-IN') : ''}{r.withdrawal_id ? ` · ${r.withdrawal_id}` : ''}{r.bonus_tokens ? ` · ${r.bonus_tokens} Bonus Tokens sent` : ''}</div>
       </div>
       <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold capitalize ${BADGE[r.status] || 'bg-slate-100'}`} data-testid={`cashout-proof-status-${r.review_id}`}>{r.status}</span>
       {r.status !== 'approved' && <Button size="sm" className="bg-emerald-600 hover:bg-emerald-700" onClick={() => onDecide(r, 'approved')} data-testid={`cashout-proof-approve-${r.review_id}`}><Check className="h-3.5 w-3.5" /></Button>}
@@ -62,7 +62,7 @@ export function CashoutReviewSettings({ config, onSaved, toast }) {
       <div className="grid gap-2 md:grid-cols-3">
         {MODES.map(([k, label, desc]) => (
           <button key={k} type="button" disabled={busy} onClick={() => setMode(k)} data-testid={`cashout-review-mode-${k}`}
-            className={`rounded-xl border p-3 text-left transition-colors ${config?.review_mode === k ? 'border-[#6C2BFF] bg-violet-50 ring-2 ring-[#6C2BFF]/30' : 'border-slate-200 hover:bg-slate-50'}`}>
+            className={`rounded-xl border p-3 text-left transition-colors ${config?.review_mode === k ? 'border-[#1BD961] bg-green-50 ring-2 ring-[#1BD961]/30' : 'border-slate-200 hover:bg-slate-50'}`}>
             <div className="text-sm font-bold text-slate-900">{label}</div><div className="mt-1 text-[11px] text-slate-500">{desc}</div>
           </button>
         ))}

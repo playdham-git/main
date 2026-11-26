@@ -131,7 +131,7 @@ const COLOUR_SWATCHES = {
   WHITE: { hex: '#ffffff', text: '#111827', border: '#94a3b8' },
   YELLOW: { hex: '#ffff00', text: '#111827', border: '#b3a800' },
   BLACK: { hex: '#000000', text: '#ffffff', border: '#64748b' },
-  VIOLET: { hex: '#8f00ff', text: '#ffffff', border: '#6000ad' },
+  VIOLET: { hex: '#17ba53', text: '#ffffff', border: '#139a45' },
   'LIGHT GREEN': { hex: '#7cfc00', text: '#102000', border: '#559f00' },
   'PALE YELLOW': { hex: '#fff3a3', text: '#302600', border: '#c6ae42' },
 };
@@ -2643,7 +2643,7 @@ if (
                         .refresh_next_at,
                     )
                       .toLocaleString(
-                        'en-GB',
+                        'en-IN',
                       )
                   }
                 </span>

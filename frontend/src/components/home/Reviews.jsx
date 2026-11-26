@@ -27,7 +27,7 @@ export default function Reviews() {
             <span className="text-sm font-semibold text-slate-700">{Number(data?.review_rating || 5).toFixed(1)} / 5 · {count.toLocaleString()} reviews</span>
           </div>
           <h2 className="font-display text-3xl font-extrabold text-slate-900 md:text-4xl">What our players say</h2>
-          {data?.google_review_url && <a className="mt-2 inline-block text-sm font-bold text-[#6C2BFF] hover:underline" href={data.google_review_url} target="_blank" rel="noreferrer">Read on Google</a>}
+          {data?.google_review_url && <a className="mt-2 inline-block text-sm font-bold text-[#1BD961] hover:underline" href={data.google_review_url} target="_blank" rel="noreferrer">Read on Google</a>}
         </div>
         <div className="max-h-[430px] space-y-3 overflow-y-auto overscroll-contain pr-2" data-testid="homepage-review-scroll">
           {reviews.map((review) => (

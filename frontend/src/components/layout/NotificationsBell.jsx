@@ -154,7 +154,7 @@ export default function NotificationsBell({ dark = false }) {
                 </button>
               ))}
             </div>
-            {unread > 0 && <button type="button" onClick={markAllRead} className="text-xs font-semibold text-indigo-700 hover:underline">Mark all read</button>}
+            {unread > 0 && <button type="button" onClick={markAllRead} className="text-xs font-semibold text-emerald-700 hover:underline">Mark all read</button>}
           </div>
 
           {visibleItems.length === 0 ? (
@@ -165,7 +165,7 @@ export default function NotificationsBell({ dark = false }) {
           ) : (
             <ul className="divide-y divide-slate-100">
               {visibleItems.map(n => (
-                <li key={n.notification_id} data-testid="notification-item" className={`px-4 py-3 ${n.read ? 'bg-white' : 'bg-indigo-50/50'}`}>
+                <li key={n.notification_id} data-testid="notification-item" className={`px-4 py-3 ${n.read ? 'bg-white' : 'bg-emerald-50/50'}`}>
                   <div className="flex items-start gap-3">
                     <button
                       type="button"
@@ -173,13 +173,13 @@ export default function NotificationsBell({ dark = false }) {
                       data-testid="notification-open"
                       className="flex items-start gap-3 min-w-0 flex-1 text-left cursor-pointer rounded-lg -m-1 p-1 hover:bg-slate-50 transition"
                     >
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-white flex-shrink-0 ${n.read ? 'bg-slate-400' : 'bg-gradient-to-br from-indigo-500 to-violet-600'}`}>
+                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-white flex-shrink-0 ${n.read ? 'bg-slate-400' : 'bg-gradient-to-br from-emerald-500 to-green-600'}`}>
                         <Trophy className="w-4 h-4" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="text-sm font-semibold text-slate-900">{n.title}</div>
                         <div className="text-xs text-slate-500 mt-0.5 line-clamp-2">{n.body || n.message || n.content || n.description || n.data?.body || n.data?.message || n.title}</div>
-                        <div className="text-[10px] text-slate-400 mt-1">{new Date(n.created_at).toLocaleString('en-GB', { timeZone: 'Europe/London' })}</div>
+                        <div className="text-[10px] text-slate-400 mt-1">{new Date(n.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' })}</div>
                       </div>
                     </button>
                     <button
@@ -187,7 +187,7 @@ export default function NotificationsBell({ dark = false }) {
                       onClick={() => setRead(n, !n.read)}
                       aria-label={n.read ? 'Mark unread' : 'Mark read'}
                       title={n.read ? 'Mark unread' : 'Mark read'}
-                      className="rounded-md p-1.5 text-slate-500 hover:bg-white hover:text-indigo-700 flex-shrink-0"
+                      className="rounded-md p-1.5 text-slate-500 hover:bg-white hover:text-emerald-700 flex-shrink-0"
                     >
                       {n.read ? <MailOpen className="h-4 w-4" /> : <Check className="h-4 w-4" />}
                     </button>
@@ -212,12 +212,12 @@ export default function NotificationsBell({ dark = false }) {
           >
             <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-slate-100">
               <div className="flex items-start gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-lg flex items-center justify-center text-white flex-shrink-0 bg-gradient-to-br from-indigo-500 to-violet-600">
+                <div className="w-9 h-9 rounded-lg flex items-center justify-center text-white flex-shrink-0 bg-gradient-to-br from-emerald-500 to-green-600">
                   <Trophy className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
                   <div className="font-display font-bold text-slate-900 break-words" data-testid="notification-detail-title">{detail.title}</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">{detail.created_at ? new Date(detail.created_at).toLocaleString('en-GB', { timeZone: 'Europe/London' }) : ''}</div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">{detail.created_at ? new Date(detail.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : ''}</div>
                 </div>
               </div>
               <button
@@ -249,7 +249,7 @@ export default function NotificationsBell({ dark = false }) {
                   type="button"
                   onClick={() => viewTicket(detail)}
                   data-testid="notification-view-ticket"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-bold text-white hover:bg-indigo-700 transition"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-sm font-bold text-white hover:bg-emerald-700 transition"
                 >
                   View Support Ticket <ExternalLink className="w-4 h-4" />
                 </button>
@@ -259,7 +259,7 @@ export default function NotificationsBell({ dark = false }) {
                   to={detail.target_url}
                   onClick={() => { setDetail(null); setOpen(false); }}
                   data-testid="notification-open-link"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400 px-3.5 py-2 text-sm font-bold text-[#1a1033] hover:bg-amber-300 transition"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-amber-400 px-3.5 py-2 text-sm font-bold text-[#142f1e] hover:bg-amber-300 transition"
                 >
                   View my result <ExternalLink className="w-4 h-4" />
                 </Link>

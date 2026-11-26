@@ -11,7 +11,7 @@ import { HallPublishButton } from '../HallPublishButton';
 import { createCommentator, roundFacts, winnerFacts } from './commentary';
 
 const errText = (e) => { const d = e?.response?.data?.detail; return typeof d === 'string' ? d : 'Request failed'; };
-const primary = 'inline-flex h-12 items-center gap-2 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 px-7 text-sm font-black tracking-wider text-[#1a1033] shadow-[0_0_28px_rgba(255,213,74,0.45)] transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-40';
+const primary = 'inline-flex h-12 items-center gap-2 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 px-7 text-sm font-black tracking-wider text-[#142f1e] shadow-[0_0_28px_rgba(255,213,74,0.45)] transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-40';
 
 function startState(mode, rounds, results) {
   if (mode !== 'official') return { round: 0, outcomes: [] };
@@ -108,7 +108,7 @@ export function DrawTheatre({ mode, contest, rounds, tickets, plan, results = []
       else {
         const r = await drawStudioAPI.drawRound(plan.plan_id, round);
         winners = r.result.winners;
-        if (r.resumed) setNotice(`Recovered: this round's official result was already fixed on ${new Date(r.result.drawn_at).toLocaleString('en-GB')}. Showing the same winners.`);
+        if (r.resumed) setNotice(`Recovered: this round's official result was already fixed on ${new Date(r.result.drawn_at).toLocaleString('en-IN')}. Showing the same winners.`);
         onChanged?.();
       }
       S.current.winners = winners;
@@ -164,7 +164,7 @@ export function DrawTheatre({ mode, contest, rounds, tickets, plan, results = []
         {(preview || replay) && <span className="pointer-events-none absolute bottom-3 right-3 hidden rounded-full sm:inline bg-rose-600/90 px-3 py-1 text-[10px] font-black tracking-widest text-white" data-testid="draw-preview-badge">{replay ? 'REPLAY · OFFICIAL RESULT' : 'PREVIEW · SIMULATED'}</span>}
         {(error || notice) && <div className={`absolute inset-x-4 top-12 mx-auto max-w-2xl rounded-xl border p-3 text-sm ${error ? 'border-rose-400/50 bg-rose-950/90 text-rose-100' : 'border-emerald-400/50 bg-emerald-950/90 text-emerald-100'}`} role={error ? 'alert' : 'status'} data-testid={error ? 'draw-stage-error' : 'draw-stage-notice'}>{error || notice}</div>}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0b0724]/95 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0a2112]/95 px-4 py-3">
         <div className="flex items-center gap-3"><StageSteps stage={stage} /><span className="text-xs font-bold text-white/60" data-testid="draw-stage-status">Round {round + 1}/{rounds.length} · {stage}</span>{capture.status && <span className={`rounded-full px-2 py-0.5 text-[10px] font-black ${capture.status === 'error' ? 'bg-rose-500/20 text-rose-200' : 'bg-emerald-500/15 text-emerald-200'}`} data-testid="draw-capture-status">{{ recording: '● Capturing winner clip', saving: 'Saving clip + screenshot…', saved: 'Clip + screenshot saved', error: 'Clip save failed' }[capture.status]}</span>}</div>
         <div className="flex flex-wrap items-center gap-2">
           {action && <button type="button" className={primary} disabled={!action[0] || busy} onClick={action[0] || undefined} data-testid="draw-stage-action">{stage === 'revealed' ? <ChevronRight className="h-5 w-5" /> : <Sparkles className="h-5 w-5" />}{action[1]}</button>}

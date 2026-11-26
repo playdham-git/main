@@ -45,7 +45,7 @@ function ExportPanel() {
           <option value="allow_paid_contests">Can enter paid contests</option><option value="allow_free_world_prizes">Can win Free World prizes</option>
           <option value="allow_promo_draws">Can enter promo draws</option><option value="allow_wallet_topups">Can top up</option><option value="allow_prize_claims">Can claim prizes</option></select>
       </div>
-      <Button onClick={download} className="mt-3 bg-[#6C2BFF] text-white" data-testid="export-download"><Download className="mr-1 h-4 w-4" />Download CSV</Button>
+      <Button onClick={download} className="mt-3 bg-[#1BD961] text-white" data-testid="export-download"><Download className="mr-1 h-4 w-4" />Download CSV</Button>
     </section>
   );
 }
@@ -61,7 +61,7 @@ export default function CountryAnalyticsAdmin() {
   const cols = GROUPS[group][1];
   return (
     <div className="space-y-5" data-testid="country-analytics-page">
-      <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900"><BarChart3 className="h-6 w-6 text-[#6C2BFF]" /> Analytics · Countries</h1>
+      <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900"><BarChart3 className="h-6 w-6 text-[#1BD961]" /> Analytics · Countries</h1>
       <div className="flex flex-wrap gap-2">
         {[7, 30, 90, 365].map((d) => <Button key={d} variant={days === d ? 'default' : 'outline'} onClick={() => setDays(d)} data-testid={`ca-days-${d}`}>{d} days</Button>)}
         <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter country" className="max-w-[220px]" data-testid="ca-search" />

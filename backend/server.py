@@ -408,7 +408,7 @@ app.mount("/api/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads"
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origin_regex=r'https?://(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|.*\.preview\.emergentagent\.com|prizeleague\.co\.uk|.*\.prizeleague\.co\.uk|.*\.emergent\.host)',
+    allow_origin_regex=r'https?://(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|.*\.preview\.emergentagent\.com|playdham\.com|.*\.playdham\.com|playdham\.co\.in|.*\.playdham\.co\.in|prizeleague\.co\.uk|.*\.prizeleague\.co\.uk|.*\.emergent\.host)',
     allow_methods=['*'],
     allow_headers=['*'],
 )

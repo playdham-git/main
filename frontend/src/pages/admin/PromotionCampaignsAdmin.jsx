@@ -170,9 +170,9 @@ export default function PromotionCampaignsAdmin() {
               <Field label="Token reward" type="number" min="1" max="1000" value={form.reward_tokens} onChange={(value) => setForm({ ...form, reward_tokens: value })} />
             ) : form.requires_draw && (
               <>
-                <Field label="Total prize (£)" type="number" min="0" value={form.prize_total_gbp} onChange={(value) => setForm({ ...form, prize_total_gbp: value })} />
+                <Field label="Total prize (₹)" type="number" min="0" value={form.prize_total_gbp} onChange={(value) => setForm({ ...form, prize_total_gbp: value })} />
                 <Field label="Number of winners" type="number" min="1" value={form.winner_count} onChange={(value) => setForm({ ...form, winner_count: value })} />
-                <Field label="Prize per winner (£)" type="number" min="0" value={form.prize_per_winner_gbp} onChange={(value) => setForm({ ...form, prize_per_winner_gbp: value })} />
+                <Field label="Prize per winner (₹)" type="number" min="0" value={form.prize_per_winner_gbp} onChange={(value) => setForm({ ...form, prize_per_winner_gbp: value })} />
               </>
             )}
             <Field label="Mobile artwork URL" value={form.mobile_image_url || ''} onChange={(value) => setForm({ ...form, mobile_image_url: value })} />
@@ -236,7 +236,7 @@ export default function PromotionCampaignsAdmin() {
               {drawState && <div className="mt-3 text-xs text-slate-500">{drawState.eligible_ticket_count} entries · {drawState.eligible_user_count} unique users</div>}
               {drawState?.draw?.winners?.length > 0 && <div className="mt-3 divide-y divide-slate-100 rounded-lg border border-slate-100">
                 {drawState.draw.winners.map((winner) => <div key={winner.place} className="flex flex-wrap items-center justify-between gap-3 px-3 py-2">
-                  <div className="text-sm"><b>#{winner.place}</b> {winner.user?.name || winner.user?.username || winner.user_id} · ticket {winner.ticket_number} · £{winner.prize_gbp} prize</div>
+                  <div className="text-sm"><b>#{winner.place}</b> {winner.user?.name || winner.user?.username || winner.user_id} · ticket {winner.ticket_number} · ₹{winner.prize_gbp} prize</div>
                   <div className="flex gap-2 text-xs">
                     {winner.verification_status !== 'verified' && <button type="button" disabled={!!drawBusy} onClick={() => winnerAction(campaign, winner, 'verify')} className="rounded-md border px-2.5 py-1.5 font-bold">Verify</button>}
                     {winner.payment_status !== 'paid' && <button type="button" disabled={!!drawBusy || winner.verification_status !== 'verified'} onClick={() => winnerAction(campaign, winner, 'pay')} className="rounded-md bg-emerald-700 px-2.5 py-1.5 font-bold text-white disabled:opacity-40">Credit prize</button>}

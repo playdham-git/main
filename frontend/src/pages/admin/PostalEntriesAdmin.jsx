@@ -15,7 +15,7 @@ const STATUSES = [
   { key: 'under_review',  label: 'Under review',  colour: 'bg-amber-100 text-amber-700' },
   { key: 'validated',     label: 'Validated',     colour: 'bg-emerald-100 text-emerald-700' },
   { key: 'rejected',      label: 'Rejected',      colour: 'bg-rose-100 text-rose-700' },
-  { key: 'allocated',     label: 'Allocated',     colour: 'bg-indigo-100 text-indigo-700' },
+  { key: 'allocated',     label: 'Allocated',     colour: 'bg-emerald-100 text-emerald-700' },
   { key: 'duplicate',     label: 'Duplicate',     colour: 'bg-stone-100 text-stone-700' },
   { key: 'late_entry',    label: 'Late entry',    colour: 'bg-orange-100 text-orange-700' },
 ];
@@ -76,7 +76,7 @@ export default function PostalEntriesAdmin() {
     <div className="p-6" data-testid="postal-admin">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <Mailbox className="w-5 h-5 text-indigo-600" />
+          <Mailbox className="w-5 h-5 text-emerald-600" />
           <h1 className="font-display font-extrabold text-2xl">Postal Entries</h1>
         </div>
         <Button onClick={() => setShowCreate(true)} className="pl-btn-purple text-white" data-testid="postal-new-btn">
@@ -97,7 +97,7 @@ export default function PostalEntriesAdmin() {
               data-testid={`postal-tab-${s.key}`}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
                 isActive
-                  ? 'bg-indigo-600 text-white border-indigo-600'
+                  ? 'bg-emerald-600 text-white border-emerald-600'
                   : `${s.colour} border-transparent hover:bg-white hover:border-slate-200`
               }`}
             >
@@ -127,7 +127,7 @@ export default function PostalEntriesAdmin() {
             <tbody>
               {entries.map(e => (
                 <tr key={e.entry_id} className="border-t border-slate-100 hover:bg-slate-50 cursor-pointer" onClick={() => setSelected(e)}>
-                  <td className="p-3 text-slate-500 whitespace-nowrap">{e.received_at ? new Date(e.received_at).toLocaleString('en-GB') : '—'}</td>
+                  <td className="p-3 text-slate-500 whitespace-nowrap">{e.received_at ? new Date(e.received_at).toLocaleString('en-IN') : '—'}</td>
                   <td className="p-3">
                     <div className="font-semibold text-slate-900">{e.entrant_name}</div>
                     <div className="text-xs text-slate-500">{e.entrant_email || e.entrant_public_id || '—'}</div>
@@ -156,7 +156,7 @@ export default function PostalEntriesAdmin() {
                 <div><span className="text-slate-500">Contest:</span> {selected.contest_slug || '—'}</div>
                 <div><span className="text-slate-500">Envelope ref:</span> {selected.envelope_reference || '—'}</div>
                 <div><span className="text-slate-500">Skill answer:</span> {selected.skill_answer || '—'}</div>
-                <div><span className="text-slate-500">Postmarked:</span> {selected.postmark_date ? new Date(selected.postmark_date).toLocaleDateString('en-GB') : '—'}</div>
+                <div><span className="text-slate-500">Postmarked:</span> {selected.postmark_date ? new Date(selected.postmark_date).toLocaleDateString('en-IN') : '—'}</div>
               </div>
               <div>
                 <Label>Internal notes</Label>
@@ -180,7 +180,7 @@ export default function PostalEntriesAdmin() {
                   <ul className="text-xs space-y-1">
                     {selected.audit.map((a, i) => (
                       <li key={i} className="flex gap-2">
-                        <span className="text-slate-400">{new Date(a.at).toLocaleString('en-GB')}</span>
+                        <span className="text-slate-400">{new Date(a.at).toLocaleString('en-IN')}</span>
                         <span className="text-slate-700"><strong>{a.status || 'note'}</strong> by {a.reviewer}</span>
                         {a.note && <span className="text-slate-500">— {a.note}</span>}
                       </li>

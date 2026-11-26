@@ -59,7 +59,7 @@ def _sendgrid_sync(to, subject, body, action_url, action_label, unsubscribe_url)
     from html import escape
 
     key = os.getenv('SENDGRID_API_KEY', '').strip()
-    sender = os.getenv('SENDGRID_FROM_EMAIL', 'info@prizeleague.co.uk').strip()
+    sender = os.getenv('SENDGRID_FROM_EMAIL', 'info@playdham.com').strip()
     if not key:
         return False, 'SENDGRID_API_KEY is not configured'
     if not _email({'email': sender}):
@@ -163,7 +163,7 @@ class Audience(BaseModel):
 class CampaignInput(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     message: str = Field(min_length=1, max_length=10000)
-    action_url: str = Field(default='https://prizeleague.co.uk/', min_length=8, max_length=2000)
+    action_url: str = Field(default='https://playdham.com/', min_length=8, max_length=2000)
     action_label: str = Field(default='View offer', min_length=1, max_length=80)
     alert_type: str = 'custom'
     channels: list[Literal['email', 'sms', 'whatsapp', 'in_app', 'web_push', 'native_push']] = Field(min_length=1, max_length=6)
@@ -228,7 +228,7 @@ async def _process(campaign_id):
                         status, reason = 'skipped', 'Missing or invalid email'
                     else:
                         c = await db.alert_campaigns.find_one({'campaign_id': campaign_id})
-                        base = os.getenv('PUBLIC_SITE_URL', 'https://prizeleague.co.uk').rstrip('/')
+                        base = os.getenv('PUBLIC_SITE_URL', 'https://playdham.com').rstrip('/')
                         # Per-user random token stored server-side (no secret in URL construction).
                         token = d.get('unsubscribe_token')
                         link = f'{base}/api/marketing/unsubscribe/{token}'
@@ -248,7 +248,7 @@ async def _process(campaign_id):
                     from services.push_delivery import send_web_push_to_user
                     action_url = d.get('action_url') or ''
                     parsed_action = urlparse(action_url)
-                    public_origin = urlparse(os.getenv('PUBLIC_SITE_URL', 'https://prizeleague.co.uk'))
+                    public_origin = urlparse(os.getenv('PUBLIC_SITE_URL', 'https://playdham.com'))
                     target_url = '/my-account/notifications'
                     if parsed_action.scheme == public_origin.scheme and parsed_action.netloc == public_origin.netloc:
                         target_url = parsed_action.path or '/'

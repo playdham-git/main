@@ -1,11 +1,11 @@
 :root {
-  --fw-accent: #6724c7;
-  --fw-accent-strong: #5620bd;
-  --fw-accent-soft: #f1edff;
+  --fw-accent: #2c9452;
+  --fw-accent-strong: #288d4d;
+  --fw-accent-soft: #effdf4;
   --fw-ink: #071226;
   --fw-muted: #39465a;
   --fw-card: #ffffff;
   --fw-soft: #fbf9ff;
-  --fw-line: #d8c8fa;
+  --fw-line: #cef4dc;
   --fw-on-accent: #ffffff;
 }

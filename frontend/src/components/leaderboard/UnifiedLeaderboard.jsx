@@ -141,7 +141,7 @@ export default function UnifiedLeaderboard({
         value={selectedId || ''}
         onChange={(event) => setSelectedId(event.target.value)}
         data-testid="mobile-lb-select"
-        className="mb-3 w-full rounded-xl border border-white/10 bg-[#161433] px-3 py-3 text-sm font-semibold text-white"
+        className="mb-3 w-full rounded-xl border border-white/10 bg-[#0D2A1A] px-3 py-3 text-sm font-semibold text-white"
       >
         {contests.length === 0 && (
           <option value="">No contests available</option>
@@ -158,7 +158,7 @@ export default function UnifiedLeaderboard({
         ))}
       </select>
 
-      <div className="mb-4 rounded-2xl bg-gradient-to-br from-slate-900 via-fuchsia-900 to-orange-800 px-4 py-4 text-white">
+      <div className="mb-4 rounded-2xl bg-gradient-to-br from-slate-900 via-lime-900 to-orange-800 px-4 py-4 text-white">
         <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-white">
           Contest Leaderboard
         </div>
@@ -274,8 +274,8 @@ export default function UnifiedLeaderboard({
             </div>
           )}
 
-          <div className="overflow-hidden rounded-xl border border-white/20 bg-[#161433]">
-            <div className="grid grid-cols-[34px_1fr_58px_70px_42px_52px] gap-1 border-b border-white/20 bg-[#241B49] px-2 py-2 text-[8px] font-bold uppercase tracking-wide text-white">
+          <div className="overflow-hidden rounded-xl border border-white/20 bg-[#0D2A1A]">
+            <div className="grid grid-cols-[34px_1fr_58px_70px_42px_52px] gap-1 border-b border-white/20 bg-[#20442D] px-2 py-2 text-[8px] font-bold uppercase tracking-wide text-white">
               <span>Rank</span>
               <span>Name</span>
               <span className="text-center">Accuracy</span>
@@ -309,7 +309,7 @@ export default function UnifiedLeaderboard({
                         entry.user_id ||
                         `${entry.rank}-${entry.public_id || 'player'}`
                       }
-                      className={`grid grid-cols-[34px_1fr_58px_70px_42px_52px] items-center gap-1 px-2 py-2 bg-[#161433] ${
+                      className={`grid grid-cols-[34px_1fr_58px_70px_42px_52px] items-center gap-1 px-2 py-2 bg-[#0D2A1A] ${
                         isMe ? 'bg-[#FFD54A]/25' : ''
                       }`}
                       data-testid={`mobile-lb-row-${entry.rank}`}

@@ -16,7 +16,7 @@
   width: min(94vw, 430px);
   padding: 10px 12px;
 
-  background: linear-gradient(135deg, #1b1440 0%, #2a1c63 100%);
+  background: linear-gradient(135deg, #193b25 0%, #245b38 100%);
   border: 1px solid rgba(255, 213, 74, 0.35);
   border-radius: 16px;
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
@@ -43,9 +43,9 @@
   height: 38px;
   flex-shrink: 0;
   border-radius: 12px;
-  background: linear-gradient(135deg, #8b5cff, #6c2bff);
+  background: linear-gradient(135deg, #36e677, #1bd961);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(108, 43, 255, 0.45);
+  box-shadow: 0 6px 16px rgba(27, 217, 97, 0.45);
 }
 
 .pl-install-copy {
@@ -76,7 +76,7 @@
   border-radius: 999px;
   font-size: 13px;
   font-weight: 800;
-  color: #1b1440;
+  color: #193b25;
   background: linear-gradient(180deg, #ffe27a, #ffd54a);
   box-shadow: 0 6px 16px rgba(255, 213, 74, 0.35);
   transition: transform 0.15s ease, box-shadow 0.15s ease;

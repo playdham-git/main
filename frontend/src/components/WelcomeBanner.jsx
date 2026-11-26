@@ -6,7 +6,7 @@ export const WelcomeBanner = () => {
   useEffect(() => { localStorage.removeItem('pl_welcome_pending'); }, []);
   if (!show) return null;
   return (
-    <div className="fixed inset-x-3 top-24 z-50 mx-auto max-w-lg rounded-2xl border border-white/15 bg-[#14082e]/95 p-5 text-white shadow-2xl backdrop-blur-md" data-testid="welcome-banner">
+    <div className="fixed inset-x-3 top-24 z-50 mx-auto max-w-lg rounded-2xl border border-white/15 bg-[#0c2a17]/95 p-5 text-white shadow-2xl backdrop-blur-md" data-testid="welcome-banner">
       <button type="button" onClick={() => setShow(false)} aria-label="Close" className="absolute right-3 top-3 text-white/60 hover:text-white" data-testid="welcome-banner-close"><X className="h-5 w-5" /></button>
       <h3 className="font-display text-xl font-extrabold">Welcome to Playdham!</h3>
       <p className="mt-1 text-sm text-white/70">Pick a world to start playing:</p>

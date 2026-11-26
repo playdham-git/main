@@ -342,7 +342,7 @@ export default function PlayGame() {
         <MusicToggle />
       </div>
 
-      <div className="bg-gradient-to-br from-slate-900 via-indigo-900 to-fuchsia-900 text-white rounded-3xl p-6 mb-6 relative overflow-hidden">
+      <div className="bg-gradient-to-br from-slate-900 via-emerald-900 to-lime-900 text-white rounded-3xl p-6 mb-6 relative overflow-hidden">
         <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-orange-500/20 blur-3xl" />
 
         <div className="relative">
@@ -370,7 +370,7 @@ export default function PlayGame() {
           data-testid="game-introduction"
         >
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#6C2BFF]/10 text-[#6C2BFF] flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl bg-[#1BD961]/10 text-[#1BD961] flex items-center justify-center">
               <ShieldCheck className="w-6 h-6" />
             </div>
 
@@ -411,7 +411,7 @@ export default function PlayGame() {
             </div>
           </div>
 
-          <div className="mt-5 rounded-2xl border border-[#6C2BFF]/20 bg-[#6C2BFF]/5 p-4">
+          <div className="mt-5 rounded-2xl border border-[#1BD961]/20 bg-[#1BD961]/5 p-4">
             <div className="font-bold text-slate-900">Practice mode</div>
             <p className="text-sm text-slate-600 mt-1">
               Practice does not consume an attempt, submit a score, or affect
@@ -515,7 +515,7 @@ export default function PlayGame() {
           data-testid="official-attempt-ready"
         >
           <div className="text-center">
-            <Play className="w-14 h-14 text-[#6C2BFF] mx-auto" />
+            <Play className="w-14 h-14 text-[#1BD961] mx-auto" />
 
             <h2 className="font-display text-2xl font-extrabold text-slate-900 mt-4">
               Ready for an official attempt?

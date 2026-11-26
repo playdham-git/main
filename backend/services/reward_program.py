@@ -548,7 +548,7 @@ async def _complete_influencer_if_eligible(
         expires_at = now + timedelta(days=int(expiry_days)) if expiry_days else None
         grant = await create_grant(
             db, user_id=user_id, amount=reward_tokens, expires_at=expires_at,
-            actor_id="campaign-system", actor_email="campaign-system@prizeleague.co.uk",
+            actor_id="campaign-system", actor_email="campaign-system@playdham.com",
             reason=f"Campaign {promo['code']} qualifying top-up and entry reward",
             ref_key=f"influencer-qualifying:{attribution['attribution_id']}",
             source="influencer_campaign",

@@ -173,7 +173,7 @@ async def publish_winner(contest_id: str, request: Request):
         if uid == winner_uid:
             await notify(db, user_id=uid, kind='winner_alert',
                          title=f'🏆 You won “{c.get("title", "the contest")}”!',
-                         body=f'Ticket #{int(tn)} is the winning number. Prize £{prize_amt:.0f} — our team will be in touch to arrange payout.',
+                         body=f'Ticket #{int(tn)} is the winning number. Prize ₹{prize_amt:.0f} — our team will be in touch to arrange payout.',
                          contest_id=contest_id)
         else:
             await notify(db, user_id=uid, kind='draw_result',

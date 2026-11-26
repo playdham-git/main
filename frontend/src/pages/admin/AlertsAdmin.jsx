@@ -2056,7 +2056,7 @@ const TEMPLATE_CATEGORIES = {
   }
 };
 
-const PRIZE_LEAGUE_URL = 'https://prizeleague.co.uk/';
+const PRIZE_LEAGUE_URL = 'https://playdham.com/';
 
 const CATEGORY_KEYS = Object.keys(TEMPLATE_CATEGORIES);
 const escapeOptionText = value => String(value).replace(/[&<>"']/g, character => ({
@@ -2146,7 +2146,7 @@ function AlertsAdminContent() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
       const [estimate, setEstimate] = useState(null);
-      const [rates, setRates] = useState({ currency: 'GBP', sms_per_segment: '', email_per_message: '' });
+      const [rates, setRates] = useState({ currency: 'INR', sms_per_segment: '', email_per_message: '' });
       const [ratesDirty, setRatesDirty] = useState(false);
       const [costLoading, setCostLoading] = useState(false);
   const [templateCategory, setTemplateCategory] = useState(CATEGORY_KEYS[0]);
@@ -2230,7 +2230,7 @@ function AlertsAdminContent() {
   useEffect(() => { loadCampaigns(); }, []);
       useEffect(() => {
             adminAPI.alertCostRates().then(data => setRates({
-                  currency: data.currency || 'GBP', sms_per_segment: data.sms_per_segment ?? '', email_per_message: data.email_per_message ?? '',
+                  currency: data.currency || 'INR', sms_per_segment: data.sms_per_segment ?? '', email_per_message: data.email_per_message ?? '',
             })).catch(e => setError(apiErrorMessage(e, 'Unable to load alert cost rates.')));
       }, []);
       useEffect(() => { setEstimate(null); }, [form, audienceMode, selectedUsers, winnerSource, winnerRef]);
@@ -2402,7 +2402,7 @@ function AlertsAdminContent() {
     <div className="space-y-6">
       <div>
         <div className="flex items-center gap-2">
-          <Bell className="h-6 w-6 text-[#6C2BFF]" />
+          <Bell className="h-6 w-6 text-[#1BD961]" />
           <h1 className="text-2xl font-bold text-slate-900">Alerts</h1>
         </div>
                         <p className="mt-1 text-sm text-slate-500">
@@ -2420,7 +2420,7 @@ function AlertsAdminContent() {
             {[['range','Registration range'],['users','Specific users'],['winners','Winners']].map(([v,l]) => (
               <button key={v} type="button" onClick={() => setAudienceMode(v)}
                 data-testid={`audience-mode-${v}`}
-                className={`rounded-full border px-4 py-2 text-sm font-semibold ${audienceMode === v ? 'border-[#6C2BFF] bg-[#6C2BFF] text-white' : 'border-slate-300 bg-white text-slate-700'}`}>{l}</button>
+                className={`rounded-full border px-4 py-2 text-sm font-semibold ${audienceMode === v ? 'border-[#1BD961] bg-[#1BD961] text-white' : 'border-slate-300 bg-white text-slate-700'}`}>{l}</button>
             ))}
           </div>
         </div>
@@ -2454,7 +2454,7 @@ function AlertsAdminContent() {
                 {searchResults.map(u => (
                   <button key={u.user_id} type="button" onClick={() => addUser(u)}
                     data-testid={`user-search-result-${u.user_id}`}
-                    className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-violet-50">
+                    className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-green-50">
                     <span><span className="font-semibold">{u.name || u.public_id}</span> <span className="text-slate-400">{u.email}</span></span>
                     <span className="text-xs text-slate-400">{u.public_id}</span>
                   </button>
@@ -2471,9 +2471,9 @@ function AlertsAdminContent() {
           </div>
           <div className="flex flex-wrap gap-2" data-testid="selected-recipients">
             {selectedUsers.map(u => (
-              <span key={u.user_id} className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-800">
+              <span key={u.user_id} className="inline-flex items-center gap-1 rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">
                 {u.public_id || u.user_id}
-                <button type="button" onClick={() => removeUser(u.user_id)} className="hover:text-violet-900">×</button>
+                <button type="button" onClick={() => removeUser(u.user_id)} className="hover:text-green-900">×</button>
               </span>
             ))}
             {!selectedUsers.length && <span className="text-xs text-slate-400">No recipients selected yet.</span>}
@@ -2562,7 +2562,7 @@ function AlertsAdminContent() {
           <div className="mb-2 text-sm font-semibold text-slate-700">Channels</div>
           <div className="flex flex-wrap gap-2">
                                     {[['in_app','In-App'],['email','Email'],['sms','SMS'],['whatsapp','WhatsApp'],['web_push','Web Push'],['native_push','Native Push']].map(([v,l]) => (
-              <button key={v} type="button" onClick={() => toggleChannel(v)} className={`rounded-full border px-4 py-2 text-sm font-semibold ${form.channels.includes(v) ? 'border-[#6C2BFF] bg-[#6C2BFF] text-white' : 'border-slate-300 bg-white text-slate-700'}`}>{l}</button>
+              <button key={v} type="button" onClick={() => toggleChannel(v)} className={`rounded-full border px-4 py-2 text-sm font-semibold ${form.channels.includes(v) ? 'border-[#1BD961] bg-[#1BD961] text-white' : 'border-slate-300 bg-white text-slate-700'}`}>{l}</button>
             ))}
           </div>
                               <p className="mt-2 text-xs text-slate-500">Web Push requires the user to enable browser notifications. Native Push stays skipped until a native app and provider are connected. Existing Email, SMS, and In-App behavior is unchanged.</p>
@@ -2596,7 +2596,7 @@ function AlertsAdminContent() {
                               <div className="mt-3 grid gap-3 sm:grid-cols-3">
                                     <label className="text-sm font-semibold text-slate-700">Currency
                                             <select value={rates.currency} onChange={event => { setRates({ ...rates, currency: event.target.value }); setRatesDirty(true); setEstimate(null); }} className="mt-1 w-full rounded border border-slate-300 px-3 py-2">
-                                                <option>GBP</option><option>USD</option><option>EUR</option>
+                                                <option>INR</option><option>GBP</option><option>USD</option><option>EUR</option>
                                           </select>
                                     </label>
                                     <label className="text-sm font-semibold text-slate-700">SMS rate per segment
@@ -2627,7 +2627,7 @@ function AlertsAdminContent() {
                               </div>
                               <article className="max-w-xl rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
                                     <div className="flex items-start gap-3">
-                                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-white"><Bell className="h-4 w-4" /></span>
+                                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-green-600 text-white"><Bell className="h-4 w-4" /></span>
                                           <div className="min-w-0 flex-1">
                                                 <h3 className="break-words text-sm font-bold text-slate-900">{form.title.trim() || 'Your notification title'}</h3>
                                                 <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-600">{form.message.trim() || 'Your message will appear here.'}</p>
@@ -2637,7 +2637,7 @@ function AlertsAdminContent() {
                               </article>
                         </section>
 
-        <button disabled={loading || targetCount < 1 || targetCount > 10000} className="inline-flex items-center gap-2 rounded-xl bg-[#6C2BFF] px-5 py-3 font-bold text-white disabled:opacity-50">
+        <button disabled={loading || targetCount < 1 || targetCount > 10000} className="inline-flex items-center gap-2 rounded-xl bg-[#1BD961] px-5 py-3 font-bold text-white disabled:opacity-50">
           <Send className="h-4 w-4" /> {loading ? 'Sending…' : 'Send Alert'}
         </button>
       </form>

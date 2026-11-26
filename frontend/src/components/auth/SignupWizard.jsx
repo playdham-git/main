@@ -78,7 +78,7 @@ export default function SignupWizard() {
     dob: '',
     password: '',
     phone: '',
-    country: 'GB',
+    country: 'IN',
     normalizedPhone: '',
     phoneCode: '',
     address: '',
@@ -585,7 +585,7 @@ export default function SignupWizard() {
           className={
             `h-1.5 rounded-full flex-1 transition-colors ${
               number <= step
-                ? 'bg-[#6C2BFF]'
+                ? 'bg-[#1BD961]'
                 : 'bg-slate-200'
             }`
           }
@@ -830,8 +830,8 @@ export default function SignupWizard() {
             Back
           </button>
 
-          <div className="w-12 h-12 rounded-full bg-[#6C2BFF]/10 flex items-center justify-center">
-            <Mail className="w-6 h-6 text-[#6C2BFF]" />
+          <div className="w-12 h-12 rounded-full bg-[#1BD961]/10 flex items-center justify-center">
+            <Mail className="w-6 h-6 text-[#1BD961]" />
           </div>
 
           <h3 className="font-display font-extrabold text-2xl text-slate-900">
@@ -886,7 +886,7 @@ export default function SignupWizard() {
               busy ||
               emailCooldown > 0
             }
-            className="block mx-auto text-[#6C2BFF] disabled:text-slate-400 text-sm font-semibold"
+            className="block mx-auto text-[#1BD961] disabled:text-slate-400 text-sm font-semibold"
             data-testid="signup-email-resend"
           >
             {emailCooldown > 0
@@ -909,8 +909,8 @@ export default function SignupWizard() {
             Back
           </button>
 
-          <div className="w-12 h-12 rounded-full bg-[#6C2BFF]/10 flex items-center justify-center">
-            <Phone className="w-6 h-6 text-[#6C2BFF]" />
+          <div className="w-12 h-12 rounded-full bg-[#1BD961]/10 flex items-center justify-center">
+            <Phone className="w-6 h-6 text-[#1BD961]" />
           </div>
 
           <h3 className="font-display font-extrabold text-2xl text-slate-900">
@@ -985,8 +985,8 @@ export default function SignupWizard() {
             Back
           </button>
 
-          <div className="w-12 h-12 rounded-full bg-[#6C2BFF]/10 flex items-center justify-center">
-            <ShieldCheck className="w-6 h-6 text-[#6C2BFF]" />
+          <div className="w-12 h-12 rounded-full bg-[#1BD961]/10 flex items-center justify-center">
+            <ShieldCheck className="w-6 h-6 text-[#1BD961]" />
           </div>
 
           <h3 className="font-display font-extrabold text-2xl text-slate-900">
@@ -1039,7 +1039,7 @@ export default function SignupWizard() {
               busy ||
               phoneCooldown > 0
             }
-            className="block mx-auto text-[#6C2BFF] disabled:text-slate-400 text-sm font-semibold"
+            className="block mx-auto text-[#1BD961] disabled:text-slate-400 text-sm font-semibold"
             data-testid="signup-resend"
           >
             {phoneCooldown > 0
@@ -1065,7 +1065,7 @@ export default function SignupWizard() {
           {rules?.prize_notice && <p className="rounded-lg bg-amber-50 p-3 text-xs text-amber-900" data-testid="signup-intl-notice">{rules.prize_notice}</p>}
 
           <div className="w-12 h-12 rounded-full bg-[#FFD54A]/20 flex items-center justify-center">
-            <ScrollText className="w-6 h-6 text-[#6C2BFF]" />
+            <ScrollText className="w-6 h-6 text-[#1BD961]" />
           </div>
 
           <h3 className="font-display font-extrabold text-2xl text-slate-900">
@@ -1099,7 +1099,7 @@ export default function SignupWizard() {
             <Link
               to="/terms"
               target="_blank"
-              className="text-[#6C2BFF] underline"
+              className="text-[#1BD961] underline"
             >
               Terms &amp; Conditions
             </Link>
@@ -1108,12 +1108,12 @@ export default function SignupWizard() {
             <Link
               to="/privacy"
               target="_blank"
-              className="text-[#6C2BFF] underline"
+              className="text-[#1BD961] underline"
             >
               Privacy Policy
             </Link>
 
-            , and confirm you&apos;re 18+, {data.country === 'GB' ? 'a UK resident' : 'that the country of residence you selected is correct'},
+            , and confirm you&apos;re 18+, {data.country === 'IN' ? 'an Indian resident' : 'that the country of residence you selected is correct'},
             and play responsibly.
             Prizes are subject to KYC. Free
             postal entry is always available.

@@ -6,8 +6,8 @@ import { Button } from '../components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../components/ui/dialog';
 import { api } from '../lib/api';
 
-const money = (value) => `£${Number(value || 0).toLocaleString('en-GB')}`;
-const formatDate = (value) => value ? new Date(value).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : 'Not set';
+const money = (value) => `₹${Number(value || 0).toLocaleString('en-IN')}`;
+const formatDate = (value) => value ? new Date(value).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : 'Not set';
 
 function campaignState(campaign) {
   const now = Date.now();

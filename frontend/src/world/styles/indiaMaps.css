@@ -1,0 +1,11 @@
+/* Playdham India map theme: Championships 1-10 feature famous Indian landmarks (4K). */
+.pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="1"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-1.jpg') !important; }
+.pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="2"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-2.jpg') !important; }
+.pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="3"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-3.jpg') !important; }
+.pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="4"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-4.jpg') !important; }
+.pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="5"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-5.jpg') !important; }
+.pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="6"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-6.jpg') !important; }
+.pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="7"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-7.jpg') !important; }
+.pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="8"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-8.jpg') !important; }
+.pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="9"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-9.jpg') !important; }
+.pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="10"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-10.jpg') !important; }

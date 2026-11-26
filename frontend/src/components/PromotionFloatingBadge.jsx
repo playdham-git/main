@@ -154,7 +154,7 @@ export default function PromotionFloatingBadge() {
         touchAction: 'none',
       }}
       data-testid="promotion-floating-badge"
-      className={`fixed z-[80] select-none rounded-full border-2 border-[#FFD54A] bg-[#0B0D1F]/95 px-3 py-2.5 sm:px-4 sm:py-3 text-white shadow-2xl backdrop-blur-md transition-transform ${dragging ? 'scale-105 cursor-grabbing' : 'hover:scale-105 cursor-grab'}`}
+      className={`fixed z-[80] select-none rounded-full border-2 border-[#FFD54A] bg-[#071A10]/95 px-3 py-2.5 sm:px-4 sm:py-3 text-white shadow-2xl backdrop-blur-md transition-transform ${dragging ? 'scale-105 cursor-grabbing' : 'hover:scale-105 cursor-grab'}`}
     >
       <button
         type="button"
@@ -168,7 +168,7 @@ export default function PromotionFloatingBadge() {
         <X className="h-3.5 w-3.5" />
       </button>
       <span className="flex items-center gap-2">
-        <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#FFD54A] to-[#FFB300] text-[#0B0D1F] shadow-lg">
+        <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#FFD54A] to-[#FFB300] text-[#071A10] shadow-lg">
           <Gift className="h-4 w-4 sm:h-5 sm:w-5" />
         </span>
         <span className="text-left leading-tight">
@@ -177,7 +177,7 @@ export default function PromotionFloatingBadge() {
             {settings.text || (cfg.campaign_type === 'token_credit'
               ? `CLAIM ${cfg.reward_tokens || 0} TOKENS`
               : cfg.prize_total_gbp
-                ? `WIN UP TO £${Number(cfg.prize_total_gbp).toLocaleString('en-GB')}`
+                ? `WIN UP TO ₹${Number(cfg.prize_total_gbp).toLocaleString('en-IN')}`
                 : 'CLAIM YOUR REWARD')}
           </span>
         </span>

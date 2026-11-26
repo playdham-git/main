@@ -95,7 +95,7 @@ async def edit_winner(winner_id: str, body: EditIn, request: Request):
                                                 {"_id": 0, "prize_amount": 1})]
     total = round(sum(float(x["prize_amount"]) for x in others) + amount, 2)
     if total > budget or total > round(float(plan.get("published_prize") or 0), 2):
-        raise HTTPException(status_code=422, detail=f"Total rewards £{total:.2f} would exceed the approved prize budget £{budget:.2f}")
+        raise HTTPException(status_code=422, detail=f"Total rewards ₹{total:.2f} would exceed the approved prize budget ₹{budget:.2f}")
     entry = {"at": _now(), "by": admin.get("email"), "reason": body.reason.strip(),
              "from": {"prize_amount": w["prize_amount"], "reward_type": w.get("reward_type")},
              "to": {"prize_amount": amount, "reward_type": body.reward_type}}

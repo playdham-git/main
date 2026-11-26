@@ -24,7 +24,7 @@ const load = () => {
 
 export const gbpText = (value) => {
   const n = Number(value || 0);
-  return `\u00a3${Number.isInteger(n) ? n : n.toFixed(2)}`;
+  return `\u20b9${Number.isInteger(n) ? n : n.toFixed(2)}`;
 };
 
 export const tokensText = (value) => {

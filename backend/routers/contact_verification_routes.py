@@ -148,7 +148,7 @@ async def send_verification_link(user_id: str, channel: str, request: Request):
         'target': target, 'original': original, 'was_verified': bool(user.get(f'{channel}_verified')),
         'created_at': now, 'expires_at': now + LINK_TTL, 'used': False,
     })
-    site = (os.getenv('PUBLIC_SITE_URL') or 'https://prizeleague.co.uk').rstrip('/')
+    site = (os.getenv('PUBLIC_SITE_URL') or 'https://playdham.com').rstrip('/')
     link = f'{site}/api/verify-contact?token={quote(token)}'
     try:
         if channel == 'email':

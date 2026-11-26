@@ -119,7 +119,7 @@ export default function GamePreviewSection({ mobile = false }) {
       <div className="max-w-7xl mx-auto px-4 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-7">
           <div>
-            <div className="text-xs uppercase tracking-[0.2em] text-[#6C2BFF] font-extrabold">
+            <div className="text-xs uppercase tracking-[0.2em] text-[#1BD961] font-extrabold">
               Free Game Preview
             </div>
 
@@ -137,7 +137,7 @@ export default function GamePreviewSection({ mobile = false }) {
           <LeaderboardButton testId="home-preview-leaderboard-link" light />
           <Link
             to="/games"
-            className="inline-flex items-center gap-2 text-[#6C2BFF] font-extrabold"
+            className="inline-flex items-center gap-2 text-[#1BD961] font-extrabold"
             data-testid="home-all-preview-games"
           >
             Explore all games

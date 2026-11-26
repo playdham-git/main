@@ -117,7 +117,7 @@ export default function HeroBanner({ contests = [] }) {
                     className="w-full h-full object-cover"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D1F] via-[#0B0D1F]/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071A10] via-[#071A10]/40 to-transparent" />
 
                   <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-500 text-white text-[11px] font-bold uppercase tracking-widest">
                     <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" /> Live

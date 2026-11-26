@@ -6,7 +6,7 @@ import { drawPhase, elapsed } from './timeline';
 
 export const CENTER = new THREE.Vector3(0, 2.05, 0);
 const R = 1.5;
-const TINTS = ['#ffe9a3', '#ffc4e1', '#c9d8ff', '#ffffff', '#ffd3a8', '#d9c4ff'];
+const TINTS = ['#ffe9a3', '#ffc4e1', '#c9d8ff', '#ffffff', '#ffd3a8', '#caf9db'];
 const ease = (x) => 1 - (1 - x) ** 3;
 
 function rand(seed) {
@@ -166,12 +166,12 @@ export function Machine({ S, numbers, roundIndex }) {
         <mesh rotation-x={Math.PI / 2}><torusGeometry args={[R + 0.04, 0.045, 16, 128]} /><meshStandardMaterial {...gold} /></mesh>
         <group><mesh><torusGeometry args={[R + 0.06, 0.035, 16, 128]} /><meshStandardMaterial {...gold} /></mesh></group>
       </group>
-      <pointLight ref={core} position={CENTER} color="#b48cff" distance={5} />
+      <pointLight ref={core} position={CENTER} color="#99f2ba" distance={5} />
       <mesh position={[0, CENTER.y + R + 0.45, 0]}><cylinderGeometry args={[0.24, 0.24, 1.0, 32, 1, true]} /><meshPhysicalMaterial color="#cfe0ff" transparent opacity={0.22} roughness={0.05} side={THREE.DoubleSide} depthWrite={false} /></mesh>
       <mesh position={[0, CENTER.y + R + 0.96, 0]}><torusGeometry args={[0.26, 0.04, 12, 48]} /><meshStandardMaterial {...gold} /></mesh>
       <mesh position={[0, 0.42, 0]}><cylinderGeometry args={[0.55, 1.15, 0.55, 48]} /><meshStandardMaterial {...gold} /></mesh>
       <mesh position={[0, 0.72, 0]}><cylinderGeometry args={[0.22, 0.3, 0.3, 32]} /><meshStandardMaterial {...gold} /></mesh>
-      <mesh position={[0, 0.69, 0]} rotation-x={-Math.PI / 2}><torusGeometry args={[1.0, 0.05, 12, 64]} /><meshStandardMaterial color="#fff" emissive="#c47bff" emissiveIntensity={3.5} /></mesh>
+      <mesh position={[0, 0.69, 0]} rotation-x={-Math.PI / 2}><torusGeometry args={[1.0, 0.05, 12, 64]} /><meshStandardMaterial color="#fff" emissive="#4de986" emissiveIntensity={3.5} /></mesh>
       {numbers.length > 0 && <Tickets S={S} numbers={numbers} />}
       <WinnerTicket S={S} roundIndex={roundIndex} />
     </group>

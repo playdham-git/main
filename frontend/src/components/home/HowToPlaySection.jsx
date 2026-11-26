@@ -49,8 +49,8 @@ export default function HowToPlaySection({ compact = false }) {
     <section className="py-12 md:py-20 bg-white" data-testid="how-to-play-section" id="how-to-play">
       <div className="max-w-7xl mx-auto px-4 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
-          <div className="text-xs uppercase font-bold tracking-widest text-[#6C2BFF]">Getting started</div>
-          <h2 className="mt-2 font-display text-3xl md:text-5xl font-extrabold text-[#0B0D1F]">
+          <div className="text-xs uppercase font-bold tracking-widest text-[#1BD961]">Getting started</div>
+          <h2 className="mt-2 font-display text-3xl md:text-5xl font-extrabold text-[#071A10]">
             How to Play — <span className="pl-gold-text">It&apos;s Easy!</span>
           </h2>
           <p className="mt-3 text-slate-600">Four simple steps to your next prize. No experience needed — just skill and fun.</p>
@@ -60,7 +60,7 @@ export default function HowToPlaySection({ compact = false }) {
           {STEPS.map(({ n, title, text, img, alt }) => (
             <div
               key={n}
-              className="group relative bg-white rounded-2xl border border-slate-100 hover:shadow-xl hover:border-[#6C2BFF]/25 transition-all hover:-translate-y-1 overflow-hidden"
+              className="group relative bg-white rounded-2xl border border-slate-100 hover:shadow-xl hover:border-[#1BD961]/25 transition-all hover:-translate-y-1 overflow-hidden"
               data-testid={`step-${n}`}
             >
               <div className="relative w-full aspect-[4/3] overflow-hidden bg-slate-100">
@@ -72,7 +72,7 @@ export default function HowToPlaySection({ compact = false }) {
                   onError={(e) => { if (e.currentTarget.src !== FALLBACK_IMG) e.currentTarget.src = FALLBACK_IMG; }}
                 />
                 {/* Gold number badge — sits on top of the photo */}
-                <div className="absolute top-3 left-3 w-9 h-9 rounded-full bg-[#0B0D1F] text-[#FFD54A] font-black text-sm flex items-center justify-center ring-2 ring-[#FFD54A]/80 shadow-lg">
+                <div className="absolute top-3 left-3 w-9 h-9 rounded-full bg-[#071A10] text-[#FFD54A] font-black text-sm flex items-center justify-center ring-2 ring-[#FFD54A]/80 shadow-lg">
                   {n}
                 </div>
                 {/* Soft gradient overlay to keep body text legible if photos load */}

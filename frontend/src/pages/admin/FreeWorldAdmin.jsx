@@ -63,7 +63,7 @@ const ukDate = (value, withTime = true) => {
   if (!value) return '—';
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return '—';
-  return d.toLocaleString('en-GB', {
+  return d.toLocaleString('en-IN', {
     timeZone: 'Europe/London',
     day: '2-digit',
     month: 'short',
@@ -76,10 +76,10 @@ const STATUS_STYLES = {
   DRAFT: 'bg-slate-100 text-slate-700',
   SCHEDULED: 'bg-amber-100 text-amber-800',
   LIVE: 'bg-emerald-100 text-emerald-800',
-  COMPLETED: 'bg-indigo-100 text-indigo-800',
+  COMPLETED: 'bg-emerald-100 text-emerald-800',
   scheduled: 'bg-amber-100 text-amber-800',
   live: 'bg-emerald-100 text-emerald-800',
-  completed: 'bg-indigo-100 text-indigo-800',
+  completed: 'bg-emerald-100 text-emerald-800',
 };
 
 function StatusPill({ status, testid }) {
@@ -523,7 +523,7 @@ export default function FreeWorldAdmin() {
       {/* Header */}
       <div className="flex flex-col xl:flex-row xl:items-start xl:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-[#6C2BFF] font-extrabold uppercase tracking-widest text-xs">
+          <div className="flex items-center gap-2 text-[#1BD961] font-extrabold uppercase tracking-widest text-xs">
             <Globe2 className="w-4 h-4" />
             Free World
           </div>
@@ -548,7 +548,7 @@ export default function FreeWorldAdmin() {
         data-testid="section-season-control">
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-extrabold text-lg text-slate-900 flex items-center gap-2">
-            <Rocket className="w-5 h-5 text-[#6C2BFF]" /> Season Control
+            <Rocket className="w-5 h-5 text-[#1BD961]" /> Season Control
           </h2>
           <StatusPill status={seasonStatus} testid="season-status" />
         </div>
@@ -576,7 +576,7 @@ export default function FreeWorldAdmin() {
             <Button
               onClick={() => setLaunchOpen(true)}
               data-testid="launch-season-button"
-              className="bg-[#6C2BFF] hover:bg-[#5a22d6] text-white font-extrabold"
+              className="bg-[#1BD961] hover:bg-[#2c9f56] text-white font-extrabold"
             >
               <Rocket className="w-4 h-4 mr-2" />
               LAUNCH / SCHEDULE FREE WORLD SEASON
@@ -745,7 +745,7 @@ export default function FreeWorldAdmin() {
       <section className="rounded-2xl border border-slate-200 bg-white p-5"
         data-testid="section-stage-level-config">
         <h2 className="font-extrabold text-lg text-slate-900 flex items-center gap-2 mb-1">
-          <Trophy className="w-5 h-5 text-[#6C2BFF]" /> Per-Championship Attempt Limits
+          <Trophy className="w-5 h-5 text-[#1BD961]" /> Per-Championship Attempt Limits
         </h2>
         <p className="text-xs text-slate-500 mb-4">
           Override the free-attempt allowance for a specific Championship + Level.
@@ -773,7 +773,7 @@ export default function FreeWorldAdmin() {
               data-testid="slc-attempts"
               className="w-28 mt-1 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
           </label>
-          <Button className="bg-[#6C2BFF] hover:bg-[#5a22d6] text-white"
+          <Button className="bg-[#1BD961] hover:bg-[#2c9f56] text-white"
             disabled={slcSaving} onClick={saveStageLevelConfig}
             data-testid="slc-save">
             {slcSaving ? 'Saving…' : 'Set override'}
@@ -821,7 +821,7 @@ export default function FreeWorldAdmin() {
       <section className="rounded-2xl border border-slate-200 bg-white p-5"
         data-testid="section-free-world-users">
         <h2 className="font-extrabold text-lg text-slate-900 flex items-center gap-2 mb-4">
-          <Users className="w-5 h-5 text-[#6C2BFF]" /> Free World Users
+          <Users className="w-5 h-5 text-[#1BD961]" /> Free World Users
           <span className="text-xs font-normal text-slate-400">(click a row to view & edit)</span>
         </h2>
 
@@ -888,7 +888,7 @@ export default function FreeWorldAdmin() {
               {!usersLoading && users.map((u) => (
                 <tr key={u.user_id}
                   onClick={() => openUser(u)}
-                  className="border-t border-slate-100 hover:bg-violet-50 cursor-pointer"
+                  className="border-t border-slate-100 hover:bg-green-50 cursor-pointer"
                   data-testid={`users-row-${u.user_id}`}>
                   <td className="px-3 py-2 font-mono text-xs">{u.public_id || '—'}</td>
                   <td className="px-3 py-2">{u.name || '—'}</td>
@@ -977,7 +977,7 @@ export default function FreeWorldAdmin() {
               <Button variant="outline" className="flex-1" disabled={launching}
                 onClick={() => { setLaunchOpen(false); setLaunchConfirm(''); }}
                 data-testid="launch-cancel">Cancel</Button>
-              <Button className="flex-1 bg-[#6C2BFF] hover:bg-[#5a22d6] text-white"
+              <Button className="flex-1 bg-[#1BD961] hover:bg-[#2c9f56] text-white"
                 disabled={launching || launchConfirm.trim() !== CONFIRM_PHRASE}
                 onClick={submitLaunch}
                 data-testid="launch-confirm-button">
@@ -1173,8 +1173,8 @@ export default function FreeWorldAdmin() {
                           onClick={() => toggleCompleted(lvl)}
                           className={`py-2 rounded-lg text-sm font-bold border transition-colors ${
                             on
-                              ? 'bg-[#6C2BFF] text-white border-[#6C2BFF]'
-                              : 'bg-white text-slate-600 border-slate-200 hover:border-violet-300'
+                              ? 'bg-[#1BD961] text-white border-[#1BD961]'
+                              : 'bg-white text-slate-600 border-slate-200 hover:border-green-300'
                           }`}>
                           {lvl}
                         </button>
@@ -1198,7 +1198,7 @@ export default function FreeWorldAdmin() {
                     onChange={(e) => setEdit((p) => ({
                       ...p, champion_ready: e.target.checked,
                     }))}
-                    className="w-5 h-5 accent-[#6C2BFF] disabled:opacity-40" />
+                    className="w-5 h-5 accent-[#1BD961] disabled:opacity-40" />
                 </label>
 
                 {/* Reason */}
@@ -1217,7 +1217,7 @@ export default function FreeWorldAdmin() {
                 <div className="flex gap-2">
                   <Button variant="outline" className="flex-1" onClick={closeUser}
                     data-testid="edit-cancel">Close</Button>
-                  <Button className="flex-1 bg-[#6C2BFF] hover:bg-[#5a22d6] text-white"
+                  <Button className="flex-1 bg-[#1BD961] hover:bg-[#2c9f56] text-white"
                     disabled={saving} onClick={saveProgress}
                     data-testid="edit-save">
                     {saving ? 'Saving…' : 'Save changes'}

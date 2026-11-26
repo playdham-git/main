@@ -14,7 +14,7 @@ const allGameIds = GAME_CATALOG.map((g) => g.id);
 const defaultRewards = { '1': 5, '2': 4, '3': 3, '4': 2, '5': 1 };
 const fieldClass = 'h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm disabled:bg-slate-100 disabled:text-slate-400';
 const labelClass = 'mb-1 block text-xs font-semibold text-slate-600';
-const londonTime = (value) => (value ? new Date(value).toLocaleString('en-GB', { timeZone: 'Europe/London', dateStyle: 'medium', timeStyle: 'short' }) : '—');
+const londonTime = (value) => (value ? new Date(value).toLocaleString('en-IN', { timeZone: 'Europe/London', dateStyle: 'medium', timeStyle: 'short' }) : '—');
 const errText = (e, fallback) => {
   const detail = e?.response?.data?.detail;
   return typeof detail === 'string' ? detail : detail?.message || e?.message || fallback;
@@ -200,10 +200,10 @@ export default function WorldGCCompetitionAdmin() {
           </section>
 
           <div className="flex flex-wrap justify-end gap-2">
-            <button type="button" onClick={() => setShowPreview((v) => !v)} className="inline-flex h-10 items-center gap-2 rounded-full border border-indigo-300 bg-white px-4 text-sm font-bold text-indigo-800 transition-colors hover:bg-indigo-50" data-testid="gc-open-preview"><FlaskConical className="h-4 w-4" /> {showPreview ? 'Close Preview' : 'Open Preview'}</button>
+            <button type="button" onClick={() => setShowPreview((v) => !v)} className="inline-flex h-10 items-center gap-2 rounded-full border border-emerald-300 bg-white px-4 text-sm font-bold text-emerald-800 transition-colors hover:bg-emerald-50" data-testid="gc-open-preview"><FlaskConical className="h-4 w-4" /> {showPreview ? 'Close Preview' : 'Open Preview'}</button>
             <button type="submit" disabled={saving || status === 'completed'} className="inline-flex h-10 items-center gap-2 rounded-full bg-slate-900 px-4 text-sm font-bold text-white transition-colors hover:bg-slate-700 disabled:opacity-50" data-testid="gc-save-draft"><Save className="h-4 w-4" /> {saving ? 'Working…' : 'Save Draft'}</button>
             {isActiveGc && <button type="button" onClick={applyCurrent} disabled={saving || !data.has_unapplied_draft || (!states.next_unopened_level && !states.champion_unopened)} className="h-10 rounded-full bg-emerald-700 px-4 text-sm font-bold text-white transition-colors hover:bg-emerald-800 disabled:opacity-40" data-testid="gc-apply-current">Apply to Current GC</button>}
-            {notStarted && <button type="button" onClick={applyFuture} disabled={saving || !data.has_unapplied_draft} className="h-10 rounded-full bg-indigo-700 px-4 text-sm font-bold text-white transition-colors hover:bg-indigo-800 disabled:opacity-40" data-testid="gc-apply-future">Apply to Future GC</button>}
+            {notStarted && <button type="button" onClick={applyFuture} disabled={saving || !data.has_unapplied_draft} className="h-10 rounded-full bg-emerald-700 px-4 text-sm font-bold text-white transition-colors hover:bg-emerald-800 disabled:opacity-40" data-testid="gc-apply-future">Apply to Future GC</button>}
           </div>
           {!data.has_unapplied_draft && status !== 'draft' && <p className="text-right text-xs text-slate-500">Applied settings are live. Save a new draft to change remaining unopened levels.</p>}
         </form>

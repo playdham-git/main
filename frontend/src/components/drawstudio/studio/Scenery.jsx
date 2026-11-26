@@ -39,7 +39,7 @@ function LedPillars() {
   return pillars.map((x, i) => (
     <mesh key={x} position={[x, 3, -4.2 + Math.abs(x) * 0.12]}>
       <boxGeometry args={[0.55, 6, 0.2]} />
-      <meshStandardMaterial ref={(m) => { mats.current[i] = m; }} color="#1a0b45" emissive={i % 2 ? '#3b6bff' : '#9b3bff'} emissiveIntensity={1.4} />
+      <meshStandardMaterial ref={(m) => { mats.current[i] = m; }} color="#113f22" emissive={i % 2 ? '#3b6bff' : '#1ee366'} emissiveIntensity={1.4} />
     </mesh>
   ));
 }
@@ -71,11 +71,11 @@ export function Scenery() {
     <>
       <color attach="background" args={['#050211']} />
       <fog attach="fog" args={['#050211', 14, 30]} />
-      <ambientLight intensity={0.35} color="#8a7bff" />
-      <pointLight position={[-6, 4, 3]} intensity={40} color="#8b3bff" distance={18} />
+      <ambientLight intensity={0.35} color="#4de986" />
+      <pointLight position={[-6, 4, 3]} intensity={40} color="#1ee366" distance={18} />
       <pointLight position={[6, 4, 3]} intensity={40} color="#3b7bff" distance={18} />
       <pointLight position={[0, 6, 5]} intensity={30} color="#ffd36b" distance={16} />
-      <MovingSpot position={[-4, 8, 2]} color="#b06bff" speed={0.45} phase={0} />
+      <MovingSpot position={[-4, 8, 2]} color="#41e87e" speed={0.45} phase={0} />
       <MovingSpot position={[4, 8, 2]} color="#6b9bff" speed={0.38} phase={2} />
       <MovingSpot position={[0, 9, 3.5]} color="#ffe2a0" speed={0.3} phase={4} />
       <LedPillars />
@@ -88,10 +88,10 @@ export function Scenery() {
       <mesh position={[0, 0, 0]} rotation-x={-Math.PI / 2}>
         <planeGeometry args={[60, 60]} />
         <MeshReflectorMaterial blur={[320, 90]} resolution={512} mixBlur={1} mixStrength={30} roughness={0.9} depthScale={1.1}
-          minDepthThreshold={0.4} maxDepthThreshold={1.4} color="#0b0620" metalness={0.6} mirror={0.65} />
+          minDepthThreshold={0.4} maxDepthThreshold={1.4} color="#091d10" metalness={0.6} mirror={0.65} />
       </mesh>
-      <mesh position={[0, 0.08, 0]}><cylinderGeometry args={[3.4, 3.6, 0.16, 64]} /><meshStandardMaterial color="#1b0f45" metalness={0.8} roughness={0.3} /></mesh>
-      <mesh position={[0, 0.17, 0]} rotation-x={-Math.PI / 2}><torusGeometry args={[3.45, 0.04, 12, 96]} /><meshStandardMaterial color="#c58bff" emissive="#9b3bff" emissiveIntensity={3} /></mesh>
+      <mesh position={[0, 0.08, 0]}><cylinderGeometry args={[3.4, 3.6, 0.16, 64]} /><meshStandardMaterial color="#153f24" metalness={0.8} roughness={0.3} /></mesh>
+      <mesh position={[0, 0.17, 0]} rotation-x={-Math.PI / 2}><torusGeometry args={[3.45, 0.04, 12, 96]} /><meshStandardMaterial color="#98f2b9" emissive="#1ee366" emissiveIntensity={3} /></mesh>
     </>
   );
 }

@@ -16,7 +16,7 @@ const MANUAL_TEMPLATES = [
   ['Request details', 'Hello,\n\nThank you for contacting us. To look into this properly, could you please share the contest name, the date it happened and any reference or error message you saw?\n\nKind regards,\nPlaydham Customer Support'],
   ['Basic troubleshooting', 'Hello,\n\nThank you for letting us know. Please refresh the page, log out and back in, and try again in another browser. If it still happens, reply with your device and browser details.\n\nKind regards,\nPlaydham Customer Support'],
 ];
-const when = value => value ? new Date(value).toLocaleString('en-GB') : '—';
+const when = value => value ? new Date(value).toLocaleString('en-IN') : '—';
 
 export default function SupportTicketsAdmin() {
   const { toast } = useToast();
@@ -163,7 +163,7 @@ export default function SupportTicketsAdmin() {
     <div className="max-w-[1500px] space-y-5" data-testid="support-admin-page">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-fuchsia-600 text-white shadow-lg"><LifeBuoy size={22} /></span>
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-lime-600 text-white shadow-lg"><LifeBuoy size={22} /></span>
           <div><h1 className="font-display text-2xl font-extrabold text-slate-900">Customer Support</h1><p className="text-sm text-slate-500">Tickets and approved AI answers</p></div>
         </div>
         <div className="flex gap-1 rounded-lg border border-slate-200 bg-white p-1" role="tablist" aria-label="Support management views">

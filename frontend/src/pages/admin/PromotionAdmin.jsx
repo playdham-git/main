@@ -304,7 +304,7 @@ export default function PromotionAdmin() {
         />
 
         {uploading === key && (
-          <div className="text-xs text-violet-600 font-bold mt-2">
+          <div className="text-xs text-green-600 font-bold mt-2">
             Uploading…
           </div>
         )}
@@ -410,7 +410,7 @@ export default function PromotionAdmin() {
       </div>
 
       {/* RNG DRAW */}
-      {isPrizeDraw && <div className="bg-gradient-to-br from-[#100d2c] to-[#070815] text-white border border-violet-500/30 rounded-3xl 2xl:rounded-[2.5rem] p-6 2xl:p-10 mt-5 2xl:mt-8">
+      {isPrizeDraw && <div className="bg-gradient-to-br from-[#102919] to-[#070815] text-white border border-green-500/30 rounded-3xl 2xl:rounded-[2.5rem] p-6 2xl:p-10 mt-5 2xl:mt-8">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div>
             <div className="text-yellow-400 text-xs 2xl:text-base font-black tracking-[.25em]">
@@ -509,7 +509,7 @@ export default function PromotionAdmin() {
             </div>
 
             <div className="text-white/40 2xl:text-lg">
-              1 token = £1
+              1 token = ₹1
             </div>
           </div>
 
@@ -562,7 +562,7 @@ export default function PromotionAdmin() {
                       </div>
 
                       <div className="text-white/35 2xl:text-base">
-                        £{w.prize_gbp} prize value
+                        ₹{w.prize_gbp} prize value
                       </div>
                     </div>
                   </div>
@@ -752,7 +752,7 @@ export default function PromotionAdmin() {
           {[
             ['Description', 'description', 'Promotion description'],
             ['Signup offer', 'signup_offer_text', 'Signup Bonus: 5 free Tokens'],
-            ['Top-up offer', 'topup_offer_text', 'Top-Up Offer: Top up £20 and get 40 Tokens']
+            ['Top-up offer', 'topup_offer_text', 'Top-Up Offer: Top up ₹20 and get 40 Tokens']
           ].map(([label, key, placeholder]) => <label key={key} className="block text-sm font-bold">{label}
             <input className="mt-1 w-full rounded-md border p-2 font-normal" maxLength={key === 'description' ? 500 : 200} placeholder={placeholder} value={cfg[key] || ''} onChange={e => change(key, e.target.value)} />
           </label>)}
@@ -763,7 +763,7 @@ export default function PromotionAdmin() {
             <label className="mt-1 block text-xs text-slate-600">Destination<input className="mt-1 w-full rounded-md border p-2 text-sm" value={cfg[link] || ''} onChange={e => change(link, e.target.value)} /></label>
           </div>)}
         </div>
-        {promotionType === 'referral' && <a className="text-sm font-semibold text-violet-700 underline" href="/admin/referrals">Referral reward settings</a>}
+        {promotionType === 'referral' && <a className="text-sm font-semibold text-green-700 underline" href="/admin/referrals">Referral reward settings</a>}
 
         <div className="grid sm:grid-cols-2 gap-4 2xl:gap-6 bg-slate-50 border rounded-2xl p-4 2xl:p-7">
           {[
@@ -793,12 +793,12 @@ export default function PromotionAdmin() {
         {isPrizeDraw && <div className="grid sm:grid-cols-3 gap-4 2xl:gap-6">
           {[
             [
-              'Total prize £',
+              'Total prize ₹',
               'prize_total_gbp'
             ],
             ['Winners', 'winner_count'],
             [
-              'Prize each £',
+              'Prize each ₹',
               'prize_per_winner_gbp'
             ]
           ].map(([l, k]) => (
@@ -840,7 +840,7 @@ export default function PromotionAdmin() {
           {!cfg.active ? (
             <button
               onClick={launch}
-              className="px-8 2xl:px-11 py-3 2xl:py-4 rounded-xl 2xl:rounded-2xl bg-violet-600 text-white font-black 2xl:text-lg"
+              className="px-8 2xl:px-11 py-3 2xl:py-4 rounded-xl 2xl:rounded-2xl bg-green-600 text-white font-black 2xl:text-lg"
             >
               🚀 Launch Promotion
             </button>

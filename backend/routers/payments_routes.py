@@ -39,7 +39,7 @@ ALLOWED_TOPUP_KEYS = {'wallet_topup_5', 'wallet_topup_10', 'wallet_topup_20', 'w
 
 def _checkout_site_origin() -> str:
     """Return the configured frontend origin, never a caller-provided URL."""
-    value = (os.environ.get('PUBLIC_SITE_URL') or 'https://prizeleague.co.uk').strip()
+    value = (os.environ.get('PUBLIC_SITE_URL') or 'https://playdham.com').strip()
     parsed = urlsplit(value)
     local_http = parsed.scheme == 'http' and parsed.hostname in {'localhost', '127.0.0.1'}
     if (parsed.scheme != 'https' and not local_http) or not parsed.hostname or parsed.username or parsed.password:

@@ -8,7 +8,7 @@ import DashboardDetails from './DashboardDetails';
 
 function Stat({ label, value, sub, Icon, gradient, onClick, active, testid }) {
   return (
-    <button type="button" onClick={onClick} data-testid={testid} className={`w-full rounded-2xl border p-5 text-left shadow-sm transition ${active ? 'border-violet-300 bg-violet-50' : 'border-slate-100 bg-white hover:border-slate-200'}`}>
+    <button type="button" onClick={onClick} data-testid={testid} className={`w-full rounded-2xl border p-5 text-left shadow-sm transition ${active ? 'border-green-300 bg-green-50' : 'border-slate-100 bg-white hover:border-slate-200'}`}>
       <div className="flex items-center justify-between"><div className="text-sm text-slate-500">{label}</div><div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${gradient} text-white flex items-center justify-center`}><Icon className="w-4 h-4" /></div></div>
       <div className="font-display font-extrabold text-2xl text-slate-900 mt-2">{value}</div>
       <div className="text-xs text-slate-500 mt-1">{sub}</div>
@@ -93,7 +93,7 @@ export default function Dashboard() {
           <Stat testid="br-registered-users" label="Total Registered Users" value={dash(review?.users?.registered_total)} sub={review ? `As of period end · ${num(review.users.signups)} new in period` : ''} Icon={UserPlus} gradient="from-cyan-500 to-blue-600" onClick={() => selectMetric('users')} />
           <Stat testid="br-active-users" label="Active Users" value={dash(review?.users?.active)} sub="Unique users active in the period" Icon={Users} gradient="from-emerald-500 to-teal-600" onClick={() => selectMetric('active_users')} />
           <Stat testid="br-topups" label="Total Top-ups" value={review ? gbp(review.topups.amount_gbp) : '…'} sub={review ? `${num(review.topups.count)} successful transactions` : ''} Icon={Wallet} gradient="from-amber-500 to-yellow-600" onClick={() => selectMetric('topups')} />
-          <Stat testid="br-page-views" label="Total Page Views" value={dash(review?.traffic?.page_views)} sub="All website pages" Icon={Eye} gradient="from-blue-500 to-indigo-600" onClick={() => openReport({ tab: 'acquisition', report: 'pages' })} />
+          <Stat testid="br-page-views" label="Total Page Views" value={dash(review?.traffic?.page_views)} sub="All website pages" Icon={Eye} gradient="from-blue-500 to-emerald-600" onClick={() => openReport({ tab: 'acquisition', report: 'pages' })} />
           <Stat testid="br-unique-visitors" label="Unique Visitors" value={dash(review?.traffic?.unique_visitors)} sub="Distinct browsers" Icon={Users} gradient="from-amber-500 to-orange-600" onClick={() => selectMetric('visitors')} />
           <Stat testid="br-signups" label="Total Signups" value={dash(review?.signups?.total)} sub={review ? `${num(review.signups.google)} via Google · ${num(review.signups.email)} via email` : ''} Icon={UserPlus} gradient="from-green-500 to-teal-600" onClick={() => selectMetric('signups')} />
           <Stat testid="br-conversion" label="Conversion Rate" value={dash(review?.signups?.conversion_rate, pct)} sub="Attributed signups ÷ unique visitors" Icon={Target} gradient="from-rose-500 to-pink-600" onClick={() => openReport({ tab: 'acquisition', report: 'funnel' })} />
@@ -126,12 +126,12 @@ export default function Dashboard() {
         <div className="bg-white rounded-2xl border border-slate-100 p-6">
           <div className="mb-4 flex items-center justify-between">
             <h3 className="font-display font-bold text-slate-900">Paid World</h3>
-            <span className="rounded-full bg-violet-100 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-violet-700">Paid</span>
+            <span className="rounded-full bg-green-100 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-green-700">Paid</span>
           </div>
           <div className="grid sm:grid-cols-2 gap-3">
-            <Stat label="Scores" value={(paidWorld.scores || 0).toLocaleString()} sub={periodLabel(period)} Icon={Trophy} gradient="from-violet-500 to-fuchsia-600" active={selectedMetric === 'paid_scores'} onClick={() => selectMetric('paid_scores')} />
-            <Stat label="Orders" value={(paidWorld.orders || 0).toLocaleString()} sub={periodLabel(period)} Icon={Ticket} gradient="from-indigo-500 to-violet-600" active={selectedMetric === 'orders'} onClick={() => selectMetric('orders')} />
-            <Stat label="Revenue" value={gbp(paidWorld.revenue || 0)} sub={periodLabel(period)} Icon={PoundSterling} gradient="from-violet-500 to-purple-700" active={selectedMetric === 'revenue'} onClick={() => selectMetric('revenue')} />
+            <Stat label="Scores" value={(paidWorld.scores || 0).toLocaleString()} sub={periodLabel(period)} Icon={Trophy} gradient="from-green-500 to-lime-600" active={selectedMetric === 'paid_scores'} onClick={() => selectMetric('paid_scores')} />
+            <Stat label="Orders" value={(paidWorld.orders || 0).toLocaleString()} sub={periodLabel(period)} Icon={Ticket} gradient="from-emerald-500 to-green-600" active={selectedMetric === 'orders'} onClick={() => selectMetric('orders')} />
+            <Stat label="Revenue" value={gbp(paidWorld.revenue || 0)} sub={periodLabel(period)} Icon={PoundSterling} gradient="from-green-500 to-green-700" active={selectedMetric === 'revenue'} onClick={() => selectMetric('revenue')} />
             <Stat label="Prize payouts" value={gbp(paidWorld.winnings_paid || 0)} sub={periodLabel(period)} Icon={Wallet} gradient="from-rose-500 to-orange-500" active={selectedMetric === 'paid_winnings'} onClick={() => selectMetric('paid_winnings')} />
           </div>
         </div>
@@ -157,11 +157,11 @@ export default function Dashboard() {
         </div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <Stat testid="ic-visits" label="Visits" value={dash(challenge.visits)} sub={periodLabel(period)} Icon={TrendingUp} gradient="from-amber-500 to-orange-600" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
-          <Stat testid="ic-page-views" label="Page views" value={dash(challenge.page_views)} sub={periodLabel(period)} Icon={Eye} gradient="from-blue-500 to-indigo-600" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
-          <Stat testid="ic-visitors" label="Unique visitors" value={dash(challenge.unique_visitors)} sub={periodLabel(period)} Icon={Users} gradient="from-fuchsia-500 to-violet-600" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
+          <Stat testid="ic-page-views" label="Page views" value={dash(challenge.page_views)} sub={periodLabel(period)} Icon={Eye} gradient="from-blue-500 to-emerald-600" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
+          <Stat testid="ic-visitors" label="Unique visitors" value={dash(challenge.unique_visitors)} sub={periodLabel(period)} Icon={Users} gradient="from-lime-500 to-green-600" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
           <Stat testid="ic-participants" label="Participants" value={dash(challenge.participants)} sub="Unique players who started an attempt" Icon={Trophy} gradient="from-emerald-500 to-teal-600" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
-          <Stat testid="ic-entries" label="Contest entries" value={dash(challenge.entries)} sub="Challenge attempts entered" Icon={Ticket} gradient="from-indigo-500 to-violet-600" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
-          <Stat testid="ic-revenue" label="Revenue (entry tokens)" value={review ? `${num(challenge.revenue_tokens)} tokens` : '…'} sub={review ? `Top-up ${num(challenge.token_spend_by_category?.topup_tokens)} · Bonus ${num(challenge.token_spend_by_category?.bonus_tokens)} · Winning ${num(challenge.token_spend_by_category?.winning_tokens)}` : ''} Icon={PoundSterling} gradient="from-violet-500 to-purple-700" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
+          <Stat testid="ic-entries" label="Contest entries" value={dash(challenge.entries)} sub="Challenge attempts entered" Icon={Ticket} gradient="from-emerald-500 to-green-600" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
+          <Stat testid="ic-revenue" label="Revenue (entry tokens)" value={review ? `${num(challenge.revenue_tokens)} tokens` : '…'} sub={review ? `Top-up ${num(challenge.token_spend_by_category?.topup_tokens)} · Bonus ${num(challenge.token_spend_by_category?.bonus_tokens)} · Winning ${num(challenge.token_spend_by_category?.winning_tokens)}` : ''} Icon={PoundSterling} gradient="from-green-500 to-green-700" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
           <Stat testid="ic-conversions" label="Conversions" value={dash(challenge.conversions?.visitors_to_players_pct, pct)} sub={review ? `Visitor to player · completed ${pct(challenge.conversions?.players_to_completed_pct)}` : ''} Icon={Target} gradient="from-rose-500 to-pink-600" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
           <Stat testid="ic-rewards" label="Rewards credited" value={inr(summary?.impossible_challenges?.winnings_awarded_inr ?? 0)} sub={`${num(summary?.impossible_challenges?.winnings_credits ?? 0)} rewards`} Icon={Wallet} gradient="from-rose-500 to-orange-500" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
         </div>

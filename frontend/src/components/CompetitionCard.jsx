@@ -109,7 +109,7 @@ export default function CompetitionCard({ c }) {
       className="group block w-full min-w-0"
       data-testid={`competition-card-${c.slug}`}
     >
-      <div className="overflow-hidden rounded-md bg-[#161433]">
+      <div className="overflow-hidden rounded-md bg-[#0D2A1A]">
         <div className="relative aspect-[2/1] overflow-hidden bg-transparent">
           <img
             src={resolveMediaUrl(c.image)}
@@ -129,7 +129,7 @@ export default function CompetitionCard({ c }) {
             <div className="inline-flex min-w-0 items-center gap-1 font-extrabold">
               <TokenIcon className="h-5 w-5" />
               <span className="text-base">{tokenPrice(c.price)}</span>
-              <span className="min-w-0 text-[8px] font-bold leading-tight text-white/65">1 token = £1.00</span>
+              <span className="min-w-0 text-[8px] font-bold leading-tight text-white/65">1 token = ₹1.00</span>
             </div>
 
             <div

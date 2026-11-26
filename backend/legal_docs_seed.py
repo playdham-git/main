@@ -1,5 +1,5 @@
 """
-Prize League — Legal document registry (25 policies).
+Playdham — Legal document registry (25 policies).
 Each entry seeds a first-draft document. All non-uploaded drafts are marked
 `ai_generated=True` and prefixed with a compliance banner requiring
 solicitor review before publication.
@@ -13,14 +13,14 @@ COMPANY_BLOCK = """
 **Company:** PRIZE LEAGUE LTD  
 **Company Number:** 17338919 (England and Wales)  
 **Registered Office:** 118 Windsor Road, London, England, E7 0RB, United Kingdom  
-**Website:** https://www.prizeleague.co.uk  
-**General:** info@prizeleague.co.uk  
-**Support:** support@prizeleague.co.uk
+**Website:** https://www.playdham.com  
+**General:** info@playdham.com  
+**Support:** support@playdham.com
 """
 
 REVIEW_BANNER = (
     "> ⚠️ **AI-DRAFTED PLACEHOLDER — Requires review and approval by a qualified "
-    "UK solicitor/compliance adviser before publication.**\n\n"
+    "Indian legal/compliance adviser before publication.**\n\n"
 )
 
 
@@ -47,7 +47,7 @@ LEGAL_DOCS = [
         'source_url': 'https://customer-assets.emergentagent.com/job_contest-arena-16/artifacts/5f32ng5s_Prize%20League%20-%20Terms%20%26%20Conditions.docx',
         'content': (
             COMPANY_BLOCK
-            + "\n\nThese Terms & Conditions govern your use of the Prize League "
+            + "\n\nThese Terms & Conditions govern your use of the Playdham "
               "website, platform, competitions and related services. The full "
               "client-approved text has been imported from the uploaded Word "
               "document — open in the editor to review and adjust before "
@@ -64,7 +64,7 @@ LEGAL_DOCS = [
         'content': (
             COMPANY_BLOCK
             + "\n\nHow Prize League Ltd collects, uses, stores and protects your "
-              "personal information under the UK GDPR and Data Protection Act "
+              "personal information under the Digital Personal Data Protection Act, 2023 and Information Technology Act "
               "2018. Full text imported from the uploaded Word document."
         ),
     },
@@ -77,7 +77,7 @@ LEGAL_DOCS = [
         'source_url': 'https://customer-assets.emergentagent.com/job_contest-arena-16/artifacts/66w4ugan_Prize%20League%20-%20Website%20Terms%20of%20Use%20%26%20Acceptable%20Use%20Policy.docx',
         'content': (
             COMPANY_BLOCK
-            + "\n\nRules governing your use of the Prize League website. "
+            + "\n\nRules governing your use of the Playdham website. "
               "Full text imported from the uploaded Word document."
         ),
     },
@@ -90,7 +90,7 @@ LEGAL_DOCS = [
         'source_url': 'https://customer-assets.emergentagent.com/job_contest-arena-16/artifacts/awgmhp1h_Prize%20League%20-%20Mobile%20Terms%20of%20Service.docx',
         'content': (
             COMPANY_BLOCK
-            + "\n\nAdditional terms applicable when accessing Prize League on "
+            + "\n\nAdditional terms applicable when accessing Playdham on "
               "a mobile device or mobile browser. Full text imported from the "
               "uploaded Word document."
         ),
@@ -103,7 +103,7 @@ LEGAL_DOCS = [
         'ai_generated': True,
         'content': _draft(
             "This Cookie Policy explains what cookies and similar technologies "
-            "are used on prizeleague.co.uk, why they are used, and how you can "
+            "are used on playdham.com, why they are used, and how you can "
             "manage your preferences.",
             [
                 ('1. What are cookies',
@@ -124,7 +124,7 @@ LEGAL_DOCS = [
                  'Session cookies expire when you close your browser. Persistent cookies '
                  'expire between 30 days and 24 months depending on purpose.'),
                 ('6. Contact',
-                 'Questions: support@prizeleague.co.uk'),
+                 'Questions: support@playdham.com'),
             ],
         ),
     },
@@ -145,25 +145,25 @@ LEGAL_DOCS = [
                  'Entry may be made by (a) purchasing an entry ticket through the platform '
                  'or (b) submitting a free postal entry where the specific competition supports it.'),
                 ('3. Age & eligibility',
-                 'Open to UK residents aged 18 or over unless a specific competition states otherwise.'),
+                 'Open to Indian residents aged 18 or over unless a specific competition states otherwise.'),
                 ('4. Winner selection',
                  'Method is disclosed on each competition page: leaderboard performance, '
                  'random draw from eligible pool, or predetermined instant-win ticket allocation.'),
                 ('5. Prizes',
                  'Prize details are displayed on each competition page. Prizes are non-transferable '
                  'unless expressly agreed by Prize League Ltd. Cash prizes are paid to the verified '
-                 'winner\'s UK bank account after identity verification.'),
+                 'winner\'s Indian bank account after identity verification.'),
                 ('6. Verification',
                  'Winners may be required to complete identity, age and address verification '
                  'before the prize is released.'),
                 ('7. Disqualification',
-                 'Prize League may cancel entries or disqualify participants for fraud, misuse of '
+                 'Playdham may cancel entries or disqualify participants for fraud, misuse of '
                  'the platform, multiple accounts, bots or breach of these terms.'),
                 ('8. Cancellation',
-                 'Prize League reserves the right to cancel a competition where required by law '
+                 'Playdham reserves the right to cancel a competition where required by law '
                  'or force majeure and will provide a fair refund route where appropriate.'),
                 ('9. Complaints',
-                 'Concerns about a specific competition should be raised via support@prizeleague.co.uk '
+                 'Concerns about a specific competition should be raised via support@playdham.com '
                  'within 30 days of the closing date.'),
             ],
         ),
@@ -203,14 +203,14 @@ LEGAL_DOCS = [
         'owner': 'Competition Operations',
         'ai_generated': True,
         'content': _draft(
-            "Prize League provides a free postal entry route for eligible "
+            "Playdham provides a free postal entry route for eligible "
             "competitions, ensuring an alternative method of entry without "
             "purchase where the competition supports it.",
             [
                 ('1. Postal address',
                  'Free Postal Entry  \nPRIZE LEAGUE LTD  \n118 Windsor Road  \nLondon, England, E7 0RB  \nUnited Kingdom'),
                 ('2. Required information on your envelope contents',
-                 '- Full name  \n- Prize League account username or registered email  \n'
+                 '- Full name  \n- Playdham account username or registered email  \n'
                  '- Confirmation you are aged 18+  \n- Confirmation you agree to the Terms & Conditions  \n'
                  '- The exact name of the competition  \n- Your answer to the skill task'),
                 ('3. Eligibility',
@@ -233,7 +233,7 @@ LEGAL_DOCS = [
         'owner': 'Payments & Compliance',
         'ai_generated': True,
         'content': _draft(
-            "This policy explains when refunds may be issued on Prize League "
+            "This policy explains when refunds may be issued on Playdham "
             "entry tickets and wallet balances.",
             [
                 ('1. Entry tickets',
@@ -244,13 +244,13 @@ LEGAL_DOCS = [
                  'Unused wallet balance may be refunded to the original payment method subject to '
                  'identity verification and anti-fraud checks. Bonus/promotional credits are not refundable.'),
                 ('3. Cancelled competitions',
-                 'If Prize League cancels a competition before it closes, all valid paid entrants receive '
+                 'If Playdham cancels a competition before it closes, all valid paid entrants receive '
                  'either a full refund to their wallet or original payment method.'),
                 ('4. How to request',
-                 'Email support@prizeleague.co.uk with your Prize League public ID, competition name '
+                 'Email support@playdham.com with your Playdham public ID, competition name '
                  'and the reason for the request.'),
                 ('5. Processing time',
-                 'Approved refunds are issued within 5-10 UK business days.'),
+                 'Approved refunds are issued within 5-10 Indian business days.'),
             ],
         ),
     },
@@ -265,17 +265,17 @@ LEGAL_DOCS = [
             "documented resolution workflow.",
             [
                 ('1. How to raise a complaint',
-                 'Email support@prizeleague.co.uk or submit a ticket via the Support Centre inside your account.'),
+                 'Email support@playdham.com or submit a ticket via the Support Centre inside your account.'),
                 ('2. Acknowledgement',
-                 'Every complaint is acknowledged within 2 UK business days with a unique reference number.'),
+                 'Every complaint is acknowledged within 2 Indian business days with a unique reference number.'),
                 ('3. Investigation',
-                 'A complaints officer investigates within 15 UK business days. Complex cases may take longer; we will keep you informed.'),
+                 'A complaints officer investigates within 15 Indian business days. Complex cases may take longer; we will keep you informed.'),
                 ('4. Outcome',
                  'You will receive a written outcome including any corrective action, refund or escalation path.'),
                 ('5. Escalation',
                  'If unsatisfied, you may escalate to a Complaints Manager for a final internal review.'),
                 ('6. External routes',
-                 'Where applicable, you may contact Trading Standards, the ICO (data), or the appropriate ADR scheme following completion of our internal process.'),
+                 'Where applicable, you may contact Trading Standards, the Data Protection Board of India (data), or the appropriate ADR scheme following completion of our internal process.'),
             ],
         ),
     },
@@ -286,7 +286,7 @@ LEGAL_DOCS = [
         'owner': 'Trust & Safety',
         'ai_generated': True,
         'content': _draft(
-            "Rules for acceptable behaviour on the Prize League platform.",
+            "Rules for acceptable behaviour on the Playdham platform.",
             [
                 ('1. Prohibited conduct',
                  'No fraud, no cheating, no bots, no multiple accounts, no attempts to exploit scoring, '
@@ -297,7 +297,7 @@ LEGAL_DOCS = [
                  'Breach may result in account suspension, competition entry cancellation, prize forfeiture '
                  'and referral to law enforcement where warranted.'),
                 ('4. Reporting',
-                 'Report suspected abuse to support@prizeleague.co.uk.'),
+                 'Report suspected abuse to support@playdham.com.'),
             ],
         ),
     },
@@ -308,7 +308,7 @@ LEGAL_DOCS = [
         'owner': 'Player Protection',
         'ai_generated': True,
         'content': _draft(
-            "Prize League operates skill competitions responsibly and supports "
+            "Playdham operates skill competitions responsibly and supports "
             "players in maintaining healthy engagement.",
             [
                 ('1. Age',
@@ -330,7 +330,7 @@ LEGAL_DOCS = [
         'owner': 'MLRO',
         'ai_generated': True,
         'content': _draft(
-            "Prize League is committed to preventing money laundering and "
+            "Playdham is committed to preventing money laundering and "
             "terrorist financing through its services.",
             [
                 ('1. Risk-based approach',
@@ -353,15 +353,15 @@ LEGAL_DOCS = [
         'owner': 'MLRO',
         'ai_generated': True,
         'content': _draft(
-            "Prize League screens for and prevents its services being used to "
+            "Playdham screens for and prevents its services being used to "
             "finance terrorism.",
             [
                 ('1. Sanctions & PEP screening',
-                 'Customers and payments are screened against the UK Sanctions List and PEP data at onboarding and on an ongoing basis.'),
+                 'Customers and payments are screened against applicable government sanctions lists and PEP data at onboarding and on an ongoing basis.'),
                 ('2. Escalation',
                  'Matches or hits are escalated to the MLRO for review. Confirmed matches are frozen and reported to HMT/OFSI as required.'),
                 ('3. Prohibited jurisdictions',
-                 'Prize League does not accept customers from jurisdictions subject to UK financial sanctions.'),
+                 'Playdham does not accept customers from jurisdictions subject to Indian or international financial sanctions.'),
             ],
         ),
     },
@@ -372,7 +372,7 @@ LEGAL_DOCS = [
         'owner': 'Fraud Operations',
         'ai_generated': True,
         'content': _draft(
-            "Zero tolerance for fraudulent activity on the Prize League "
+            "Zero tolerance for fraudulent activity on the Playdham "
             "platform.",
             [
                 ('1. Detection',
@@ -392,7 +392,7 @@ LEGAL_DOCS = [
         'owner': 'Compliance',
         'ai_generated': True,
         'content': _draft(
-            "How Prize League verifies the identity of its users.",
+            "How Playdham verifies the identity of its users.",
             [
                 ('1. When we verify',
                  'At registration (soft checks), when prize value exceeds threshold, for withdrawals, and where risk indicators trigger enhanced due diligence.'),
@@ -410,11 +410,11 @@ LEGAL_DOCS = [
         'owner': 'MLRO',
         'ai_generated': True,
         'content': _draft(
-            "Prize League screens customers, payments and beneficial owners "
+            "Playdham screens customers, payments and beneficial owners "
             "against applicable sanctions lists.",
             [
                 ('1. Lists screened',
-                 'UK OFSI Consolidated List, EU CFSP, UN, OFAC-blocked persons where applicable to UK.'),
+                 'Government of India and RBI sanctions lists, EU CFSP, UN, OFAC-blocked persons where applicable to India.'),
                 ('2. Frequency',
                  'At registration, on payment events and on a daily batch basis. Records retained for audit.'),
             ],
@@ -447,14 +447,14 @@ LEGAL_DOCS = [
         'ai_generated': True,
         'content': _draft(
             "Terms governing deposits, wallet balances and payments on the "
-            "Prize League platform.",
+            "Playdham platform.",
             [
                 ('1. Deposits',
                  'Processed via Stripe. Only debit/credit cards registered to the account holder or approved payment methods are permitted.'),
                 ('2. Wallet',
-                 'Prize League wallet balances may be used only for entering competitions or refunded to the original payment method subject to checks.'),
+                 'Playdham wallet balances may be used only for entering competitions or refunded to the original payment method subject to checks.'),
                 ('3. Currency',
-                 'All balances and prices are in GBP (£).'),
+                 'All balances and prices are in INR (₹).'),
                 ('4. Chargebacks',
                  'A chargeback triggers immediate account suspension pending investigation. Confirmed chargebacks may result in account closure.'),
             ],
@@ -467,15 +467,15 @@ LEGAL_DOCS = [
         'owner': 'Payments',
         'ai_generated': True,
         'content': _draft(
-            "How and when Prize League pays out winnings and how users can "
+            "How and when Playdham pays out winnings and how users can "
             "withdraw eligible balances.",
             [
                 ('1. Verified bank only',
-                 'Prize payments are made to the verified UK bank account belonging to the winner. No third-party payouts.'),
+                 'Prize payments are made to the verified Indian bank account belonging to the winner. No third-party payouts.'),
                 ('2. Verification threshold',
-                 'For prizes above £1,000, additional identity verification is required.'),
+                 'For prizes above ₹1,000, additional identity verification is required.'),
                 ('3. Timeline',
-                 'Once verification is complete, payment is processed within 5 UK business days.'),
+                 'Once verification is complete, payment is processed within 5 Indian business days.'),
                 ('4. Withdrawal',
                  'Wallet withdrawal (if enabled) is subject to KYC, source-of-funds review and anti-fraud checks.'),
             ],
@@ -488,7 +488,7 @@ LEGAL_DOCS = [
         'owner': 'Data Protection Officer',
         'ai_generated': True,
         'content': _draft(
-            "How long Prize League retains personal data and why.",
+            "How long Playdham retains personal data and why.",
             [
                 ('1. Account data',
                  'Retained for the life of the account plus 6 years to meet regulatory and tax record-keeping obligations.'),
@@ -518,7 +518,7 @@ LEGAL_DOCS = [
                 ('2. Communication',
                  'Users are notified of the decision, the reason, the effective date and any impact on funds/entries.'),
                 ('3. Appeal',
-                 'Users have 30 days to appeal via support@prizeleague.co.uk. Appeals are reviewed by a member of staff independent of the original decision.'),
+                 'Users have 30 days to appeal via support@playdham.com. Appeals are reviewed by a member of staff independent of the original decision.'),
             ],
         ),
     },
@@ -529,7 +529,7 @@ LEGAL_DOCS = [
         'owner': 'Player Protection',
         'ai_generated': True,
         'content': _draft(
-            "Prize League identifies and protects customers who may be in "
+            "Playdham identifies and protects customers who may be in "
             "vulnerable circumstances.",
             [
                 ('1. Indicators',
@@ -548,7 +548,7 @@ LEGAL_DOCS = [
         'owner': 'Compliance',
         'ai_generated': True,
         'content': _draft(
-            "Only UK residents aged 18 or over may register or participate.",
+            "Only Indian residents aged 18 or over may register or participate.",
             [
                 ('1. Verification',
                  'Age is verified during KYC. Suspected underage accounts are suspended pending verification.'),
@@ -564,7 +564,7 @@ LEGAL_DOCS = [
         'owner': 'IT Security',
         'ai_generated': True,
         'content': _draft(
-            "Measures Prize League takes to protect user accounts and its "
+            "Measures Playdham takes to protect user accounts and its "
             "platform, and what users can do themselves.",
             [
                 ('1. Platform controls',
@@ -572,9 +572,9 @@ LEGAL_DOCS = [
                  'passwords hashed with bcrypt; rate-limiting on authentication endpoints; audit logs on all admin actions.'),
                 ('2. User controls',
                  'Choose a strong unique password. Enable multi-factor authentication if offered. Never share your login details. '
-                 'Contact support@prizeleague.co.uk immediately if you suspect unauthorised access.'),
+                 'Contact support@playdham.com immediately if you suspect unauthorised access.'),
                 ('3. Incident response',
-                 'Suspected security incidents follow our documented response plan, including user notification where required by UK GDPR.'),
+                 'Suspected security incidents follow our documented response plan, including user notification where required by the Digital Personal Data Protection Act, 2023.'),
             ],
         ),
     },
@@ -585,12 +585,12 @@ LEGAL_DOCS = [
         'owner': 'Customer Care',
         'ai_generated': True,
         'content': _draft(
-            "Prize League Support Service standards and response times.",
+            "Playdham Support Service standards and response times.",
             [
                 ('1. Channels',
-                 'Email: support@prizeleague.co.uk. In-app ticketing via Support Centre.'),
+                 'Email: support@playdham.com. In-app ticketing via Support Centre.'),
                 ('2. Response targets',
-                 'Acknowledgement within 2 UK business days. Resolution target: 5 UK business days for standard cases.'),
+                 'Acknowledgement within 2 Indian business days. Resolution target: 5 Indian business days for standard cases.'),
                 ('3. Escalation queues',
                  'Payments, Technical, Competition Operations, Fraud, AML, Complaints, Data Protection, Management Escalation.'),
             ],
@@ -603,7 +603,7 @@ LEGAL_DOCS = [
         'owner': 'Product',
         'ai_generated': True,
         'content': _draft(
-            "Prize League aims to make its platform accessible to the widest "
+            "Playdham aims to make its platform accessible to the widest "
             "possible audience.",
             [
                 ('1. Standards',
@@ -611,7 +611,7 @@ LEGAL_DOCS = [
                 ('2. Known limitations',
                  'Some third-party embeds may not fully conform. We are working with providers to improve accessibility.'),
                 ('3. Reporting an issue',
-                 'Email support@prizeleague.co.uk with the URL and a description of the issue and we will respond within 5 UK business days.'),
+                 'Email support@playdham.com with the URL and a description of the issue and we will respond within 5 Indian business days.'),
             ],
         ),
     },

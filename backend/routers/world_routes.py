@@ -62,29 +62,24 @@ admin_router = APIRouter(
 
 WORLD_SEASON_ID = "season-1"
 WORLD_CONTEST_COUNT = SEASON_1_CHAMPIONSHIP_COUNT
-WORLD_DEFAULT_CURRENCY = "GBP"
+WORLD_DEFAULT_CURRENCY = "INR"
 
-# Champion prize distribution.
+# Champion prize distribution (India launch, INR).
 #
 # Final payout:
-#   base rank prize ÃƒÆ’Ã¢â‚¬â€ PERSONAL Champion stage.
+#   base rank prize x Championship multiplier (1 + (stage - 1) * 0.2).
 #
-# Champion 1:
-#   1st Ãƒâ€šÃ‚Â£50
-#   2nd Ãƒâ€šÃ‚Â£20
-#   3rd Ãƒâ€šÃ‚Â£15
-#   4th Ãƒâ€šÃ‚Â£10
-#   5th Ãƒâ€šÃ‚Â£5
-#
-# Champion 9 example:
-#   4th = Ãƒâ€šÃ‚Â£10 ÃƒÆ’Ã¢â‚¬â€ 9 = Ãƒâ€šÃ‚Â£90
+# Championship 1 (total Rs.500):
+#   1st Rs.250, 2nd Rs.100, 3rd Rs.75, 4th Rs.50, 5th Rs.25
+# Championship 2 total Rs.600, Championship 3 total Rs.700 ... Championship 100 total Rs.10,400.
 CHAMPION_BASE_RANK_PRIZES = {
-    1: 50,
-    2: 20,
-    3: 15,
-    4: 10,
-    5: 5,
+    1: 250,
+    2: 100,
+    3: 75,
+    4: 50,
+    5: 25,
 }
+CHAMPION_STAGE_MULTIPLIER_STEP = 0.2
 
 CHAMPION_WINNER_COUNT = 5
 
@@ -1207,9 +1202,8 @@ async def seed_world_engine(request: Request):
             "season_id": WORLD_SEASON_ID,
             "champion_stage": number,
 
-            # Locked product rule:
-            # Stage 1 = Ãƒâ€šÃ‚Â£100 ... Stage 50 = Ãƒâ€šÃ‚Â£5,000.
-            "amount": number * 100,
+            # India launch: Championship 1 = Rs.500, +Rs.100 per Championship.
+            "amount": 400 + number * 100,
             "currency":
                 WORLD_DEFAULT_CURRENCY,
 
@@ -2209,7 +2203,7 @@ async def admin_world_reset_extensions(request: Request):
 
 
 class MapThemeInput(BaseModel):
-    theme: str = Field(..., pattern="^(classic|festive)$")
+    theme: str = Field(..., pattern="^(classic|festive|india)$")
     effects: bool = True
     intro_media_url: Optional[str] = Field(default=None, max_length=2048)
     intro_media_type: Optional[str] = Field(default=None, pattern="^(image|video)$")
@@ -10770,13 +10764,11 @@ def _champion_final_prize(
 
     Multiplier:
       Championship 1 = x1
-      Championship 2 = x1.5
-      Championship 3 = x2
-      Championship 4 = x2.5
-      Championship 5 = x3
+      Championship 2 = x1.2
+      Championship 3 = x1.4
 
     Formula:
-      1 + ((champion_stage - 1) * 0.5)
+      1 + ((champion_stage - 1) * CHAMPION_STAGE_MULTIPLIER_STEP)
     """
 
     stage = max(
@@ -10788,13 +10780,15 @@ def _champion_final_prize(
         1
         + (
             (stage - 1)
-            * 0.5
+            * CHAMPION_STAGE_MULTIPLIER_STEP
         )
     )
 
-    amount = (
+    # Exact arithmetic (avoids float noise such as 30.000000000000004).
+    amount = round(
         _champion_rank_base_prize(rank)
-        * multiplier
+        * multiplier,
+        6,
     )
 
     if float(amount).is_integer():
@@ -12637,11 +12631,11 @@ async def public_champion_leaderboard(
         #
         #   rank base prize x player's Champion stage
         #
-        # Rank 1 = £50
-        # Rank 2 = £20
-        # Rank 3 = £15
-        # Rank 4 = £10
-        # Rank 5 = £5
+        # Rank 1 = ₹50
+        # Rank 2 = ₹20
+        # Rank 3 = ₹15
+        # Rank 4 = ₹10
+        # Rank 5 = ₹5
         #
         # Rank 6+ currently has no winning amount.
         current_win = (
@@ -12875,7 +12869,7 @@ async def _manual_ticker_winners(db) -> list:
 class TickerWinnerIn(BaseModel):
     user_name: str = Field(min_length=1, max_length=60)
     prize_amount: float = Field(gt=0, le=10_000_000)
-    currency: str = Field(default="GBP", max_length=3)
+    currency: str = Field(default="INR", max_length=3)
 
 
 @admin_router.get("/ticker-winners")

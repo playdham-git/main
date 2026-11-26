@@ -226,7 +226,7 @@ export default function Santa3D({ dance = 'idle', dir = 1, className = '', testI
     <div className={className} data-testid={testId} data-dance={dance}>
       <Canvas frameloop={lite ? 'demand' : 'always'} shadows={!lite} dpr={dpr} resize={{ offsetSize: true, scroll: false }} camera={{ position: [0, 0.5, 4.6], fov: 38 }} gl={{ alpha: true, antialias: true }} style={{ background: 'transparent', pointerEvents: 'none' }}>
         <ambientLight intensity={0.75} />
-        <hemisphereLight args={['#fff6e0', '#3b1d5e', 0.6]} />
+        <hemisphereLight args={['#fff6e0', '#245737', 0.6]} />
         <directionalLight position={[2.5, 4, 3]} intensity={1.6} castShadow shadow-mapSize={[512, 512]} />
         <pointLight position={[-2, 1, 2]} intensity={0.8} color="#ffd27a" />
         <CameraRig riding={riding} />

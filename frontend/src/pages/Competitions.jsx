@@ -7,22 +7,22 @@ import useSeo from '../hooks/useSeo';
 
 export default function Competitions() {
   useSeo({
-    title: 'Skill Prize Competitions UK | Enter & Win | Playdham',
+    title: 'Skill Prize Competitions India | Enter & Win | Playdham',
     description:
-      'Browse live skill-based prize competitions in the UK on Playdham. Enter online competitions, play skill games and compete to win real prizes. 18+, free postal entry always available.',
+      'Browse live skill-based prize competitions in India on Playdham. Enter online competitions, play skill games and compete to win real prizes. 18+, free postal entry always available.',
     keywords:
-      'skill-based prize competitions, online competitions UK, prize competitions UK, enter competitions to win, play games to win prizes UK',
-    canonical: 'https://www.prizeleague.co.uk/competitions',
+      'skill-based prize competitions, online competitions India, prize competitions India, enter competitions to win, play games to win prizes India',
+    canonical: 'https://www.playdham.com/competitions',
     robots: 'index, follow, max-image-preview:large',
-    ogUrl: 'https://www.prizeleague.co.uk/competitions',
-    ogImage: 'https://www.prizeleague.co.uk/og-image.png',
+    ogUrl: 'https://www.playdham.com/competitions',
+    ogImage: 'https://www.playdham.com/og-image.png',
     jsonLd: [
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.prizeleague.co.uk/' },
-          { '@type': 'ListItem', position: 2, name: 'Competitions', item: 'https://www.prizeleague.co.uk/competitions' },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.playdham.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Competitions', item: 'https://www.playdham.com/competitions' },
         ],
       },
     ],

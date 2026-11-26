@@ -7,7 +7,7 @@ import { Input } from '../../ui/input';
 import { errText } from './ChallengeEditor';
 
 const STATUSES = ['', 'eligible', 'started', 'in_progress', 'completed', 'forfeited', 'expired'];
-const uk = (d) => (d ? new Date(d).toLocaleString('en-GB', { timeZone: 'Europe/London' }) : '-');
+const uk = (d) => (d ? new Date(d).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '-');
 
 export function ParticipantsPanel({ challengeId }) {
   const [data, setData] = useState(null);
@@ -96,7 +96,7 @@ export function AnalyticsPanel({ challengeId }) {
         <span className="ml-auto text-xs text-slate-500">Game: {a?.game_id}</span>
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
-        {CARDS.map(([k, label]) => <div key={k} className="rounded-xl border bg-white p-3" data-testid={`sc-admin-an-${k}`}><p className="text-[11px] font-semibold uppercase text-slate-500">{label}</p><p className="text-2xl font-black">{a ? (k.endsWith('_ms') ? (a[k] ? `${(a[k] / 1000).toFixed(3)}s` : '-') : (a[k] ?? 0).toLocaleString('en-GB')) : '…'}</p></div>)}
+        {CARDS.map(([k, label]) => <div key={k} className="rounded-xl border bg-white p-3" data-testid={`sc-admin-an-${k}`}><p className="text-[11px] font-semibold uppercase text-slate-500">{label}</p><p className="text-2xl font-black">{a ? (k.endsWith('_ms') ? (a[k] ? `${(a[k] / 1000).toFixed(3)}s` : '-') : (a[k] ?? 0).toLocaleString('en-IN')) : '…'}</p></div>)}
       </div>
       <div className="rounded-xl border p-3 text-sm" data-testid="sc-admin-an-attempts">
         <p className="font-semibold">Attempt completions</p>

@@ -311,7 +311,7 @@ async def _complete_referral_if_eligible(db, referred_user_id: str) -> bool:
 
 
 async def qualify_zero_topup_referral(db, user_id: str) -> None:
-    """A £0 referral threshold means no top-up is needed: mark the top-up step met right away."""
+    """A ₹0 referral threshold means no top-up is needed: mark the top-up step met right away."""
     referral = await db.referrals.find_one({'referred_user_id': user_id, 'status': 'pending', 'topup_qualified': {'$ne': True}}, {'_id': 0})
     if not referral:
         return

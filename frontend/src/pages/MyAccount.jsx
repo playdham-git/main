@@ -49,18 +49,18 @@ const KycBadge = ({ status }) => {
 
 // 12 navigation tokens — order & colours locked per spec
 const TOKENS = [
-  { id: 'profile',       label: 'Profile',        Icon: User,        color: 'from-violet-500 to-purple-600',   ring: 'ring-violet-400/40', hero: true },
+  { id: 'profile',       label: 'Profile',        Icon: User,        color: 'from-green-500 to-green-600',   ring: 'ring-green-400/40', hero: true },
   { id: 'wallet',        label: 'Cash Out',       Icon: Wallet,      color: 'from-amber-500 to-orange-600',    ring: 'ring-amber-400/40' },
   { id: 'winnings',      label: 'Winnings',       Icon: Coins,       color: 'from-yellow-500 to-amber-600',    ring: 'ring-yellow-400/40' },
   { id: 'contest-winners', label: 'Winners',      Icon: Trophy,      color: 'from-amber-400 to-yellow-600',    ring: 'ring-amber-400/40' },
   { id: 'promotions',    label: 'Promotions',     Icon: Trophy,      color: 'from-orange-500 to-rose-600',     ring: 'ring-orange-400/40' },
   { id: 'tickets',       label: 'Tickets',        Icon: Ticket,      color: 'from-teal-500 to-emerald-600',    ring: 'ring-teal-400/40' },
-  { id: 'games',         label: 'My Games',       Icon: Gamepad2,    color: 'from-fuchsia-500 to-pink-600',    ring: 'ring-fuchsia-400/40' },
+  { id: 'games',         label: 'My Games',       Icon: Gamepad2,    color: 'from-lime-500 to-pink-600',    ring: 'ring-lime-400/40' },
   { id: 'notifications', label: 'Notifications',  Icon: Bell,        color: 'from-sky-500 to-blue-600',        ring: 'ring-sky-400/40' },
   { id: 'kyc',           label: 'KYC',            Icon: ShieldCheck, color: 'from-emerald-500 to-green-600',   ring: 'ring-emerald-400/40' },
   { id: 'security',      label: 'Security',       Icon: Lock,        color: 'from-slate-700 to-slate-900',     ring: 'ring-slate-400/40' },
   { id: 'support',       label: 'Support',        Icon: LifeBuoy,    color: 'from-cyan-500 to-teal-600',       ring: 'ring-cyan-400/40' },
-  { id: 'policies',      label: 'Policies',       Icon: FileText,    color: 'from-indigo-500 to-blue-700',     ring: 'ring-indigo-400/40' },
+  { id: 'policies',      label: 'Policies',       Icon: FileText,    color: 'from-emerald-500 to-blue-700',     ring: 'ring-emerald-400/40' },
   { id: 'preferences',   label: 'Preferences',    Icon: Settings2,   color: 'from-stone-500 to-neutral-700',   ring: 'ring-stone-400/40' },
   { id: 'referrals',     label: 'Refer & Earn',   Icon: Gift,        color: 'from-rose-500 to-red-600',        ring: 'ring-rose-400/40' },
   { id: 'signout',       label: 'Sign Out',       Icon: LogOut,      color: 'from-red-600 to-rose-800',        ring: 'ring-red-500/50', danger: true },
@@ -496,7 +496,7 @@ export default function MyAccount() {
               </div>
               <div>
                 <Label>Phone</Label>
-                <Input data-testid="profile-phone" type="tel" value={profile.phone || ''} placeholder="+44 …" disabled />
+                <Input data-testid="profile-phone" type="tel" value={profile.phone || ''} placeholder="+91 …" disabled />
                 <p className="text-[11px] text-slate-500 mt-1">Verified numbers can&apos;t be edited here — contact support to change.</p>
               </div>
               <div>
@@ -607,15 +607,15 @@ export default function MyAccount() {
             ) : (
               <ul className="divide-y divide-slate-100">
                 {notifications.filter(n => notificationFilter === 'all' || (notificationFilter === 'unread' ? !n.read : n.read)).map(n => (
-                  <li key={n.notification_id} className={`py-3 flex items-start gap-3 ${n.read ? '' : 'bg-indigo-50/50'}`}>
+                  <li key={n.notification_id} className={`py-3 flex items-start gap-3 ${n.read ? '' : 'bg-emerald-50/50'}`}>
                     <button type="button" onClick={() => openNotificationDetail(n)} data-testid={`notification-open-${n.notification_id}`} className="flex items-start gap-3 flex-1 min-w-0 text-left cursor-pointer rounded-lg -m-1 p-1 hover:bg-slate-50 transition">
-                      <div className={`w-10 h-10 rounded-xl text-white flex items-center justify-center shrink-0 ${n.read ? 'bg-slate-400' : 'bg-gradient-to-br from-indigo-500 to-violet-600'}`}>
+                      <div className={`w-10 h-10 rounded-xl text-white flex items-center justify-center shrink-0 ${n.read ? 'bg-slate-400' : 'bg-gradient-to-br from-emerald-500 to-green-600'}`}>
                         <Trophy className="w-5 h-5" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="font-semibold text-slate-900">{n.title}</div>
                         <div className="text-sm text-slate-600 mt-0.5 line-clamp-2">{n.body}</div>
-                        <div className="text-xs text-slate-400 mt-1">{new Date(n.created_at).toLocaleString('en-GB', { timeZone: 'Europe/London' })}</div>
+                        <div className="text-xs text-slate-400 mt-1">{new Date(n.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' })}</div>
                       </div>
                     </button>
                     <button type="button" onClick={() => updateNotificationRead(n, !n.read)} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-white shrink-0" data-testid={`notification-toggle-read-${n.notification_id}`}>
@@ -633,12 +633,12 @@ export default function MyAccount() {
             <div className="w-full sm:max-w-lg bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl border border-slate-200 max-h-[85vh] flex flex-col" data-testid="account-notification-detail-modal" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-slate-100">
                 <div className="flex items-start gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 bg-gradient-to-br from-indigo-500 to-violet-600">
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 bg-gradient-to-br from-emerald-500 to-green-600">
                     <Trophy className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
                     <div className="font-display font-bold text-slate-900 break-words" data-testid="account-notification-detail-title">{notificationDetail.title}</div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">{notificationDetail.created_at ? new Date(notificationDetail.created_at).toLocaleString('en-GB', { timeZone: 'Europe/London' }) : ''}</div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">{notificationDetail.created_at ? new Date(notificationDetail.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : ''}</div>
                   </div>
                 </div>
                 <button type="button" onClick={() => setNotificationDetail(null)} aria-label="Close notification" data-testid="account-notification-detail-close" className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 shrink-0">
@@ -651,7 +651,7 @@ export default function MyAccount() {
               <div className="px-5 py-4 border-t border-slate-100 flex items-center justify-between gap-2">
                 <button type="button" onClick={() => setNotificationDetail(null)} className="text-sm font-semibold text-slate-600 hover:text-slate-900" data-testid="account-notification-detail-back">Back</button>
                 {notificationDetail.ref_ticket_id && ['support_reply', 'support_status'].includes(notificationDetail.kind) && (
-                  <button type="button" onClick={() => viewTicketFromNotification(notificationDetail)} data-testid="account-notification-view-ticket" className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-bold text-white hover:bg-indigo-700 transition">
+                  <button type="button" onClick={() => viewTicketFromNotification(notificationDetail)} data-testid="account-notification-view-ticket" className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-sm font-bold text-white hover:bg-emerald-700 transition">
                     View Support Ticket <ExternalLink className="w-4 h-4" />
                   </button>
                 )}
@@ -676,7 +676,7 @@ export default function MyAccount() {
                   <div><Label>Full legal name</Label><Input name="full_name" required defaultValue={kyc.full_name || ''} /></div>
                   <div><Label>Date of birth</Label><Input name="dob" type="date" required /></div>
                   <div className="md:col-span-2"><Label>Address</Label><Input name="address" required placeholder="Street, City, Postcode" /></div>
-                  <div><Label>Country</Label><Input name="country" defaultValue={kyc.country || 'United Kingdom'} required /></div>
+                  <div><Label>Country</Label><Input name="country" defaultValue={kyc.country || 'India'} required /></div>
                   <div><Label>Phone</Label><Input name="phone" type="tel" defaultValue={profile.phone || ''} /></div>
                   <div>
                     <Label>ID type</Label>
@@ -781,7 +781,7 @@ export default function MyAccount() {
         {active === 'policies' && (
           <div className="bg-white rounded-2xl border border-slate-100 p-6" data-testid="panel-policies">
             <div className="flex items-center gap-2 mb-3">
-              <FileText className="w-5 h-5 text-indigo-600" />
+              <FileText className="w-5 h-5 text-emerald-600" />
               <h3 className="font-display font-bold text-lg">Legal &amp; policies</h3>
             </div>
             <ul className="divide-y divide-slate-100">
@@ -798,7 +798,7 @@ export default function MyAccount() {
                     <div className="font-medium text-slate-900">{p.title}</div>
                     <div className="text-xs text-slate-500">{p.desc}</div>
                   </div>
-                  <a href={p.href} className="text-sm text-indigo-600 font-semibold inline-flex items-center gap-1">
+                  <a href={p.href} className="text-sm text-emerald-600 font-semibold inline-flex items-center gap-1">
                     Read <ArrowRight className="w-3 h-3" />
                   </a>
                 </li>
@@ -823,7 +823,7 @@ export default function MyAccount() {
               />
             ) : <div className="h-40 animate-pulse rounded-xl bg-slate-100" />}
             {promo && !profile.phone_verified && promo.preferences.sms && (
-              <button type="button" className="mt-3 text-xs font-semibold text-[#6C2BFF] underline" data-testid="sms-verify-phone-link" onClick={() => setPhoneOtpOpen(true)}>
+              <button type="button" className="mt-3 text-xs font-semibold text-[#1BD961] underline" data-testid="sms-verify-phone-link" onClick={() => setPhoneOtpOpen(true)}>
                 Verify your phone to receive SMS
               </button>
             )}
@@ -833,7 +833,7 @@ export default function MyAccount() {
               <Button
                 variant="outline"
                 className="border-rose-200 text-rose-600 hover:bg-rose-50"
-                onClick={() => toast({ title: 'Contact support', description: 'To delete your account, please email support@prizeleague.co.uk from your registered address.' })}
+                onClick={() => toast({ title: 'Contact support', description: 'To delete your account, please email support@playdham.com from your registered address.' })}
                 data-testid="delete-account-btn"
               >
                 Request account deletion
@@ -957,7 +957,7 @@ export default function MyAccount() {
                       statusClass = 'bg-slate-100 text-slate-600';
                     } else if (r.reward_state === 'qualified') {
                       statusClass =
-                        'bg-violet-100 text-violet-700';
+                        'bg-green-100 text-green-700';
                     } else if (toppedUp) {
                       statusClass =
                         'bg-blue-100 text-blue-700';

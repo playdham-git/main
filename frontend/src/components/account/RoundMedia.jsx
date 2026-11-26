@@ -34,8 +34,8 @@ export function RoundMedia({ media, roundName, contestId }) {
       <div className="flex items-center justify-between gap-2 bg-white px-3 py-2 text-xs">
         <span className="font-bold text-slate-800">Round {n}{roundName ? ` · ${roundName}` : ''} reveal</span>
         <span className="flex gap-2">
-          {shot.url && <a href={shot.url} download={`prize-league-round-${n}.png`} className="inline-flex items-center gap-1 font-semibold text-violet-700 hover:underline" data-testid={`round-screenshot-download-${contestId}-${media.round_index}`}><Download className="h-3 w-3" />Screenshot</a>}
-          {clip.url && <a href={clip.url} download={`prize-league-round-${n}`} className="inline-flex items-center gap-1 font-semibold text-violet-700 hover:underline" data-testid={`round-clip-download-${contestId}-${media.round_index}`}><Download className="h-3 w-3" />Clip</a>}
+          {shot.url && <a href={shot.url} download={`prize-league-round-${n}.png`} className="inline-flex items-center gap-1 font-semibold text-green-700 hover:underline" data-testid={`round-screenshot-download-${contestId}-${media.round_index}`}><Download className="h-3 w-3" />Screenshot</a>}
+          {clip.url && <a href={clip.url} download={`prize-league-round-${n}`} className="inline-flex items-center gap-1 font-semibold text-green-700 hover:underline" data-testid={`round-clip-download-${contestId}-${media.round_index}`}><Download className="h-3 w-3" />Clip</a>}
         </span>
       </div>
       {(shot.error || clip.error) && <p className="bg-white px-3 pb-2 text-[11px] text-rose-600">Media unavailable right now.</p>}

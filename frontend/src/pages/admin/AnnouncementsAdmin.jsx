@@ -11,7 +11,7 @@ const field = 'h-10 w-full rounded-md border border-slate-300 bg-white px-3 text
 const label = 'mb-1 block text-xs font-semibold text-slate-600';
 const empty = { title: '', text: '', icon: '', link: '', priority: 0, start: '', end: '', publish: false };
 
-const londonParts = (date) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+const londonParts = (date) => Object.fromEntries(new Intl.DateTimeFormat('en-IN', {
   timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
 }).formatToParts(date).map((p) => [p.type, p.value]));
 
@@ -37,7 +37,7 @@ export function utcIsoToLondonLocal(iso) {
   return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
 }
 
-const londonLabel = (iso) => (iso ? new Date(iso).toLocaleString('en-GB', { timeZone: TZ, dateStyle: 'medium', timeStyle: 'short' }) : '—');
+const londonLabel = (iso) => (iso ? new Date(iso).toLocaleString('en-IN', { timeZone: TZ, dateStyle: 'medium', timeStyle: 'short' }) : '—');
 const errText = (e) => {
   const d = e?.response?.data?.detail;
   return typeof d === 'string' ? d : Array.isArray(d) ? d.map((x) => x.msg).join('; ') : e?.message || 'Request failed';
@@ -45,7 +45,7 @@ const errText = (e) => {
 
 function Preview({ form }) {
   return (
-    <div className="overflow-hidden rounded-md border border-white/10" style={{ background: 'linear-gradient(90deg, #6C2BFF 0%, #8B5CFF 50%, #6C2BFF 100%)' }} data-testid="announcement-preview">
+    <div className="overflow-hidden rounded-md border border-white/10" style={{ background: 'linear-gradient(90deg, #1BD961 0%, #36E677 50%, #1BD961 100%)' }} data-testid="announcement-preview">
       <div className="flex items-center gap-2 whitespace-nowrap px-4 py-2.5 text-sm font-semibold text-white/95 md:text-[15px]">
         <span aria-hidden>{form.icon || '📢'}</span><span>{form.text || 'Your announcement text appears here'}</span>
         {form.link && <span className="underline">(link)</span>}
@@ -117,7 +117,7 @@ export default function AnnouncementsAdmin() {
       <section className="space-y-3 rounded-lg border border-slate-200 bg-white p-4" data-testid="announcement-ticker-settings">
         <h2 className="font-bold text-slate-900">Scroll speed</h2>
         <label htmlFor="announcement-ticker-duration" className="block text-sm font-semibold text-slate-700">{tickerDuration} seconds per loop</label>
-        <input id="announcement-ticker-duration" type="range" min="10" max="120" step="5" value={tickerDuration} onChange={(event) => setTickerDuration(Number(event.target.value))} className="w-full max-w-md accent-[#6C2BFF]" data-testid="announcement-ticker-duration" />
+        <input id="announcement-ticker-duration" type="range" min="10" max="120" step="5" value={tickerDuration} onChange={(event) => setTickerDuration(Number(event.target.value))} className="w-full max-w-md accent-[#1BD961]" data-testid="announcement-ticker-duration" />
         <div className="flex max-w-md justify-between text-xs text-slate-500"><span>Faster</span><span>Slower</span></div>
         <button type="button" disabled={busy} className="h-10 rounded-md bg-slate-900 px-4 text-sm font-bold text-white disabled:opacity-50" onClick={() => run(async () => { await api.saveTickerSettings(tickerDuration); window.dispatchEvent(new Event('pl:announcement-ticker-updated')); }, 'Scroll speed saved.')} data-testid="announcement-ticker-save">Save speed</button>
       </section>
@@ -132,7 +132,7 @@ export default function AnnouncementsAdmin() {
         <button type="button" disabled={busy} className="h-10 rounded-md bg-slate-900 px-4 text-sm font-bold text-white disabled:opacity-50" onClick={() => run(async () => { await api.saveBadgeSettings(badge); window.dispatchEvent(new Event('pl:promotion-badge-updated')); }, 'Promotion icon settings saved.')}>Save icon settings</button>
       </section>
 
-      <section ref={formRef} className={`space-y-3 rounded-lg border bg-white p-4 ${editingId ? 'border-[#6C2BFF] ring-2 ring-[#6C2BFF]/30' : 'border-slate-200'}`} data-testid="announcement-form">
+      <section ref={formRef} className={`space-y-3 rounded-lg border bg-white p-4 ${editingId ? 'border-[#1BD961] ring-2 ring-[#1BD961]/30' : 'border-slate-200'}`} data-testid="announcement-form">
         <h2 className="font-bold text-slate-900">{editingId ? 'Edit announcement' : 'Create announcement'}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <label><span className={label}>Title (admin only)</span><input className={field} maxLength={120} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} data-testid="ann-title" /></label>
@@ -147,7 +147,7 @@ export default function AnnouncementsAdmin() {
         <div className="flex flex-wrap justify-end gap-2">
           {editingId && <button type="button" className="h-10 rounded-full border px-4 text-sm font-bold" onClick={() => { setEditingId(null); setForm(empty); }}>Cancel edit</button>}
           <button type="button" disabled={busy} onClick={() => save(false)} className="h-10 rounded-full border border-slate-300 px-4 text-sm font-bold" data-testid="ann-save-draft">Save draft</button>
-          <button type="button" disabled={busy} onClick={() => save(true)} className="h-10 rounded-full bg-[#6C2BFF] px-4 text-sm font-bold text-white" data-testid="ann-publish">Publish</button>
+          <button type="button" disabled={busy} onClick={() => save(true)} className="h-10 rounded-full bg-[#1BD961] px-4 text-sm font-bold text-white" data-testid="ann-publish">Publish</button>
         </div>
       </section>
 

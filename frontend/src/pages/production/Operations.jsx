@@ -43,7 +43,7 @@ export default function Operations() {
           { label: 'Overdue draws', value: upcoming.overdue.length, color: 'from-red-500 to-rose-600' },
           { label: 'Ending in 48h', value: upcoming.ending_soon.length, color: 'from-amber-500 to-orange-500' },
           { label: 'Contests live', value: live, color: 'from-emerald-500 to-teal-500' },
-          { label: 'Payouts pending', value: winners.filter(w => !w.paid_out).length, color: 'from-fuchsia-500 to-pink-500' },
+          { label: 'Payouts pending', value: winners.filter(w => !w.paid_out).length, color: 'from-lime-500 to-pink-500' },
         ].map((s, i) => (
           <div key={i} data-testid={`ops-stat-${i}`} className={`rounded-2xl p-5 bg-gradient-to-br ${s.color} text-white shadow-lg`}>
             <div className="text-xs opacity-90 uppercase tracking-wider">{s.label}</div>
@@ -121,7 +121,7 @@ export default function Operations() {
                     {w.paid_out ? <><CheckCircle2 className="w-3 h-3 inline mr-1" /> Paid</> : <><Clock className="w-3 h-3 inline mr-1" /> Awaiting payout</>}
                   </span>
                 </div>
-                <div className="text-[11px] text-slate-500 mt-2">{new Date(w.drawn_at).toLocaleString('en-GB')}</div>
+                <div className="text-[11px] text-slate-500 mt-2">{new Date(w.drawn_at).toLocaleString('en-IN')}</div>
               </div>
             ))}
           </div>

@@ -1,4 +1,4 @@
-# Playdham — https://www.prizeleague.co.uk
+# Playdham — https://www.playdham.com
 User-agent: *
 Allow: /
 Allow: /free-world
@@ -26,4 +26,4 @@ Disallow: /admin
 Disallow: /my-account
 Disallow: /cart
 
-Sitemap: https://www.prizeleague.co.uk/sitemap.xml
+Sitemap: https://www.playdham.com/sitemap.xml

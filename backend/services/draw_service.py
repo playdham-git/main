@@ -57,7 +57,7 @@ async def draw_contest(db, contest_id: str) -> dict:
 
     prize_summary = []
     if float(c.get('prize_amount') or 0) > 0:
-        prize_summary.append(f"£{float(c['prize_amount']):g}")
+        prize_summary.append(f"₹{float(c['prize_amount']):g}")
     if float(c.get('prize_bonus_tokens') or 0) > 0:
         prize_summary.append(f"{float(c['prize_bonus_tokens']):g} Winning Bonus Tokens")
 

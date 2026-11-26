@@ -59,7 +59,7 @@ async def _sms_country_guard(db, country: str) -> None:
     """Blocks SMS to countries without phone OTP and enforces the per-country daily SMS cap."""
     from services.country_policy import get_policy
     policy = await get_policy(db, country)
-    if country != 'GB' and not policy.get('require_phone_otp'):
+    if country != 'IN' and not policy.get('require_phone_otp'):
         raise HTTPException(status_code=403, detail='SMS verification is not available for your country. Use email verification.')
     limit = int(policy.get('sms_daily_limit') or 0)
     since = datetime.now(timezone.utc) - timedelta(hours=24)
@@ -129,11 +129,11 @@ async def check_email_otp(inp: CheckEmailOtpInput):
 
 @router.post('/send')
 async def send_otp(inp: SendOtpInput):
-    """Send an SMS OTP via Twilio Verify to a UK mobile. Rate limited per phone."""
+    """Send an SMS OTP via Twilio Verify to a mobile number. Rate limited per phone."""
     from deps import get_db
     from otp_verify import send_verification
     db = get_db()
-    country = (inp.country or 'GB').upper()
+    country = (inp.country or 'IN').upper()
     phone = normalize_phone(inp.phone, uk_only=(country == 'GB'))
     from services.country_policy import phone_matches_country
     if inp.country and not phone_matches_country(phone, country):

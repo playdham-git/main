@@ -98,7 +98,7 @@ function textStyle(values) {
 }
 
 function ToolbarButton({ active, label, onClick, children }) {
-  return <button type="button" aria-label={label} title={label} onClick={onClick} className={`grid h-9 w-9 place-items-center border ${active ? 'border-[#6C2BFF] bg-[#6C2BFF] text-white' : 'border-slate-200 bg-white text-slate-700'}`}>{children}</button>;
+  return <button type="button" aria-label={label} title={label} onClick={onClick} className={`grid h-9 w-9 place-items-center border ${active ? 'border-[#1BD961] bg-[#1BD961] text-white' : 'border-slate-200 bg-white text-slate-700'}`}>{children}</button>;
 }
 
 function SelectorPreview({ values, device }) {
@@ -208,7 +208,7 @@ export default function WorldSelectionImages() {
     <section className="rounded-2xl border border-slate-200 bg-white p-5" data-testid="world-selection-images">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900"><Image className="h-5 w-5 text-[#6C2BFF]" /> World selection design</h2>
+          <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900"><Image className="h-5 w-5 text-[#1BD961]" /> World selection design</h2>
           <p className="mt-1 text-xs text-slate-500">Upload one holder image per world and screen size. The complete image holder is clickable.</p>
         </div>
         <div className="flex gap-2">
@@ -227,7 +227,7 @@ export default function WorldSelectionImages() {
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-8">
             {TEXT_PRESETS.map(([preset, label]) => {
               const sample = { ...values, ...applyTextPreset(values, preset), heading: 'Aa' };
-              return <button key={preset} type="button" onClick={() => setValues(current => ({ ...current, ...applyTextPreset(current, preset) }))} className={`min-h-20 overflow-hidden border bg-slate-950 p-2 ${values.text_preset === preset ? 'border-[#6C2BFF] ring-2 ring-[#6C2BFF]/30' : 'border-slate-700'}`}><span className="block truncate text-center" style={{ ...textStyle(sample), fontSize: 25, padding: 2 }}>{label}</span><span className="mt-2 block text-[10px] font-bold text-slate-300">{label}</span></button>;
+              return <button key={preset} type="button" onClick={() => setValues(current => ({ ...current, ...applyTextPreset(current, preset) }))} className={`min-h-20 overflow-hidden border bg-slate-950 p-2 ${values.text_preset === preset ? 'border-[#1BD961] ring-2 ring-[#1BD961]/30' : 'border-slate-700'}`}><span className="block truncate text-center" style={{ ...textStyle(sample), fontSize: 25, padding: 2 }}>{label}</span><span className="mt-2 block text-[10px] font-bold text-slate-300">{label}</span></button>;
             })}
           </div>
         </div>
@@ -330,7 +330,7 @@ export default function WorldSelectionImages() {
                     </span>
                     <input type="file" accept="image/jpeg,image/png,image/webp" className="mt-1 w-full text-[10px]" disabled={Boolean(busy)} onChange={event => upload(field, event.target.files?.[0])} />
                     <input type="url" value={values[field] || ''} onChange={event => setValues(current => ({ ...current, [field]: event.target.value }))} placeholder="Or paste image URL" className="mt-2 h-8 w-full border border-slate-200 bg-white px-2 text-[10px] font-normal" />
-                    {busy === field && <span className="mt-1 block text-[#6C2BFF]">Uploading...</span>}
+                    {busy === field && <span className="mt-1 block text-[#1BD961]">Uploading...</span>}
                   </label>
                 );
               })}

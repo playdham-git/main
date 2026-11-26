@@ -5,7 +5,7 @@ import { api } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 
 const ATTR = 'fw_promo_attribution';
-const money = (amount) => `£${Number(amount || 0).toLocaleString('en-GB')}`;
+const money = (amount) => `₹${Number(amount || 0).toLocaleString('en-IN')}`;
 
 const visitorId = () => {
   let id = localStorage.getItem('fw_promo_visitor');
@@ -421,7 +421,7 @@ export default function PromotionPopup() {
           rounded-3xl
           2xl:rounded-[2.5rem]
 
-          bg-[#0B0D1F]
+          bg-[#071A10]
 
           shadow-2xl
 
@@ -490,7 +490,7 @@ export default function PromotionPopup() {
             sm:aspect-[4/3]
             lg:aspect-video
 
-            bg-[#0B0D1F]
+            bg-[#071A10]
 
             overflow-hidden
           "
@@ -594,7 +594,7 @@ export default function PromotionPopup() {
 
             items-center
 
-            bg-[#0B0D1F]
+            bg-[#071A10]
           "
         >
           {cfg.promotion_type !== 'offer' && cfg.promotion_type !== 'referral' && cfg.show_join === true && <button
@@ -612,7 +612,7 @@ export default function PromotionPopup() {
               from-[#FFD54A]
               to-[#FFB300]
 
-              text-[#0B0D1F]
+              text-[#071A10]
 
               font-black
 

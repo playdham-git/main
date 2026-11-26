@@ -59,7 +59,7 @@ export default function CompanySettingsAdmin() {
   return (
     <div className="p-6 max-w-4xl" data-testid="company-settings-admin">
       <div className="flex items-center gap-2 mb-1">
-        <Building2 className="w-5 h-5 text-indigo-600" />
+        <Building2 className="w-5 h-5 text-emerald-600" />
         <h1 className="font-display font-extrabold text-2xl">Company Settings</h1>
       </div>
       <p className="text-sm text-slate-500 mb-6">
@@ -164,7 +164,7 @@ export default function CompanySettingsAdmin() {
           <h2 className="font-display font-bold text-lg text-rose-800">Legally restricted contest engines</h2>
         </div>
         <p className="text-sm text-rose-800/80 mb-3">
-          Random-draw and instant-win competitions may have different UK legal
+          Random-draw and instant-win competitions may have different Indian legal
           treatment. These engines remain <strong>disabled</strong> until formal
           legal advice is obtained and a signed approval document is uploaded.
         </p>

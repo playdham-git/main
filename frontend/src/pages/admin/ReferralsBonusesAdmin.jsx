@@ -42,8 +42,8 @@ const Metric = ({ label, value, Icon, note }) => (
         )}
       </div>
 
-      <div className="w-10 h-10 rounded-xl bg-violet-50 flex items-center justify-center">
-        <Icon className="w-5 h-5 text-violet-600" />
+      <div className="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center">
+        <Icon className="w-5 h-5 text-green-600" />
       </div>
     </div>
   </div>
@@ -55,7 +55,7 @@ const Status = ({ children, tone = 'slate' }) => {
     emerald: 'bg-emerald-100 text-emerald-700',
     amber: 'bg-amber-100 text-amber-700',
     blue: 'bg-blue-100 text-blue-700',
-    violet: 'bg-violet-100 text-violet-700',
+    violet: 'bg-green-100 text-green-700',
     rose: 'bg-rose-100 text-rose-700',
     slate: 'bg-slate-100 text-slate-600',
   };
@@ -76,7 +76,7 @@ const fmtDate = (value) => {
   if (!value) return '—';
 
   try {
-    return new Date(value).toLocaleString('en-GB');
+    return new Date(value).toLocaleString('en-IN');
   } catch {
     return '—';
   }
@@ -451,7 +451,7 @@ export default function ReferralsBonusesAdmin() {
       {/* HEADER */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 text-violet-700 text-xs uppercase tracking-widest font-bold">
+          <div className="inline-flex items-center gap-2 text-green-700 text-xs uppercase tracking-widest font-bold">
             <Gift className="w-4 h-4" />
             Rewards Operations
           </div>
@@ -538,7 +538,7 @@ export default function ReferralsBonusesAdmin() {
           <div className="mt-3 flex flex-wrap gap-2">
             {data.referral_share_leaders.map((row) => (
               <Link key={row.user_id} to={`/admin/users/${row.user_id}`} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm hover:bg-slate-50">
-                <span className="font-semibold text-violet-700">{row.name}</span>
+                <span className="font-semibold text-green-700">{row.name}</span>
                 <Status tone="blue">{row.count} shares</Status>
               </Link>
             ))}
@@ -564,8 +564,8 @@ export default function ReferralsBonusesAdmin() {
           <div className="p-5 grid lg:grid-cols-2 xl:grid-cols-3 gap-5">
 
             {/* SIGNUP */}
-            <div className="rounded-2xl border border-violet-100 bg-violet-50/50 p-4">
-              <div className="font-bold text-violet-900">
+            <div className="rounded-2xl border border-green-100 bg-green-50/50 p-4">
+              <div className="font-bold text-green-900">
                 Signup Bonus
               </div>
 
@@ -604,7 +604,7 @@ export default function ReferralsBonusesAdmin() {
               </>}
 
               <label className="block text-xs font-semibold mt-3 mb-1">
-                Qualifying top-up (£)
+                Qualifying top-up (₹)
               </label>
 
               <Input
@@ -665,7 +665,7 @@ export default function ReferralsBonusesAdmin() {
                 onChange={(e) => setRewardSettings({ ...rewardSettings, referral_referred_reward_tokens: Number(e.target.value) })} />
 
               <label className="block text-xs font-semibold mt-3 mb-1">
-                Qualifying top-up (£)
+                Qualifying top-up (₹)
               </label>
 
               <Input
@@ -736,7 +736,7 @@ export default function ReferralsBonusesAdmin() {
                 value={rewardSettings.normal_topup_bonus_mode === 'percentage' ? rewardSettings.normal_topup_bonus_percent : rewardSettings.normal_topup_bonus_tokens}
                 onChange={(e) => setRewardSettings({ ...rewardSettings,
                   [rewardSettings.normal_topup_bonus_mode === 'percentage' ? 'normal_topup_bonus_percent' : 'normal_topup_bonus_tokens']: Number(e.target.value) })} />
-              <label className="block text-xs font-semibold mt-3 mb-1">Minimum qualifying top-up (£)</label>
+              <label className="block text-xs font-semibold mt-3 mb-1">Minimum qualifying top-up (₹)</label>
               <Input type="number" min="0" step="0.01" value={rewardSettings.normal_topup_bonus_minimum_gbp}
                 onChange={(e) => setRewardSettings({ ...rewardSettings, normal_topup_bonus_minimum_gbp: Number(e.target.value) })} />
               <label className="flex items-center gap-2 mt-3 text-sm">
@@ -778,11 +778,11 @@ export default function ReferralsBonusesAdmin() {
         <div className="rounded-2xl border border-slate-200 bg-white p-5">
           <h2 className="font-display text-lg font-bold text-slate-900">Top-up Pricing</h2>
           <p className="mt-1 text-xs text-slate-500">Purchased tokens are credited separately from Signup Bonus Tokens.</p>
-          <div className="mt-3 text-sm">{topupPricing?.rule?.tokens_per_gbp ?? 1} purchased Top-up Token per £1</div>
+          <div className="mt-3 text-sm">{topupPricing?.rule?.tokens_per_gbp ?? 1} purchased Top-up Token per ₹1</div>
           <div className="mt-2 flex flex-wrap gap-2">
             {(topupPricing?.packages || []).map((item) => (
               <span key={item.amount_gbp} className="rounded-md border border-slate-200 px-3 py-2 text-xs">
-                £{item.amount_gbp} → {item.topup_tokens} Top-up Tokens
+                ₹{item.amount_gbp} → {item.topup_tokens} Top-up Tokens
               </span>
             ))}
           </div>
@@ -791,7 +791,7 @@ export default function ReferralsBonusesAdmin() {
             <table className="w-full text-left text-xs">
               <thead className="text-slate-500"><tr><th className="py-2">Top-up</th><th>Top-up Tokens</th><th>Signup Bonus</th><th>Normal top-up bonus</th><th>Total without influencer code</th><th>Campaign bonus if code applies</th></tr></thead>
               <tbody>{topupPreview.map((item) => <tr key={item.amount_gbp} className="border-t border-slate-100">
-                <td className="py-2">£{item.amount_gbp}</td>
+                <td className="py-2">₹{item.amount_gbp}</td>
                 <td>{item.credited_now.topup_tokens}</td>
                 <td>{item.signup_bonus.tokens}</td>
                 <td>{item.normal_topup_bonus.tokens}</td>
@@ -812,7 +812,7 @@ export default function ReferralsBonusesAdmin() {
             <div className="mt-2 overflow-x-auto"><table className="w-full text-left text-xs">
               <thead className="text-slate-500"><tr><th className="py-2">Top-up</th><th>Purchased Top-up Tokens</th><th>Influencer Signup Bonus</th><th>Influencer Top-up Bonus</th><th>Total</th></tr></thead>
               <tbody>{campaignPreview.rows.map((row) => <tr key={row.amount_gbp} className="border-t border-slate-100">
-                <td className="py-2">£{row.amount_gbp}</td><td>{row.influencer?.breakdown.topup_tokens ?? 0}</td>
+                <td className="py-2">₹{row.amount_gbp}</td><td>{row.influencer?.breakdown.topup_tokens ?? 0}</td>
                 <td>{row.influencer?.breakdown.influencer_signup_bonus_tokens ?? 0}</td>
                 <td>{row.influencer?.breakdown.influencer_topup_bonus_tokens ?? 0}</td>
                 <td className="font-semibold">{row.influencer?.total_tokens ?? 0}</td>
@@ -939,7 +939,7 @@ export default function ReferralsBonusesAdmin() {
 
           <div>
             <label className="text-xs font-semibold">
-              Custom qualifying top-up (£)
+              Custom qualifying top-up (₹)
             </label>
 
             <Input
@@ -1209,7 +1209,7 @@ export default function ReferralsBonusesAdmin() {
                       {a.user_id ? (
                         <Link
                           to={`/admin/users/${a.user_id}`}
-                          className="font-semibold text-violet-700 hover:underline"
+                          className="font-semibold text-green-700 hover:underline"
                         >
                           {a.user_name ||
                             a.public_id ||
@@ -1274,15 +1274,15 @@ export default function ReferralsBonusesAdmin() {
 
 
       {/* CURRENT RULES */}
-      <div className="rounded-2xl border border-violet-100 bg-violet-50 p-4">
-        <div className="font-semibold text-violet-900 text-sm">
+      <div className="rounded-2xl border border-green-100 bg-green-50 p-4">
+        <div className="font-semibold text-green-900 text-sm">
           Current programme rules
         </div>
 
-        <div className="text-xs text-violet-800 mt-1 leading-5">
-          Signup: {Number(rules.signup_qualifying_topup_gbp) === 0 ? 'no top-up required' : `verified £${rules.signup_qualifying_topup_gbp}+ top-up`} →{' '}
+        <div className="text-xs text-green-800 mt-1 leading-5">
+          Signup: {Number(rules.signup_qualifying_topup_gbp) === 0 ? 'no top-up required' : `verified ₹${rules.signup_qualifying_topup_gbp}+ top-up`} →{' '}
           {rules.signup_bonus_tokens ?? 0} tokens.
-          {' '}Referral: verified £
+          {' '}Referral: verified ₹
           {rules.referral_qualifying_topup_gbp ?? 0}+ top-up
           {rules.referral_required_contest_entries
             ? ' + contest entry'
@@ -1426,14 +1426,14 @@ export default function ReferralsBonusesAdmin() {
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <UserAvatar user={{ name: r.referrer_name || r.referrer_public_id, profile_image_url: r.referrer_profile_image_url }} size="h-8 w-8" />
-                          <div className="min-w-0"><Link to={`/admin/users/${r.referrer_user_id}`} className="font-semibold text-violet-700 hover:underline">{r.referrer_name || r.referrer_public_id || 'Referrer'}</Link><div className="text-slate-400">{r.referrer_email || ''}</div></div>
+                          <div className="min-w-0"><Link to={`/admin/users/${r.referrer_user_id}`} className="font-semibold text-green-700 hover:underline">{r.referrer_name || r.referrer_public_id || 'Referrer'}</Link><div className="text-slate-400">{r.referrer_email || ''}</div></div>
                         </div>
                       </td>
 
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <UserAvatar user={{ name: r.referred_name || r.referred_public_id, profile_image_url: r.referred_profile_image_url }} size="h-8 w-8" />
-                          <div className="min-w-0"><Link to={`/admin/users/${r.referred_user_id}`} className="font-semibold text-violet-700 hover:underline">{r.referred_name || r.referred_public_id || 'Referred user'}</Link><div className="text-slate-400">{r.referred_email || ''}</div></div>
+                          <div className="min-w-0"><Link to={`/admin/users/${r.referred_user_id}`} className="font-semibold text-green-700 hover:underline">{r.referred_name || r.referred_public_id || 'Referred user'}</Link><div className="text-slate-400">{r.referred_email || ''}</div></div>
                         </div>
                       </td>
 
@@ -1544,7 +1544,7 @@ export default function ReferralsBonusesAdmin() {
                     <td className="px-4 py-3">
                       <Link
                         to={`/admin/users/${u.user_id}`}
-                        className="font-semibold text-violet-700 hover:underline"
+                        className="font-semibold text-green-700 hover:underline"
                       >
                         {u.name || u.public_id || 'User'}
                       </Link>
@@ -1620,14 +1620,14 @@ export default function ReferralsBonusesAdmin() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-violet-200 bg-violet-50 p-4">
-          <Gift className="w-5 h-5 text-violet-600" />
+        <div className="rounded-xl border border-green-200 bg-green-50 p-4">
+          <Gift className="w-5 h-5 text-green-600" />
 
           <div className="font-bold mt-2">
             {summary.referral_processing ?? 0}
           </div>
 
-          <div className="text-xs text-violet-800">
+          <div className="text-xs text-green-800">
             referral rewards processing
           </div>
         </div>

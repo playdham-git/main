@@ -7,10 +7,10 @@ router = APIRouter(prefix='/api/admin/settings', tags=['settings'])
 DEFAULT_SETTINGS = {
     'site_name': 'Playdham',
     'tagline': 'Play. Solve. Win.',
-    'support_email': 'support@prizeleague.co.uk',
+    'support_email': 'support@playdham.com',
     'support_phone': '',
     'postal_address': 'Playdham Free Entry\nPO Box 4210\nLondon EC1A 1BB\nUnited Kingdom',
-    'currency': 'GBP',
+    'currency': 'INR',
     'kyc_required_for_payout': True,
     'min_withdrawal': 10,
     'signup_enabled': True,

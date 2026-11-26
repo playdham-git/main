@@ -54,7 +54,7 @@ function PhoneLoginForm({ onLoggedIn }) {
  return (
  <form onSubmit={send} className="space-y-3">
  <div><Label className="mb-1 block">Mobile number</Label>
- <Input data-testid="phone-login-input" type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+44 7700 900123" />
+ <Input data-testid="phone-login-input" type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 98765 43210" />
  <p className="text-[11px] text-slate-500 mt-1">Only for accounts that have completed OTP signup.</p>
  </div>
  <Button data-testid="phone-login-send" type="submit" disabled={busy || phone.length < 8} className="w-full h-11 pl-btn-purple text-white font-bold">
@@ -189,7 +189,7 @@ export default function Login() {
  {/* Left panel — premium purple/gold brand hero */}
  <div className="relative hidden lg:flex flex-col justify-between p-12 text-white pl-hero-bg overflow-hidden">
  <div className="absolute -top-20 -right-20 w-80 h-80 bg-[#FFD54A]/25 rounded-full blur-3xl pl-float" />
- <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-[#8B5CFF]/30 rounded-full blur-3xl pl-float" style={{ animationDelay: '1s' }} />
+ <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-[#36E677]/30 rounded-full blur-3xl pl-float" style={{ animationDelay: '1s' }} />
  <div className="relative">
  <Link to="/" className="inline-flex"><PrizeLeagueLogo size={44} /></Link>
  </div>
@@ -210,7 +210,7 @@ export default function Login() {
  </div>
  </div>
  </div>
- <p className="relative text-xs text-white/50">18+ only. Please play responsibly. Prize competitions are for eligible UK residents.</p>
+ <p className="relative text-xs text-white/50">18+ only. Please play responsibly. Prize competitions are for eligible Indian residents.</p>
  </div>
 
  {/* Right form panel */}
@@ -222,12 +222,12 @@ export default function Login() {
  <button
  onClick={() => setMode('register')}
  data-testid="mode-signup"
- className={`flex-1 py-2 rounded-lg text-sm font-bold transition-colors ${mode === 'register' ? 'bg-white text-[#6C2BFF] shadow' : 'text-slate-500'}`}
+ className={`flex-1 py-2 rounded-lg text-sm font-bold transition-colors ${mode === 'register' ? 'bg-white text-[#1BD961] shadow' : 'text-slate-500'}`}
  >Sign up free</button>
  <button
  onClick={() => setMode('login')}
  data-testid="mode-login"
- className={`flex-1 py-2 rounded-lg text-sm font-bold transition-colors ${mode === 'login' ? 'bg-white text-[#6C2BFF] shadow' : 'text-slate-500'}`}
+ className={`flex-1 py-2 rounded-lg text-sm font-bold transition-colors ${mode === 'login' ? 'bg-white text-[#1BD961] shadow' : 'text-slate-500'}`}
  >Log in</button>
  </div>
 
@@ -235,10 +235,10 @@ export default function Login() {
  {mode === 'login' ? 'Welcome back!' : 'Create your free account'}
  </h1>
  <p className="text-sm text-slate-500 mb-5">
- {mode === 'login' ? 'Great to see you again.' : 'Create your account — UK accounts also verify a mobile number.'}
+ {mode === 'login' ? 'Great to see you again.' : 'Create your account — Indian accounts also verify a mobile number.'}
  </p>
 
- <Button onClick={google} disabled={googleBusy} variant="outline" className="w-full h-11 gap-2 border-slate-200 hover:bg-slate-50 hover:border-[#6C2BFF]/40 font-semibold" data-testid="google-signin">
+ <Button onClick={google} disabled={googleBusy} variant="outline" className="w-full h-11 gap-2 border-slate-200 hover:bg-slate-50 hover:border-[#1BD961]/40 font-semibold" data-testid="google-signin">
  <GoogleIcon /> Continue with Google
  </Button>
 
@@ -264,7 +264,7 @@ export default function Login() {
  <Label>Password</Label>
  <Link
  to="/forgot-password"
- className="text-xs font-semibold text-[#6C2BFF] hover:text-[#4A15D9]"
+ className="text-xs font-semibold text-[#1BD961] hover:text-[#23A051]"
  data-testid="login-forgot-password-link"
  >
  Forgot password?
@@ -289,10 +289,10 @@ export default function Login() {
  )}
 
  <p className="text-[11px] text-slate-400 text-center mt-5">
- By continuing you agree to our <Link to="/terms" className="underline hover:text-[#6C2BFF]">Terms</Link> and <Link to="/privacy" className="underline hover:text-[#6C2BFF]">Privacy Policy</Link>. You confirm you&apos;re 18 or older.
+ By continuing you agree to our <Link to="/terms" className="underline hover:text-[#1BD961]">Terms</Link> and <Link to="/privacy" className="underline hover:text-[#1BD961]">Privacy Policy</Link>. You confirm you&apos;re 18 or older.
  </p>
  <p className="text-xs text-slate-400 text-center mt-3">
- Staff? <Link to="/admin/login" className="text-[#6C2BFF] hover:text-[#4A15D9] font-semibold">Admin sign-in →</Link>
+ Staff? <Link to="/admin/login" className="text-[#1BD961] hover:text-[#23A051] font-semibold">Admin sign-in →</Link>
  </p>
  </div>
  </div>

@@ -9,7 +9,7 @@ export function StageSteps({ stage }) {
     <ol className="hidden items-center gap-1 lg:flex" data-testid="draw-stage-steps">
       {STEPS.map(([label], i) => {
         const done = active === -1 || i < active;
-        return <li key={label} className={`rounded-full px-3 py-1 text-[10px] font-black tracking-widest ${i === active ? 'bg-amber-400 text-[#1a1033]' : done ? 'bg-emerald-500/20 text-emerald-200' : 'bg-white/5 text-white/40'}`}>{i + 1}. {label}</li>;
+        return <li key={label} className={`rounded-full px-3 py-1 text-[10px] font-black tracking-widest ${i === active ? 'bg-amber-400 text-[#142f1e]' : done ? 'bg-emerald-500/20 text-emerald-200' : 'bg-white/5 text-white/40'}`}>{i + 1}. {label}</li>;
       })}
     </ol>
   );

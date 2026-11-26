@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { adminAPI } from '../../lib/api';
 
 const t = (v) => `${(v ?? 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
-const gbp = (v) => `\u00a3${(v ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const gbp = (v) => `\u20b9${(v ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const inr = (v) => `₹${(v ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 function Group({ title, tone, children, testid }) {
@@ -94,15 +94,15 @@ export default function DashboardWalletReport() {
           <Row label="Issued" value={t(report.winning_bonus_tokens?.issued)} />
           <Row label="Outstanding" value={t(report.winning_bonus_tokens?.held)} testid="winning-bonus-held" />
         </Group>
-        <Group testid="wallet-purchased-group" title="Purchased tokens (tokens) and top-ups (GBP)" tone="text-violet-700">
+        <Group testid="wallet-purchased-group" title="Purchased tokens (tokens) and top-ups (INR)" tone="text-green-700">
           <Row label="Held by users" value={t(p.held)} />
           <Row label="Tokens purchased" value={t(p.purchased_total)} />
           <Row label="Top-up tokens held" value={t(p.held)} />
           <Row label="Top-up tokens spent" value={p.spent_source_labeled == null ? 'Unavailable for legacy rows' : t(p.spent_source_labeled)} />
           <Row label="Tokens spent (all types)" value={t(p.spent_total_all_token_types)} />
-          <Row label="Live Stripe cash received (GBP)" value={gbp(p.live_stripe_cash_received_gbp)} />
-          <Row label="Live Stripe refunds (GBP)" value={gbp(p.live_stripe_refunds_gbp)} />
-          <Row label="Historical paid mode unknown (GBP)" value={gbp(p.historical_paid_without_mode_gbp)} />
+          <Row label="Live Stripe cash received (INR)" value={gbp(p.live_stripe_cash_received_gbp)} />
+          <Row label="Live Stripe refunds (INR)" value={gbp(p.live_stripe_refunds_gbp)} />
+          <Row label="Historical paid mode unknown (INR)" value={gbp(p.historical_paid_without_mode_gbp)} />
           <Row label="Recognized revenue / fees / net" value={p.net_revenue_gbp == null ? 'Not tracked' : gbp(p.net_revenue_gbp)} />
           <Row label="Refunds (tokens)" value={t(p.refunds_tokens)} />
           <Row label="Admin adjustments (tokens)" value={`+${t(p.admin_adjustments_tokens.credited)} / -${t(p.admin_adjustments_tokens.debited)}`} />

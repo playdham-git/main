@@ -142,7 +142,7 @@ export function santaSay(text) {
   if (isSantaMuted() || !window.speechSynthesis) return;
   const u = new SpeechSynthesisUtterance(text);
   u.pitch = 0.55; u.rate = 0.92; u.volume = 0.95;
-  const voice = window.speechSynthesis.getVoices().find((v) => /en-GB|en_GB/.test(v.lang) && /male|daniel|george|arthur/i.test(v.name))
+  const voice = window.speechSynthesis.getVoices().find((v) => /en-IN|en_GB/.test(v.lang) && /male|daniel|george|arthur/i.test(v.name))
     || window.speechSynthesis.getVoices().find((v) => /^en/.test(v.lang));
   if (voice) u.voice = voice;
   window.speechSynthesis.cancel();

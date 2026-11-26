@@ -35,7 +35,7 @@ async def main():
         'start_at': now - timedelta(days=1), 'end_at': now + timedelta(days=30), 'eligible_signups_from': now - timedelta(days=1), 'uk_only': True,
         'winner_count': 1, 'prize_distribution': [{'rank': 1, 'prize': '£50'}], 'ranking_method': 'fastest_time', 'tie_break': 'earliest_finish',
         'whatsapp_url': 'https://chat.whatsapp.com/I6L15DZ3r9FD4NEaNPDesL', 'instagram_url': 'https://www.instagram.com/prizeleague',
-        'share_url': 'https://www.prizeleague.co.uk', 'background_url': '', 'scorecard_bg_url': '', 'rules_text': RULES, 'legal_reviewed': True,
+        'share_url': 'https://www.playdham.com', 'background_url': '', 'scorecard_bg_url': '', 'rules_text': RULES, 'legal_reviewed': True,
         'status': 'published', 'version': 1, 'published_at': now, 'updated_at': now,
     }, '$setOnInsert': {'created_at': now, 'created_by': 'seed'}}, upsert=True)
     for email, uid, country, phone in USERS:

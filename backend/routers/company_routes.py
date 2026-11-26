@@ -38,9 +38,9 @@ DEFAULT_COMPANY = {
         'postcode': 'E7 0RB',
         'country_full': 'United Kingdom',
     },
-    'website': 'https://www.prizeleague.co.uk',
-    'email_general': 'info@prizeleague.co.uk',
-    'email_support': 'support@prizeleague.co.uk',
+    'website': 'https://www.playdham.com',
+    'email_general': 'info@playdham.com',
+    'email_support': 'support@playdham.com',
     'whatsapp_support_number': '',
     'legal_footer': (
         'Playdham is operated by PRIZE LEAGUE LTD, a company registered '

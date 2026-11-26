@@ -246,7 +246,7 @@ class KycSubmit(BaseModel):
     full_name: str
     dob: str
     address: str
-    country: str = 'United Kingdom'
+    country: str = 'India'
     id_type: str = 'passport'   # passport | driving-licence | national-id
     id_number: str
     phone: Optional[str] = None

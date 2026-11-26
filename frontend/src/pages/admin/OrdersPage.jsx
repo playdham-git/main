@@ -28,11 +28,11 @@ export default function OrdersPage() {
             <tbody>
               {shown.map(o => (
                 <tr key={o.order_id} className="border-t border-slate-100 hover:bg-slate-50">
-                  <td className="p-3 text-[#6C2BFF] font-medium">#{o.order_id.slice(0, 10)}</td>
+                  <td className="p-3 text-[#1BD961] font-medium">#{o.order_id.slice(0, 10)}</td>
                   <td className="p-3">{o.user_name}<CountryBadge userId={o.user_id} /> <span className="text-xs text-slate-400">({o.user_email})</span></td>
                   <td className="p-3 text-slate-500">{o.items.length} contest(s)</td>
                   <td className="p-3 font-semibold">{gbp(o.total)}</td>
-                  <td className="p-3 text-slate-500">{new Date(o.created_at).toLocaleString('en-GB')}</td>
+                  <td className="p-3 text-slate-500">{new Date(o.created_at).toLocaleString('en-IN')}</td>
                   <td className="p-3"><span className="text-xs px-2 py-1 rounded-full bg-slate-100">{o.method}</span></td>
                 </tr>
               ))}

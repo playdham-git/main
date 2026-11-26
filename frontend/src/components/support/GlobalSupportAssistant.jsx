@@ -9,7 +9,7 @@ const SupportAIChat = lazy(() => import('./SupportAIChat'));
 const MySupportTickets = lazy(() => import('./MySupportTickets'));
 const POSITION_KEY = 'pl_support_assistant_position_v1';
 const WHATSAPP_COMMUNITY_URL = 'https://chat.whatsapp.com/I6L15DZ3r9FD4NEaNPDesL';
-const SUPPORT_EMAIL = 'support@prizeleague.co.uk';
+const SUPPORT_EMAIL = 'support@playdham.com';
 const SUPPORT_EMAIL_HREF = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Playdham Support Request')}`;
 
 function clampPosition(position, viewport = window) {

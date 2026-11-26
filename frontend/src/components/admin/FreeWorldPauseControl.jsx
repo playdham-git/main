@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { PauseCircle, PlayCircle } from 'lucide-react';
 import { worldGcCompetitionAdminAPI } from '../../lib/api';
 
-const londonTime = (value) => (value ? new Date(value).toLocaleString('en-GB', { timeZone: 'Europe/London' }) : '—');
+const londonTime = (value) => (value ? new Date(value).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '—');
 const errorText = (e) => {
   const detail = e?.response?.data?.detail;
   return typeof detail === 'string' ? detail : detail?.message || 'Request failed.';

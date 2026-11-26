@@ -18,7 +18,7 @@ function cover(ctx, img, w, h) {
 function paint(ctx, d, w, h, logo, bg) {
   const sq = h === w;
   const g = ctx.createLinearGradient(0, 0, w, h);
-  g.addColorStop(0, '#120a2e'); g.addColorStop(0.55, '#24105e'); g.addColorStop(1, '#0b0d1f');
+  g.addColorStop(0, '#0e2a18'); g.addColorStop(0.55, '#19552f'); g.addColorStop(1, '#071a10');
   ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   if (bg) { ctx.globalAlpha = 0.28; cover(ctx, bg, w, h); ctx.globalAlpha = 1; }
   const glow = ctx.createRadialGradient(w / 2, h * 0.3, 10, w / 2, h * 0.3, w * 0.8);
@@ -35,8 +35,8 @@ function paint(ctx, d, w, h, logo, bg) {
   line('PLAYDHAM', sq ? 44 : 60, '#FFD54A');
   line(d.title.toUpperCase(), sq ? 34 : 46, '#ffffff', 800);
   line(d.prize.toUpperCase(), sq ? 60 : 92, '#FFD54A', 900, 1.5);
-  line(`Player: ${d.name}`, sq ? 30 : 40, '#e9e3ff', 700, 1.4);
-  line(`Game: ${d.game}`, sq ? 30 : 40, '#e9e3ff', 700, sq ? 1.6 : 1.9);
+  line(`Player: ${d.name}`, sq ? 30 : 40, '#e6fcee', 700, 1.4);
+  line(`Game: ${d.game}`, sq ? 30 : 40, '#e6fcee', 700, sq ? 1.6 : 1.9);
 
   const rows = d.attempts;
   const rowH = sq ? Math.min(52, 300 / Math.max(rows.length, 1)) : Math.min(96, 640 / Math.max(rows.length, 1));
@@ -67,7 +67,7 @@ export async function renderScorecard(data, format = 'story') {
   const canvas = document.createElement('canvas');
   canvas.width = w; canvas.height = h;
   const ctx = canvas.getContext('2d');
-  const [logo, bg] = await Promise.all([loadImg('/logo.png?v=6'), loadImg(data.bgUrl, true)]);
+  const [logo, bg] = await Promise.all([loadImg('/logo.png?v=7'), loadImg(data.bgUrl, true)]);
   paint(ctx, data, w, h, logo, bg);
   const toBlob = () => new Promise((res) => canvas.toBlob(res, 'image/png'));
   try {

@@ -27,9 +27,9 @@ async def _ensure_demo_content(db):
 
     now = datetime.now(timezone.utc)
     winners = [
-        ('hc_demo_winner_1', 'Amelia R.', '£250 cash', 'https://images.pexels.com/photos/3768131/pexels-photo-3768131.jpeg?auto=compress&cs=tinysrgb&w=800', 8),
+        ('hc_demo_winner_1', 'Amelia R.', '₹250 cash', 'https://images.pexels.com/photos/3768131/pexels-photo-3768131.jpeg?auto=compress&cs=tinysrgb&w=800', 8),
         ('hc_demo_winner_2', 'Daniel K.', 'Wireless headphones', 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=800', 32),
-        ('hc_demo_winner_3', 'Priya S.', '£100 cash', 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=800', 145),
+        ('hc_demo_winner_3', 'Priya S.', '₹100 cash', 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=800', 145),
     ]
     reviews = [
         ('hc_demo_review_1', 'Sophie M.', 'Really simple to enter and the countdowns make everything easy to follow. Lovely experience from start to finish.', 12, 5),
@@ -98,7 +98,7 @@ def _real_prize(winner: dict) -> str:
     amount = float(winner.get('prize_cash_amount') or winner.get('prize_amount') or 0)
     if amount <= 0:
         return ''
-    return f'£{amount:,.2f}'.replace('.00', '')
+    return f'₹{amount:,.2f}'.replace('.00', '')
 
 
 async def _real_homepage_winners(db):
@@ -174,7 +174,7 @@ async def _real_homepage_winners(db):
             'winner_id': f"world:{award.get('global_contest_number')}:{award.get('user_id')}:{award.get('rank')}",
             'kind': 'free_world_winner',
             'name': str(award.get('homepage_name') or public_name),
-            'prize': str(award.get('homepage_prize_label') or f'£{amount:,.2f}'.replace('.00', '')),
+            'prize': str(award.get('homepage_prize_label') or f'₹{amount:,.2f}'.replace('.00', '')),
             'prize_amount': amount,
             'image_url': award.get('winner_image_url') or (f"/api/users/profile-picture/{award.get('user_id')}" if user.get('profile_image_key') and user.get('profile_image_public') else ''),
             'created_at': award.get('credited_at') or award.get('paid_at') or award.get('frozen_at'),

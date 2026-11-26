@@ -60,7 +60,7 @@ const LINKS = [
 
 /**
  * Playdham — premium admin layout.
- * Palette matches the public site: dark #0B0D1F sidebar, purple hover, gold active accent, gold-gradient logo.
+ * Palette matches the public site: dark #071A10 sidebar, purple hover, gold active accent, gold-gradient logo.
  */
 export default function AdminLayout() {
  const { user, loading, logout } = useAuth();
@@ -78,7 +78,7 @@ export default function AdminLayout() {
  useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; return () => { document.body.style.overflow = ''; }; }, [open]);
 
  if (loading || !user || !['admin', 'super_admin', 'operator', 'support'].includes(user.role)) {
- return <div className="min-h-screen flex items-center justify-center text-slate-500" style={{ background: '#0B0D1F' }}>Checking access…</div>;
+ return <div className="min-h-screen flex items-center justify-center text-slate-500" style={{ background: '#071A10' }}>Checking access…</div>;
  }
 
  const Sidebar = ({ onNav }) => (
@@ -96,7 +96,7 @@ export default function AdminLayout() {
          key={l.to}
          to={l.to}
          end={l.end}
-         className={({ isActive }) => `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${isActive ? 'bg-gradient-to-r from-[#8B5CFF] to-[#6C2BFF] text-white shadow-lg shadow-[#6C2BFF]/30' : 'text-white/70 hover:bg-white/5 hover:text-white'}`}
+         className={({ isActive }) => `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${isActive ? 'bg-gradient-to-r from-[#36E677] to-[#1BD961] text-white shadow-lg shadow-[#1BD961]/30' : 'text-white/70 hover:bg-white/5 hover:text-white'}`}
        >
          <l.icon className="w-4 h-4" /> {l.label}
        </NavLink>
@@ -119,7 +119,7 @@ export default function AdminLayout() {
  return (
  <div className="min-h-screen flex bg-slate-50" data-testid="admin-layout">
  {/* Desktop sidebar */}
- <aside className="w-64 hidden md:flex flex-col shrink-0" style={{ background: 'linear-gradient(180deg, #0B0D1F 0%, #161433 100%)' }}>
+ <aside className="w-64 hidden md:flex flex-col shrink-0" style={{ background: 'linear-gradient(180deg, #071A10 0%, #0D2A1A 100%)' }}>
  <Sidebar />
  </aside>
 
@@ -127,7 +127,7 @@ export default function AdminLayout() {
  {open && (
  <div className="fixed inset-0 z-50 md:hidden">
  <div className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
- <aside className="absolute left-0 top-0 h-full w-72 flex flex-col" style={{ background: 'linear-gradient(180deg, #0B0D1F 0%, #161433 100%)' }}>
+ <aside className="absolute left-0 top-0 h-full w-72 flex flex-col" style={{ background: 'linear-gradient(180deg, #071A10 0%, #0D2A1A 100%)' }}>
  <div className="flex items-center justify-between p-4 border-b border-white/10">
  <PrizeLeagueLogo size={34} />
  <button onClick={() => setOpen(false)} className="p-2 text-white"><X className="w-5 h-5" /></button>
@@ -141,11 +141,11 @@ export default function AdminLayout() {
  <header className="h-14 bg-white border-b border-slate-200 px-4 md:px-6 flex items-center justify-between">
  <div className="flex items-center gap-3">
  <button className="md:hidden text-slate-700" onClick={() => setOpen(true)} aria-label="Menu"><Menu className="w-5 h-5" /></button>
- <Link to="/admin" className="font-display font-bold text-slate-900 hover:text-[#6C2BFF] text-sm">← Admin home</Link>
+ <Link to="/admin" className="font-display font-bold text-slate-900 hover:text-[#1BD961] text-sm">← Admin home</Link>
  </div>
  <div className="flex items-center gap-3">
  <div className="text-sm text-slate-600 hidden sm:block">{user.email}</div>
- <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#8B5CFF] to-[#6C2BFF] text-white flex items-center justify-center text-xs font-bold">
+ <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#36E677] to-[#1BD961] text-white flex items-center justify-center text-xs font-bold">
  {user.name?.slice(0, 2).toUpperCase() || user.email?.slice(0, 2).toUpperCase() || 'AD'}
  </div>
  </div>

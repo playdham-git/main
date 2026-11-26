@@ -46,7 +46,7 @@ async function drawPoster(qrCanvas, code) {
   c.width = W; c.height = H;
   const g = c.getContext('2d');
   const bg = g.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#0b0730'); bg.addColorStop(0.55, '#2a1170'); bg.addColorStop(1, '#0b0730');
+  bg.addColorStop(0, '#0c2b17'); bg.addColorStop(0.55, '#1b6637'); bg.addColorStop(1, '#0c2b17');
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
   const glow = g.createRadialGradient(W / 2, 640, 60, W / 2, 640, 620);
   glow.addColorStop(0, 'rgba(250,204,21,0.25)'); glow.addColorStop(1, 'rgba(250,204,21,0)');
@@ -63,7 +63,7 @@ async function drawPoster(qrCanvas, code) {
   g.drawImage(qrCanvas, x, y, size, size);
   g.fillStyle = 'rgba(255,255,255,0.75)'; g.font = '600 36px Inter, sans-serif'; g.fillText('Use promo code', W / 2, 1150);
   g.fillStyle = '#facc15'; g.font = '900 88px Poppins, sans-serif'; g.fillText(code, W / 2, 1245);
-  g.fillStyle = 'rgba(255,255,255,0.55)'; g.font = '500 26px Inter, sans-serif'; g.fillText('prizeleague.co.uk · 18+ · T&Cs apply', W / 2, 1310);
+  g.fillStyle = 'rgba(255,255,255,0.55)'; g.font = '500 26px Inter, sans-serif'; g.fillText('playdham.com · 18+ · T&Cs apply', W / 2, 1310);
   const blob = await new Promise((ok) => c.toBlob((b) => ok(b), 'image/png'));
   if (!blob) throw new Error('Could not export the poster image');
   return blob;

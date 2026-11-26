@@ -14,7 +14,7 @@ export default function GamesLeaderboard() {
   const label = games.find((g) => g.id === game)?.label;
   return (
     <div className="min-h-screen bg-slate-950" data-testid="games-leaderboard-page">
-      <section className="bg-gradient-to-br from-slate-950 via-indigo-950 to-fuchsia-950 text-white">
+      <section className="bg-gradient-to-br from-slate-950 via-emerald-950 to-lime-950 text-white">
         <div className="mx-auto max-w-3xl px-4 py-8 md:py-12">
           <Link to="/games" className="inline-flex items-center gap-1 text-sm text-white/60 hover:text-white" data-testid="games-leaderboard-back"><ArrowLeft className="h-4 w-4" />All games</Link>
           <div className="mt-4 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#FFD54A]"><Trophy className="h-4 w-4" />Free games leaderboard</div>

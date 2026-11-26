@@ -27,12 +27,12 @@ APPROVAL_TTL = timedelta(minutes=30)
 # Twilio Verify error codes -> (http status, user message, is the address/number itself invalid)
 _TWILIO_ERRORS = {
     60200: (400, 'That {what} doesn\'t look valid. Please check it and try again.'),
-    60205: (400, 'This number can\'t receive SMS. Please use a UK mobile number (07…).'),
+    60205: (400, 'This number can\'t receive SMS. Please use an Indian mobile number (98765 43210).'),
     60203: (429, 'Too many codes requested. Please wait 10 minutes and try again.'),
     60212: (429, 'Too many codes requested. Please wait a few minutes and try again.'),
     60202: (429, 'Too many incorrect attempts. Please request a new code.'),
     60410: (400, 'We can\'t send codes to this number right now. Please contact Support.'),
-    60605: (400, 'We can\'t send codes to this country. Please use a UK mobile number.'),
+    60605: (400, 'We can\'t send codes to this country. Please use an Indian mobile number.'),
     20429: (429, 'Our verification service is busy. Please try again in a minute.'),
     60223: (503, 'Email codes are temporarily unavailable. Please try again later or contact Support.'),
     60217: (503, 'Email codes are temporarily unavailable. Please try again later or contact Support.'),
@@ -55,7 +55,7 @@ def _is_prod() -> bool:
 
 
 def normalize_phone(raw: str, uk_only: bool = False) -> str:
-    """Normalize a phone number to E.164 (UK numbers accepted as 07…, 7…, 447…, +447… or +44 07…)."""
+    """Normalize a phone number to E.164 (Indian numbers accepted as 98765 43210, 098765 43210, 91…, +91…; other countries need +code)."""
 
     if not raw:
         raise HTTPException(status_code=400, detail='Phone number required')
@@ -65,19 +65,24 @@ def normalize_phone(raw: str, uk_only: bool = False) -> str:
     if phone.startswith('00'):
         phone = '+' + phone[2:]
     if not phone.startswith('+'):
-        if phone.startswith('0') and len(phone) >= 10:
-            phone = '+44' + phone[1:]
+        # India-first: 10-digit mobiles (6-9…), 0 + 10 digits, or 91 + 10 digits.
+        if len(phone) == 10 and phone[0] in '6789':
+            phone = '+91' + phone
+        elif phone.startswith('0') and len(phone) == 11 and phone[1] in '6789':
+            phone = '+91' + phone[1:]
+        elif phone.startswith('91') and len(phone) == 12:
+            phone = '+' + phone
         elif phone.startswith('44') and len(phone) >= 12:
             phone = '+' + phone
-        elif phone.startswith('7') and len(phone) == 10:
-            phone = '+44' + phone
         else:
-            raise HTTPException(status_code=400, detail='Enter a UK mobile number, e.g. 07700 900123')
+            raise HTTPException(status_code=400, detail='Enter an Indian mobile number, e.g. 98765 43210, or use +country code')
     if phone.startswith('+440'):
         phone = '+44' + phone[4:]
+    if phone.startswith('+910') and len(phone) == 14:
+        phone = '+91' + phone[4:]
 
     if not _E164.match(phone):
-        raise HTTPException(status_code=400, detail='That phone number doesn\'t look valid. Use a UK mobile, e.g. 07700 900123')
+        raise HTTPException(status_code=400, detail='That phone number doesn\'t look valid. Use an Indian mobile, e.g. 98765 43210')
     if uk_only and not _UK_MOBILE.match(phone):
         raise HTTPException(status_code=400, detail='Only UK mobile numbers (+44 7…) can receive codes.')
 

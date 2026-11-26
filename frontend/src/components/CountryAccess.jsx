@@ -31,7 +31,7 @@ export function CountryPrompt() {
     <Dialog open={show} onOpenChange={(o) => !o && skip()}>
       <DialogContent className="max-w-md" data-testid="country-prompt">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2"><Globe2 className="h-5 w-5 text-[#6C2BFF]" /> Confirm your country of residence</DialogTitle>
+          <DialogTitle className="flex items-center gap-2"><Globe2 className="h-5 w-5 text-[#1BD961]" /> Confirm your country of residence</DialogTitle>
           <DialogDescription>We need this to show the features available where you live. Prize features stay locked until you confirm. You can keep browsing and playing free games.</DialogDescription>
         </DialogHeader>
         <CountrySelect value={country} onChange={(c) => { setCountry(c); setError(''); }} testId="country-prompt-select" />
@@ -39,7 +39,7 @@ export function CountryPrompt() {
         <p className="text-[11px] text-slate-500">After confirming, changes need approval from our team.</p>
         <div className="flex gap-2">
           <Button variant="outline" onClick={skip} className="flex-1" data-testid="country-prompt-later">Later</Button>
-          <Button onClick={save} disabled={busy} className="flex-1 bg-[#6C2BFF] text-white" data-testid="country-prompt-save">{busy ? 'Saving…' : 'Confirm'}</Button>
+          <Button onClick={save} disabled={busy} className="flex-1 bg-[#1BD961] text-white" data-testid="country-prompt-save">{busy ? 'Saving…' : 'Confirm'}</Button>
         </div>
       </DialogContent>
     </Dialog>
@@ -87,7 +87,7 @@ export function CountryGate({ children }) {
       <ShieldAlert className="mx-auto mb-4 h-12 w-12 text-amber-500" />
       <h1 className="text-2xl font-extrabold text-slate-900">{LABEL[blocked]} available in your country</h1>
       <p className="mt-3 text-sm text-slate-600">{user?.country_access?.notice || 'This part of Playdham is not available where you live.'}</p>
-      {!user && <a href="/login" className="mt-4 inline-block text-sm font-bold text-[#6C2BFF] underline" data-testid="country-blocked-login">Already have an account? Log in</a>}
+      {!user && <a href="/login" className="mt-4 inline-block text-sm font-bold text-[#1BD961] underline" data-testid="country-blocked-login">Already have an account? Log in</a>}
     </div>
   );
 }

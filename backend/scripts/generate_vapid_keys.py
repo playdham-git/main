@@ -15,7 +15,7 @@ import sys
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 from py_vapid import Vapid
 
-SUBJECT = 'mailto:support@prizeleague.co.uk'
+SUBJECT = 'mailto:support@playdham.com'
 
 
 def _b64url(raw: bytes) -> str:

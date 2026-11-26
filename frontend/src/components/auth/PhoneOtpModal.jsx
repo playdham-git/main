@@ -73,8 +73,8 @@ export default function PhoneOtpModal({ open, onVerified, onDismiss, onSignOut }
         data-testid="otp-modal"
       >
         <DialogHeader>
-          <div className="w-12 h-12 rounded-full bg-[#6C2BFF]/10 flex items-center justify-center mb-2">
-            <ShieldCheck className="w-6 h-6 text-[#6C2BFF]" />
+          <div className="w-12 h-12 rounded-full bg-[#1BD961]/10 flex items-center justify-center mb-2">
+            <ShieldCheck className="w-6 h-6 text-[#1BD961]" />
           </div>
           <DialogTitle className="text-2xl font-extrabold text-slate-900">
             {step === 'phone' ? 'Verify your phone' : 'Enter the 6-digit code'}
@@ -99,10 +99,10 @@ export default function PhoneOtpModal({ open, onVerified, onDismiss, onSignOut }
                   autoFocus
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+44 7700 900123"
+                  placeholder="+91 98765 43210"
                 />
               </div>
-              <p className="text-[11px] text-slate-500 mt-1">Use international format e.g. +447700900123</p>
+              <p className="text-[11px] text-slate-500 mt-1">Use international format e.g. +919876543210</p>
             </div>
             <Button
               data-testid="otp-send-btn"
@@ -149,7 +149,7 @@ export default function PhoneOtpModal({ open, onVerified, onDismiss, onSignOut }
                 data-testid="otp-resend-btn"
                 onClick={sendCode}
                 disabled={busy || cooldown > 0}
-                className="text-[#6C2BFF] disabled:text-slate-400 font-semibold"
+                className="text-[#1BD961] disabled:text-slate-400 font-semibold"
               >
                 {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend code'}
               </button>

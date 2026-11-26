@@ -86,7 +86,7 @@ async def _reconcile_refunded_user_bonus(db, *, user_id: str, session_id: str,
     if replacement > 0:
         await grant_campaign_bonus(
             db, user_id=user_id, amount=replacement, expires_at=expiry,
-            actor_id='campaign-system', actor_email='campaign-system@prizeleague.co.uk',
+            actor_id='campaign-system', actor_email='campaign-system@playdham.com',
             reason='Adjusted campaign reward after confirmed payment refund',
             ref_key=f'influencer-topup-refund:{session_id}:{refunded_pence}',
         )
@@ -196,7 +196,7 @@ async def _grant_user_bonus(db, *, user_id: str, promo: dict, amount: float, ref
             return []
     return await grant_campaign_bonus(
         db, user_id=user_id, amount=amount, expires_at=expires_at,
-        actor_id='campaign-system', actor_email='campaign-system@prizeleague.co.uk',
+        actor_id='campaign-system', actor_email='campaign-system@playdham.com',
         reason=reason[:300], ref_key=ref_key,
     )
 

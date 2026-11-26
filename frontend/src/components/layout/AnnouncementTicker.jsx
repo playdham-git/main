@@ -23,9 +23,9 @@ const PROMO_ITEMS = [
 ];
 
 function formatPrize(amount, currency) {
-  const symbol = currency === 'GBP' ? '£' : '';
+  const symbol = currency === 'INR' ? '₹' : '';
   const value = Number(amount);
-  return `${symbol}${value.toLocaleString('en-GB', { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 })}`;
+  return `${symbol}${value.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 })}`;
 }
 
 export default function AnnouncementTicker({ mode = 'promo' }) {
@@ -124,7 +124,7 @@ export default function AnnouncementTicker({ mode = 'promo' }) {
   return (
     <div
       className="pl-marquee relative z-30 block w-full shrink-0 overflow-hidden border-y border-white/10"
-      style={{ background: 'linear-gradient(90deg, #6C2BFF 0%, #8B5CFF 50%, #6C2BFF 100%)' }}
+      style={{ background: 'linear-gradient(90deg, #1BD961 0%, #36E677 50%, #1BD961 100%)' }}
       data-testid="announcement-ticker"
       aria-label={showWinners ? 'Championship winners' : 'Announcements'}
     >

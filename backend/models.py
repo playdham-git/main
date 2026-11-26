@@ -139,7 +139,7 @@ class Referral(BaseModel):
     # New token referral programme
     program_version: str = 'tokens_v2'
 
-    # Condition 1: one verified Stripe top-up of £10+
+    # Condition 1: one verified Stripe top-up of ₹10+
     topup_qualified: bool = False
     topup_qualified_at: Optional[datetime] = None
     topup_amount_gbp: Optional[float] = None

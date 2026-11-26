@@ -80,7 +80,7 @@ class AffiliateVisit(BaseModel):
 
 
 def _money(pence: int) -> str:
-    return f'£{int(pence or 0) / 100:.2f}'
+    return f'₹{int(pence or 0) / 100:.2f}'
 
 
 def _safe_ref(user_id: str) -> str:
@@ -251,7 +251,7 @@ async def create_influencer_invite(payload: InfluencerInviteRequest, request: Re
         'target_email': email, 'influencer_id': influencer_id, 'invite_id': invite['invite_id'],
         'at': now,
     })
-    site = os.getenv('PUBLIC_SITE_URL', 'https://prizeleague.co.uk').rstrip('/')
+    site = os.getenv('PUBLIC_SITE_URL', 'https://playdham.com').rstrip('/')
     return {'email': email, 'expires_at': invite['expires_at'],
             'signup_url': f'{site}/login?tab=signup&invite={token}'}
 

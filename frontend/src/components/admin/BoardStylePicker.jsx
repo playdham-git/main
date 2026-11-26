@@ -38,11 +38,11 @@ export default function BoardStylePicker() {
   const dirty = JSON.stringify(cfg) !== JSON.stringify(saved);
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5" data-testid="section-board-style">
-      <h2 className="mb-1 flex items-center gap-2 text-lg font-extrabold text-slate-900"><LayoutGrid className="h-5 w-5 text-[#6C2BFF]" /> Game Board Styles (50)</h2>
+      <h2 className="mb-1 flex items-center gap-2 text-lg font-extrabold text-slate-900"><LayoutGrid className="h-5 w-5 text-[#1BD961]" /> Game Board Styles (50)</h2>
       <p className="mb-4 text-xs text-slate-500">Choose the look of the board games are played on. Preview, then apply for every player.</p>
       <div className="mb-4 flex flex-wrap gap-2">
         {MODES.map(([m, label]) => <button key={m} type="button" onClick={() => setCfg({ ...cfg, mode: m, style_id: m === 'single' ? (cfg.style_id || BOARD_STYLES[0].id) : cfg.style_id })} data-testid={`board-mode-${m}`}
-          className={`rounded-full border px-4 py-2 text-sm font-bold ${cfg.mode === m ? 'border-[#6C2BFF] bg-[#6C2BFF] text-white' : 'border-slate-300 bg-white text-slate-700'}`}>{label}</button>)}
+          className={`rounded-full border px-4 py-2 text-sm font-bold ${cfg.mode === m ? 'border-[#1BD961] bg-[#1BD961] text-white' : 'border-slate-300 bg-white text-slate-700'}`}>{label}</button>)}
       </div>
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
         <span className="font-bold text-slate-600">Preview game type:</span>
@@ -60,7 +60,7 @@ export default function BoardStylePicker() {
         <div className="space-y-3">
           <div className="rounded-2xl bg-slate-950 p-4" data-testid="board-style-preview"><PreviewBoard style={resolveBoardStyle(cfg, previewType)} type={previewType} /></div>
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" disabled={!dirty} onClick={apply} className="rounded-full bg-[#6C2BFF] px-5 py-2 text-sm font-bold text-white disabled:opacity-50" data-testid="board-style-apply">{dirty ? 'Apply to all players' : 'Currently applied'}</button>
+            <button type="button" disabled={!dirty} onClick={apply} className="rounded-full bg-[#1BD961] px-5 py-2 text-sm font-bold text-white disabled:opacity-50" data-testid="board-style-apply">{dirty ? 'Apply to all players' : 'Currently applied'}</button>
             {msg && <span className="text-xs text-slate-600" data-testid="board-style-msg">{msg}</span>}
           </div>
         </div>

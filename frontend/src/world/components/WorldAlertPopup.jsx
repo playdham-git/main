@@ -114,7 +114,7 @@ export default function WorldAlertPopup() {
   if (!user || !current) return null;
 
   const dateStr = current.created_at
-    ? new Date(current.created_at).toLocaleString('en-GB', { timeZone: 'Europe/London' })
+    ? new Date(current.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' })
     : '';
 
   // Full-screen detail view.
@@ -125,7 +125,7 @@ export default function WorldAlertPopup() {
         data-testid="world-alert-detail"
       >
         <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl overflow-hidden">
-          <div className="flex items-center gap-2 bg-gradient-to-r from-[#6C2BFF] to-[#8b5cff] px-5 py-4 text-white">
+          <div className="flex items-center gap-2 bg-gradient-to-r from-[#1BD961] to-[#36e677] px-5 py-4 text-white">
             <Bell className="h-5 w-5" />
             <span className="text-xs font-bold uppercase tracking-wide">Playdham Alert</span>
             <button
@@ -146,7 +146,7 @@ export default function WorldAlertPopup() {
             <button
               onClick={dismiss}
               data-testid="world-alert-detail-done"
-              className="mt-6 w-full rounded-xl bg-[#6C2BFF] px-5 py-3 font-bold text-white hover:bg-[#5a22d6]"
+              className="mt-6 w-full rounded-xl bg-[#1BD961] px-5 py-3 font-bold text-white hover:bg-[#2c9f56]"
             >
               Close
             </button>
@@ -164,14 +164,14 @@ export default function WorldAlertPopup() {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      <div className="rounded-2xl border border-violet-100 bg-white shadow-2xl ring-1 ring-black/5 overflow-hidden">
+      <div className="rounded-2xl border border-green-100 bg-white shadow-2xl ring-1 ring-black/5 overflow-hidden">
         <button
           onClick={() => setExpanded(true)}
           data-testid="world-alert-open"
           className="block w-full text-left"
         >
           <div className="flex items-start gap-3 px-4 py-3">
-            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6C2BFF] to-[#8b5cff] text-white">
+            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1BD961] to-[#36e677] text-white">
               <Bell className="h-4 w-4" />
             </div>
             <div className="min-w-0 flex-1">

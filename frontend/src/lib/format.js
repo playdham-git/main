@@ -1,7 +1,7 @@
-export const gbp = (n) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(n);
+export const gbp = (n) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(n);
 
 /**
- * Token formatter. 1 token = £1.
+ * Token formatter. 1 token = ₹1.
  * Accepts either an integer token count, or a float wallet balance (which
  * is numerically equal since 1:1). Always renders as a whole-number pill.
  *
@@ -21,7 +21,7 @@ export const tokenCount = (n) => Math.round(Number(n) || 0);
 /** Exact ticket-price display; supports fractional token entry costs. */
 export const tokenPrice = (n) => {
   const value = Number(n) || 0;
-  return value.toLocaleString('en-GB', {
+  return value.toLocaleString('en-IN', {
     minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
     maximumFractionDigits: 2,
   });

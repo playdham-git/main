@@ -37,7 +37,9 @@ _RAW = (
     "XK:Kosovo"
 )
 COUNTRIES = dict(p.split(':', 1) for p in _RAW.split('|'))
-UK = 'GB'
+# Home (launch) country: India. Variable name kept for compatibility.
+UK = 'IN'
+HOME_DIAL_PREFIX = '+91'
 
 PERMISSIONS = [
     ('allow_registration', 'Registration'), ('allow_login', 'Login'), ('allow_browsing', 'Website browsing'),
@@ -55,7 +57,7 @@ UK_DEFAULT = {k: True for k in PERM_KEYS} | {'sms_daily_limit': 2000, 'sms_alert
 INTL_DEFAULT = {k: True for k in PERM_KEYS} | {k: False for k in PRIZE_PERMS} | {
     'require_phone_otp': False, 'sms_daily_limit': 0, 'sms_alert_at': 0}
 
-INTERNATIONAL_NOTICE = ('Prize competitions are currently available only to eligible UK residents aged 18 or over. '
+INTERNATIONAL_NOTICE = ('Prize competitions are currently available only to eligible residents of India aged 18 or over. '
                         'You can still explore Playdham and enjoy available non-prize games.')
 _STAFF = {'admin', 'super_admin', 'operator', 'support'}
 _cache: dict = {'at': 0.0, 'default': None, 'rows': {}}
@@ -95,11 +97,11 @@ def _age_ok(dob: str | None) -> bool:
 
 
 def verified_resident(user: dict) -> bool:
-    """Residence is self-declared + verified mobile; UK additionally needs a verified +44 number."""
+    """Residence is self-declared + verified mobile; India additionally needs a verified +91 number."""
     code = user.get('country_of_residence')
     if not code or not user.get('phone_verified') or not _age_ok(user.get('dob')):
         return False
-    return code != UK or str(user.get('phone') or '').startswith('+44')
+    return code != UK or str(user.get('phone') or '').startswith(HOME_DIAL_PREFIX)
 
 
 async def user_access(db, user: dict | None) -> dict:

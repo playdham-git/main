@@ -12,10 +12,10 @@ export function HostPicker({ hosts, mode, host, duo, onMode, onHost, onDuo }) {
     <div data-testid="draw-host-picker">
       <div className="inline-flex rounded-xl bg-black/30 p-1">
         {[['duo', 'Two hosts together'], ['solo', 'One host']].map(([m, label]) => (
-          <button key={m} type="button" onClick={() => onMode(m)} className={`h-9 rounded-lg px-3 text-xs font-black transition-colors ${mode === m ? 'bg-amber-400 text-[#1a1033]' : 'text-white/70'}`} data-testid={`draw-host-mode-${m}`}>{label}</button>
+          <button key={m} type="button" onClick={() => onMode(m)} className={`h-9 rounded-lg px-3 text-xs font-black transition-colors ${mode === m ? 'bg-amber-400 text-[#142f1e]' : 'text-white/70'}`} data-testid={`draw-host-mode-${m}`}>{label}</button>
         ))}
       </div>
-      <p className="mt-2 text-[11px] text-indigo-200/60">{mode === 'duo' ? 'Tap two hosts. They take turns, react to each other and hype every stage.' : 'Tap the host who presents the whole draw.'}</p>
+      <p className="mt-2 text-[11px] text-emerald-200/60">{mode === 'duo' ? 'Tap two hosts. They take turns, react to each other and hype every stage.' : 'Tap the host who presents the whole draw.'}</p>
       <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-2">
         {hosts.map((h) => (
           <button key={h.id} type="button" onClick={() => toggle(h.id)} data-testid={`draw-host-${h.id}`}
@@ -25,7 +25,7 @@ export function HostPicker({ hosts, mode, host, duo, onMode, onHost, onDuo }) {
               <span className="block text-sm font-black text-white">{h.name}</span>
               <span className="block text-[10px] font-bold uppercase tracking-wider text-amber-200">{h.gender}</span>
             </span>
-            {picked(h.id) && <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-amber-400 text-[#1a1033]"><Check className="h-4 w-4" /></span>}
+            {picked(h.id) && <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-amber-400 text-[#142f1e]"><Check className="h-4 w-4" /></span>}
           </button>
         ))}
       </div>

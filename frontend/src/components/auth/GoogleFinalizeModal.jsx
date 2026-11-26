@@ -157,7 +157,7 @@ export default function GoogleFinalizeModal({ open, onComplete, onSignOut }) {
   const Progress = () => (
     <div className="flex items-center gap-2 mb-4">
       {[1, 2, 3, 4].map((n) => (
-        <div key={n} className={`h-1.5 rounded-full flex-1 transition-colors ${n <= step ? 'bg-[#6C2BFF]' : 'bg-slate-200'}`} />
+        <div key={n} className={`h-1.5 rounded-full flex-1 transition-colors ${n <= step ? 'bg-[#1BD961]' : 'bg-slate-200'}`} />
       ))}
     </div>
   );
@@ -182,7 +182,7 @@ export default function GoogleFinalizeModal({ open, onComplete, onSignOut }) {
 
         {step === 1 && (
           <form onSubmit={submitDob} className="space-y-3">
-            <div className="w-12 h-12 rounded-full bg-[#FFD54A]/20 flex items-center justify-center"><Calendar className="w-6 h-6 text-[#6C2BFF]" /></div>
+            <div className="w-12 h-12 rounded-full bg-[#FFD54A]/20 flex items-center justify-center"><Calendar className="w-6 h-6 text-[#1BD961]" /></div>
             <h3 className="font-display font-extrabold text-2xl text-slate-900">Almost there!</h3>
             <p className="text-sm text-slate-500">We need a couple of things before you can play.</p>
             {promoLookup === 'checking' && <p className="rounded-lg bg-slate-50 p-3 text-xs text-slate-600">Checking promotional code…</p>}
@@ -195,7 +195,7 @@ export default function GoogleFinalizeModal({ open, onComplete, onSignOut }) {
               Normal top-up promotion: {offer.normal_topup_promo.mode === 'percentage'
                 ? `${offer.normal_topup_promo.reward_percent}% Bonus Tokens`
                 : `${offer.normal_topup_promo.reward_tokens} Bonus Tokens`}
-              {' '}on verified top-ups of at least £{offer.normal_topup_promo.minimum_gbp}.
+              {' '}on verified top-ups of at least ₹{offer.normal_topup_promo.minimum_gbp}.
             </p>}
             <div>
               <Label className="mb-1 block">Country of residence</Label>
@@ -215,7 +215,7 @@ export default function GoogleFinalizeModal({ open, onComplete, onSignOut }) {
         {step === 2 && (
           <div className="space-y-3">
             <button type="button" onClick={() => setStep(1)} className="text-slate-500 hover:text-slate-900 text-sm flex items-center gap-1"><ArrowLeft className="w-3 h-3" /> Back</button>
-            <div className="w-12 h-12 rounded-full bg-[#6C2BFF]/10 flex items-center justify-center"><Phone className="w-6 h-6 text-[#6C2BFF]" /></div>
+            <div className="w-12 h-12 rounded-full bg-[#1BD961]/10 flex items-center justify-center"><Phone className="w-6 h-6 text-[#1BD961]" /></div>
             <h3 className="font-display font-extrabold text-2xl text-slate-900">Verify your mobile</h3>
             <p className="text-sm text-slate-500">Required to receive winner notifications and secure your account.</p>
             <div>
@@ -232,7 +232,7 @@ export default function GoogleFinalizeModal({ open, onComplete, onSignOut }) {
         {step === 3 && (
           <form onSubmit={advanceCode} className="space-y-3">
             <button type="button" onClick={() => setStep(2)} className="text-slate-500 hover:text-slate-900 text-sm flex items-center gap-1"><ArrowLeft className="w-3 h-3" /> Back</button>
-            <div className="w-12 h-12 rounded-full bg-[#6C2BFF]/10 flex items-center justify-center"><ShieldCheck className="w-6 h-6 text-[#6C2BFF]" /></div>
+            <div className="w-12 h-12 rounded-full bg-[#1BD961]/10 flex items-center justify-center"><ShieldCheck className="w-6 h-6 text-[#1BD961]" /></div>
             <h3 className="font-display font-extrabold text-2xl text-slate-900">Enter the code</h3>
             <p className="text-sm text-slate-500">Sent to {data.normalizedPhone}</p>
             <Input
@@ -249,7 +249,7 @@ export default function GoogleFinalizeModal({ open, onComplete, onSignOut }) {
             <Button data-testid="gf-verify" type="submit" disabled={data.code.length !== 6} className="w-full h-11 pl-btn-gold text-slate-900 font-extrabold">
               Continue <ArrowRight className="w-4 h-4 ml-1" />
             </Button>
-            <button type="button" onClick={sendOtp} disabled={busy || cooldown > 0} className="block mx-auto text-[#6C2BFF] disabled:text-slate-400 text-sm font-semibold" data-testid="gf-resend">
+            <button type="button" onClick={sendOtp} disabled={busy || cooldown > 0} className="block mx-auto text-[#1BD961] disabled:text-slate-400 text-sm font-semibold" data-testid="gf-resend">
               {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend code'}
             </button>
           </form>
@@ -258,13 +258,13 @@ export default function GoogleFinalizeModal({ open, onComplete, onSignOut }) {
         {step === 4 && (
           <div className="space-y-3">
             <button type="button" onClick={() => setStep(needPhone ? 3 : 1)} className="text-slate-500 hover:text-slate-900 text-sm flex items-center gap-1"><ArrowLeft className="w-3 h-3" /> Back</button>
-            <div className="w-12 h-12 rounded-full bg-[#FFD54A]/20 flex items-center justify-center"><ScrollText className="w-6 h-6 text-[#6C2BFF]" /></div>
+            <div className="w-12 h-12 rounded-full bg-[#FFD54A]/20 flex items-center justify-center"><ScrollText className="w-6 h-6 text-[#1BD961]" /></div>
             <h3 className="font-display font-extrabold text-2xl text-slate-900">One last thing</h3>
             <p className="text-sm text-slate-500">Confirm you agree to our terms — required to finish signup.</p>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600 max-h-40 overflow-auto">
               By ticking the box you agree to Playdham&apos;s{' '}
-              <Link to="/terms" target="_blank" className="text-[#6C2BFF] underline">Terms &amp; Conditions</Link>,{' '}
-              <Link to="/privacy" target="_blank" className="text-[#6C2BFF] underline">Privacy Policy</Link>, and confirm you&apos;re 18+, {data.country === 'GB' ? 'a UK resident' : 'the country of residence you selected is correct'},
+              <Link to="/terms" target="_blank" className="text-[#1BD961] underline">Terms &amp; Conditions</Link>,{' '}
+              <Link to="/privacy" target="_blank" className="text-[#1BD961] underline">Privacy Policy</Link>, and confirm you&apos;re 18+, {data.country === 'IN' ? 'an Indian resident' : 'the country of residence you selected is correct'},
               and play responsibly. Prizes are subject to KYC. Free postal entry is always available.
             </div>
             <label className="flex items-start gap-3 cursor-pointer select-none py-2">

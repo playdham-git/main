@@ -26,10 +26,10 @@ export default function PaymentsPage() {
 
   return (
     <div className="space-y-4">
-      <h2 className="font-display text-2xl font-extrabold flex items-center gap-2"><CreditCard className="w-6 h-6 text-[#6C2BFF]" /> Payments</h2>
+      <h2 className="font-display text-2xl font-extrabold flex items-center gap-2"><CreditCard className="w-6 h-6 text-[#1BD961]" /> Payments</h2>
 
       <div className="grid grid-cols-3 gap-3">
-        <div className="bg-white rounded-xl border border-slate-100 p-4"><div className="text-xs text-slate-500">Total collected</div><div className="font-display font-bold text-xl text-[#4A15D9]">{gbp(total)}</div></div>
+        <div className="bg-white rounded-xl border border-slate-100 p-4"><div className="text-xs text-slate-500">Total collected</div><div className="font-display font-bold text-xl text-[#23A051]">{gbp(total)}</div></div>
         <div className="bg-white rounded-xl border border-slate-100 p-4"><div className="text-xs text-slate-500">Refunded</div><div className="font-display font-bold text-xl text-rose-600">{gbp(refunded)}</div></div>
         <div className="bg-white rounded-xl border border-slate-100 p-4"><div className="text-xs text-slate-500">Transactions</div><div className="font-display font-bold text-xl">{payments.length}</div></div>
       </div>
@@ -44,12 +44,12 @@ export default function PaymentsPage() {
             <tbody>
               {shown.map(p => (
                 <tr key={p.order_id} className="border-t border-slate-100 hover:bg-slate-50">
-                  <td className="p-3 text-[#6C2BFF] font-medium">#{p.order_id.slice(0, 10)}</td>
+                  <td className="p-3 text-[#1BD961] font-medium">#{p.order_id.slice(0, 10)}</td>
                   <td className="p-3">{p.user_name}<CountryBadge userId={p.user_id} /> <span className="text-xs text-slate-400">({p.user_email})</span></td>
                   <td className="p-3 text-slate-500">{p.items.length}</td>
                   <td className="p-3 font-semibold">{gbp(p.total)}</td>
                   <td className="p-3 text-slate-500">{p.method}</td>
-                  <td className="p-3 text-slate-500">{new Date(p.created_at).toLocaleString('en-GB')}</td>
+                  <td className="p-3 text-slate-500">{new Date(p.created_at).toLocaleString('en-IN')}</td>
                   <td className="p-3"><span className={`text-xs px-2 py-1 rounded-full ${p.status === 'paid' ? 'bg-emerald-100 text-emerald-700' : p.status === 'refunded' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700'}`}>{p.status}</span></td>
                   <td className="p-3">{p.status === 'paid' && <Button size="sm" variant="ghost" onClick={() => refund(p.order_id)}><RefreshCw className="w-3 h-3 mr-1" /> Refund</Button>}</td>
                 </tr>

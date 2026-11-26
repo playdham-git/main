@@ -5,7 +5,7 @@ import { ChromaBoard, SequenceBoard } from '../games/premium/boards';
 export const SWATCHES = {
   BLUE: { hex: '#0000ff', text: '#ffffff' }, RED: { hex: '#ff0000', text: '#ffffff' }, GREEN: { hex: '#00c853', text: '#071b0d' },
   ORANGE: { hex: '#ff7900', text: '#241000' }, PINK: { hex: '#ff1493', text: '#ffffff' }, WHITE: { hex: '#ffffff', text: '#111827' },
-  YELLOW: { hex: '#ffff00', text: '#111827' }, BLACK: { hex: '#000000', text: '#ffffff' }, VIOLET: { hex: '#8f00ff', text: '#ffffff' },
+  YELLOW: { hex: '#ffff00', text: '#111827' }, BLACK: { hex: '#000000', text: '#ffffff' }, VIOLET: { hex: '#17ba53', text: '#ffffff' },
   'LIGHT GREEN': { hex: '#7cfc00', text: '#102000' }, 'PALE YELLOW': { hex: '#fff3a3', text: '#302600' },
 };
 const NAMES = Object.keys(SWATCHES);

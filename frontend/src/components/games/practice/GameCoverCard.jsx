@@ -10,7 +10,7 @@ export function GameCoverCard({ game, cover, state, dark = false, compact = fals
       className={`group block overflow-hidden rounded-2xl border transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-2xl ${dark ? 'border-white/10 bg-white/5' : 'border-slate-100 bg-white shadow-sm'}`}>
       <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
         {cover ? <img src={cover} alt={game.label} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-          : <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#6C2BFF] to-fuchsia-700 text-white"><Gamepad2 className="h-12 w-12" /></div>}
+          : <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1BD961] to-fuchsia-700 text-white"><Gamepad2 className="h-12 w-12" /></div>}
         <span className="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-white backdrop-blur">{game.category}</span>
         <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1 text-[10px] font-black text-slate-900 shadow"><Play className="h-3 w-3" />Play</span>
       </div>

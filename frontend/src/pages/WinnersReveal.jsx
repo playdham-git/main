@@ -172,9 +172,9 @@ export default function WinnersReveal() {
       <BackButton to={`/competition/${slug}`} label="Back to contest" className="mb-4" />
 
       {/* Hero */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-700 via-purple-700 to-indigo-800 text-white p-8 md:p-10 shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-green-700 via-green-700 to-emerald-800 text-white p-8 md:p-10 shadow-2xl">
         <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-amber-400/20 blur-3xl" />
-        <div className="absolute -bottom-24 -left-16 w-96 h-96 rounded-full bg-fuchsia-500/20 blur-3xl" />
+        <div className="absolute -bottom-24 -left-16 w-96 h-96 rounded-full bg-lime-500/20 blur-3xl" />
         <div className="relative">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-bold uppercase tracking-widest mb-3">
             <Trophy className="w-3.5 h-3.5" /> Results announced
@@ -220,7 +220,7 @@ export default function WinnersReveal() {
           {/* Reveal controls — animated live replay of the draw order */}
           <div className="mt-8 flex items-center justify-between flex-wrap gap-2" data-testid="reveal-controls">
             <div className="text-xs text-slate-500">
-              <Sparkles className="w-3.5 h-3.5 inline mr-1 text-indigo-500" />
+              <Sparkles className="w-3.5 h-3.5 inline mr-1 text-emerald-500" />
               Live replay of the draw — revealed in reverse order (3rd → 2nd → 1st)
             </div>
             <Button
@@ -269,7 +269,7 @@ export default function WinnersReveal() {
       {rest.length > 0 && (
         <div className="mt-10 bg-white rounded-2xl border border-slate-200 overflow-hidden" data-testid="full-leaderboard">
           <div className="flex items-center gap-2 p-4 border-b border-slate-100">
-            <Sparkles className="w-4 h-4 text-indigo-600" />
+            <Sparkles className="w-4 h-4 text-emerald-600" />
             <h2 className="font-display font-extrabold text-lg text-slate-900">Full ranking</h2>
             <span className="text-xs text-slate-400 ml-2">({leaderboard.length} entrants)</span>
           </div>

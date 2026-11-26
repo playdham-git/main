@@ -98,7 +98,7 @@ export default function DashboardDetails({ metric, period, startDate = '', endDa
       <section className="flex max-h-[92vh] w-full max-w-[1500px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.14em] text-indigo-700">{period === 'custom' ? `${startDate} to ${endDate}` : periodLabel(period)} detail</p>
+            <p className="text-xs font-black uppercase tracking-[0.14em] text-emerald-700">{period === 'custom' ? `${startDate} to ${endDate}` : periodLabel(period)} detail</p>
             <h2 id="dashboard-details-title" className="mt-1 text-xl font-black capitalize text-slate-950">{metric.replace(/_/g, ' ')}</h2>
             <p className="mt-1 text-xs text-slate-500">{total.toLocaleString()} matching records</p>
           </div>
@@ -121,7 +121,7 @@ export default function DashboardDetails({ metric, period, startDate = '', endDa
               <tbody className="divide-y divide-slate-100">
                 {items.map((row, index) => <tr key={row.order_id || row.ticket_id || row.score_id || row.view_id || row.visit_id || row.user_id || `${skip}-${index}`} className="hover:bg-slate-50">
                   {columns.map(([field, label]) => <td key={field} className="max-w-[320px] truncate px-4 py-3 text-slate-700">{display(valueAt(row, field), field)}</td>)}
-                  <td className="px-4 py-3 text-right">{row.user_id ? <Link to={`/admin/users/${row.user_id}`} className="font-bold text-indigo-700 hover:underline">User 360</Link> : row.order_id ? <span className="font-mono text-xs text-slate-500">{row.order_id}</span> : '—'}</td>
+                  <td className="px-4 py-3 text-right">{row.user_id ? <Link to={`/admin/users/${row.user_id}`} className="font-bold text-emerald-700 hover:underline">User 360</Link> : row.order_id ? <span className="font-mono text-xs text-slate-500">{row.order_id}</span> : '—'}</td>
                 </tr>)}
               </tbody>
             </table>

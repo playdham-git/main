@@ -1630,11 +1630,11 @@ async def create_contest_api(payload: dict, request: Request):
         raise HTTPException(status_code=400, detail='A prize is required')
     prize_labels = []
     if prize_amount:
-        prize_labels.append(f'£{prize_amount:g} cash')
+        prize_labels.append(f'₹{prize_amount:g} cash')
     if prize_bonus_tokens:
         prize_labels.append(f'{prize_bonus_tokens:g} winning bonus tokens')
     if other_prize_description:
-        prize_labels.append(f'{other_prize_description} (est. £{other_prize_value:g})')
+        prize_labels.append(f'{other_prize_description} (est. ₹{other_prize_value:g})')
 
     try:
         contest = Contest(
@@ -2281,7 +2281,7 @@ async def wipe_demo_data(payload: dict, request: Request):
     if dr.deleted_count:
         report['users'] = dr.deleted_count
 
-    # Reset every preserved staff wallet to Â£0 and wipe every other wallet.
+    # Reset every preserved staff wallet to â¹0 and wipe every other wallet.
     wr = await db.wallets.delete_many({'user_id': {'$nin': preserved_ids}})
     if wr.deleted_count:
         report['wallets_deleted'] = wr.deleted_count

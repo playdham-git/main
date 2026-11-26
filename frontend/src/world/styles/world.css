@@ -2907,7 +2907,7 @@
   background:
     linear-gradient(
       180deg,
-      rgba(35, 22, 82, 0.97),
+      rgba(29, 75, 46, 0.97),
       rgba(11, 12, 32, 0.98)
     ) !important;
 
@@ -3026,8 +3026,8 @@
   background:
     linear-gradient(
       135deg,
-      #8b5cff,
-      #5522d6
+      #36e677,
+      #2c9f56
     );
 
   color: #ffffff;
@@ -3067,7 +3067,7 @@
 
   border-top:
     1px solid
-    rgba(128, 72, 255, 0.45) !important;
+    rgba(40, 228, 109, 0.45) !important;
 
   border-bottom:
     1px solid
@@ -3078,9 +3078,9 @@
   background:
     linear-gradient(
       90deg,
-      #25114c,
-      #5320a0,
-      #2d145b
+      #174628,
+      #267844,
+      #1c5330
     ) !important;
 
   box-shadow:
@@ -3159,7 +3159,7 @@
 
   border:
     1px solid
-    rgba(129, 75, 255, 0.42);
+    rgba(42, 229, 110, 0.42);
 
   border-radius: 16px;
 
@@ -3199,14 +3199,14 @@ button {
 
   border:
     1px solid
-    rgba(131, 70, 255, 0.65);
+    rgba(38, 228, 108, 0.65);
 
   border-radius: 12px;
 
   background:
     linear-gradient(
       180deg,
-      rgba(31, 13, 68, 0.96),
+      rgba(19, 62, 35, 0.96),
       rgba(9, 10, 30, 0.98)
     );
 

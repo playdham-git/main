@@ -9,18 +9,18 @@ import { useToast } from '../hooks/use-toast';
 import { gameplayTelemetrySnapshot, startGameplayTelemetry, stopGameplayTelemetry } from '../lib/gameplayTelemetry';
 
 const PALETTES = [
-  { card: 'from-fuchsia-600 via-purple-700 to-indigo-800', ring: 'ring-fuchsia-300' },
+  { card: 'from-lime-600 via-green-700 to-emerald-800', ring: 'ring-lime-300' },
   { card: 'from-cyan-500 via-sky-600 to-blue-800', ring: 'ring-cyan-300' },
   { card: 'from-emerald-500 via-teal-600 to-cyan-800', ring: 'ring-emerald-300' },
   { card: 'from-amber-500 via-orange-600 to-rose-700', ring: 'ring-amber-300' },
-  { card: 'from-rose-500 via-pink-600 to-purple-800', ring: 'ring-rose-300' },
+  { card: 'from-rose-500 via-pink-600 to-green-800', ring: 'ring-rose-300' },
   { card: 'from-lime-500 via-green-600 to-emerald-800', ring: 'ring-lime-300' },
-  { card: 'from-violet-500 via-indigo-600 to-blue-800', ring: 'ring-violet-300' },
+  { card: 'from-green-500 via-emerald-600 to-blue-800', ring: 'ring-green-300' },
   { card: 'from-yellow-500 via-amber-600 to-red-700', ring: 'ring-yellow-300' },
 ];
 const CELL_COLOURS = [
   'bg-rose-500', 'bg-orange-500', 'bg-amber-500', 'bg-lime-500', 'bg-emerald-500',
-  'bg-cyan-500', 'bg-sky-500', 'bg-indigo-500', 'bg-violet-500', 'bg-fuchsia-500',
+  'bg-cyan-500', 'bg-sky-500', 'bg-emerald-500', 'bg-green-500', 'bg-lime-500',
 ];
 const MATCH_COLOURS = {
   BLUE: { hex: '#0000ff', text: '#ffffff', border: '#0000a8' },
@@ -31,7 +31,7 @@ const MATCH_COLOURS = {
   WHITE: { hex: '#ffffff', text: '#111827', border: '#94a3b8' },
   YELLOW: { hex: '#ffff00', text: '#111827', border: '#b3a800' },
   BLACK: { hex: '#000000', text: '#ffffff', border: '#64748b' },
-  VIOLET: { hex: '#8f00ff', text: '#ffffff', border: '#6000ad' },
+  VIOLET: { hex: '#17ba53', text: '#ffffff', border: '#139a45' },
   'LIGHT GREEN': { hex: '#7cfc00', text: '#102000', border: '#559f00' },
   'PALE YELLOW': { hex: '#fff3a3', text: '#302600', border: '#c6ae42' },
 };
@@ -261,7 +261,7 @@ export default function SpecialChallenge() {
     : `Ignore the written colour name. Tap the colour of the INK. Complete ${selected?.target_matches} correct matches before time runs out. One wrong answer ends the attempt. Every question is random.`;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-indigo-950 via-slate-950 to-purple-950 text-white" data-testid="challenge-page">
+    <div className="min-h-screen bg-gradient-to-b from-emerald-950 via-slate-950 to-green-950 text-white" data-testid="challenge-page">
       <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-slate-900 px-4 py-4">
         <button
           onClick={back}
@@ -297,12 +297,12 @@ export default function SpecialChallenge() {
         {countdown !== null && (
           <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-slate-950/95" data-testid="challenge-countdown" aria-live="assertive">
             <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-amber-300">Get ready</p>
-            <div key={countdown} className="animate-pulse bg-gradient-to-br from-fuchsia-400 via-amber-300 to-cyan-300 bg-clip-text text-[10rem] font-black leading-none text-transparent">{countdown}</div>
+            <div key={countdown} className="animate-pulse bg-gradient-to-br from-lime-400 via-amber-300 to-cyan-300 bg-clip-text text-[10rem] font-black leading-none text-transparent">{countdown}</div>
           </div>
         )}
         {confirmOpen && selected && (
           <div className="fixed inset-0 z-[190] flex items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" data-testid="challenge-confirm">
-            <div className="w-full max-w-sm rounded-2xl border border-white/20 bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 p-6 text-center shadow-2xl">
+            <div className="w-full max-w-sm rounded-2xl border border-white/20 bg-gradient-to-br from-emerald-900 via-green-900 to-slate-900 p-6 text-center shadow-2xl">
               <h2 className="text-xl font-black text-amber-300">Confirm entry</h2>
               <p className="mt-1 text-sm text-white/70">{selected.name}</p>
               <div className="mt-5 space-y-2 rounded-xl bg-white/10 p-4 text-sm">

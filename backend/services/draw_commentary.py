@@ -57,9 +57,9 @@ def cast(cfg: dict) -> list[str]:
 
 def _money(v) -> str:
     try:
-        return f"£{float(v):,.2f}".replace(".00", "")
+        return f"₹{float(v):,.2f}".replace(".00", "")
     except (TypeError, ValueError):
-        return "£0"
+        return "₹0"
 
 
 def _facts(stage: str, d: dict) -> str:

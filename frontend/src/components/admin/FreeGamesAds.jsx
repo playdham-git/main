@@ -56,7 +56,7 @@ function AdForm({ initial, onDone, onError }) {
     try { if (a.ad_id) await freeGamesAdminAPI.updateAd(a.ad_id, body); else await freeGamesAdminAPI.createAd(body); onDone(a.ad_id ? 'Ad updated.' : 'Ad created.'); } catch (e) { onError(errText(e)); } finally { setBusy(''); }
   };
   return (
-    <section className="rounded-2xl border-2 border-indigo-200 bg-white p-5" data-testid="free-ad-form">
+    <section className="rounded-2xl border-2 border-emerald-200 bg-white p-5" data-testid="free-ad-form">
       <h3 className="text-lg font-black text-slate-900">{a.ad_id ? 'Edit ad' : 'New ad'}</h3>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <label className="text-xs text-slate-500">Title<input className={input} maxLength={80} value={a.title} onChange={(e) => set('title', e.target.value)} data-testid="free-ad-title" /></label>
@@ -68,7 +68,7 @@ function AdForm({ initial, onDone, onError }) {
         <label className="flex items-center gap-2 self-end pb-2 text-sm font-bold"><input type="checkbox" checked={a.active} onChange={(e) => set('active', e.target.checked)} className="h-4 w-4" data-testid="free-ad-active" />Active</label>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-indigo-50 px-4 text-sm font-bold text-indigo-700"><Upload className="h-4 w-4" />{busy === 'upload' ? 'Uploading…' : 'Upload image or video (max 1 min)'}<input type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" className="hidden" onChange={(e) => upload(e.target.files?.[0])} data-testid="free-ad-file" /></label>
+        <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-emerald-50 px-4 text-sm font-bold text-emerald-700"><Upload className="h-4 w-4" />{busy === 'upload' ? 'Uploading…' : 'Upload image or video (max 1 min)'}<input type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" className="hidden" onChange={(e) => upload(e.target.files?.[0])} data-testid="free-ad-file" /></label>
         {a.media_url && (a.media_type === 'video' ? <video src={resolveMediaUrl(a.media_url)} muted className="h-20 rounded-lg" data-testid="free-ad-preview" /> : <img src={resolveMediaUrl(a.media_url)} alt="" className="h-20 rounded-lg object-cover" data-testid="free-ad-preview" />)}
       </div>
       <div className="mt-4 flex gap-2">
@@ -93,7 +93,7 @@ export function FreeGamesAds() {
       {msg[1] && <div role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-700" data-testid="free-ads-notice">{msg[1]}</div>}
       <AdSettings value={data.settings} onSaved={(m) => setMsg(['', m])} onError={(m) => setMsg([m, ''])} />
       {edit ? <AdForm initial={edit} onDone={(m) => { setEdit(null); if (m) { setMsg(['', m]); load(); } }} onError={(m) => setMsg([m, ''])} />
-        : <button type="button" onClick={() => setEdit(BLANK)} className="inline-flex h-10 items-center gap-2 rounded-xl bg-indigo-600 px-4 text-sm font-black text-white" data-testid="free-ad-new"><Plus className="h-4 w-4" />New ad</button>}
+        : <button type="button" onClick={() => setEdit(BLANK)} className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-black text-white" data-testid="free-ad-new"><Plus className="h-4 w-4" />New ad</button>}
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {data.ads.length === 0 && <p className="text-sm text-slate-500">No ads yet. Add sponsor banners, contest promos or offers.</p>}
         {data.ads.map((a) => (

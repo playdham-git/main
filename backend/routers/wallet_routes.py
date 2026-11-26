@@ -1,6 +1,6 @@
 """Wallet: user balance, top-ups, spends, refunds, transactions.
 
-Token model: 1 token = £1. All amounts stored in `balance` represent tokens.
+Token model: 1 token = ₹1. All amounts stored in `balance` represent tokens.
 The API returns both `balance` (numeric, legacy) and `tokens` (integer form)
 so the frontend can render clean "5 tokens" labels while the underlying
 accounting stays penny-precise for refunds/adjustments.
@@ -29,7 +29,7 @@ admin_wallet_router = APIRouter(prefix='/api/admin/wallets', tags=['admin-wallet
 
 
 class TopupInput(BaseModel):
-    # amount = number of tokens (integer). 1 token = £1.
+    # amount = number of tokens (integer). 1 token = ₹1.
     amount: int = Field(..., ge=int(MIN_TOPUP), le=int(MAX_TOPUP), description=f'Number of tokens. Min {int(MIN_TOPUP)}, max {int(MAX_TOPUP)}.')
 
 
@@ -222,7 +222,7 @@ async def release_withdrawable(db, user_id: str, amount: float) -> bool:
 
 async def credit_withdrawable(db, user_id: str, amount: float, note: str, ref_order_id: str) -> dict:
     """Credit championship/challenge winnings as withdrawable tokens
-    (idempotent). 1 token = £1."""
+    (idempotent). 1 token = ₹1."""
     return await _apply_tx_idempotent(db, user_id, 'winnings', round(float(amount), 2),
                                       note=note, ref_order_id=ref_order_id)
 

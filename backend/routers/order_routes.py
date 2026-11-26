@@ -217,7 +217,7 @@ async def checkout(inp: CheckoutInput, request: Request):
         if wallet['balance'] < total:
             raise HTTPException(
                 status_code=402,
-                detail=f'Insufficient wallet balance. You have £{wallet["balance"]:.2f}, need £{total:.2f}. Top up your wallet to continue.',
+                detail=f'Insufficient wallet balance. You have ₹{wallet["balance"]:.2f}, need ₹{total:.2f}. Top up your wallet to continue.',
             )
 
         capped_contests = [contest_id for contest_id, contest in contest_by_id.items()

@@ -96,7 +96,7 @@ html.pl-gameplay-isolated::-webkit-scrollbar {
     radial-gradient(circle at 10% 20%, rgba(20,184,166,.35) 0 3px, transparent 4px),
     radial-gradient(circle at 80% 30%, rgba(249,115,22,.35) 0 3px, transparent 4px),
     radial-gradient(circle at 30% 70%, rgba(251,191,36,.4) 0 3px, transparent 4px),
-    radial-gradient(circle at 65% 80%, rgba(168,85,247,.35) 0 3px, transparent 4px);
+    radial-gradient(circle at 65% 80%, rgba(52,221,114,.35) 0 3px, transparent 4px);
 }
 
 
@@ -107,7 +107,7 @@ html.pl-gameplay-isolated::-webkit-scrollbar {
   100% { background-position: 0% 50%; }
 }
 .gz-hero-gradient {
-  background: linear-gradient(120deg, #0f172a 0%, #1e1b4b 20%, #6d28d9 40%, #db2777 62%, #f97316 82%, #f59e0b 100%);
+  background: linear-gradient(120deg, #0f172a 0%, #1e1b4b 20%, #30a35a 40%, #db2777 62%, #f97316 82%, #f59e0b 100%);
   background-size: 300% 300%;
   animation: gzHeroShift 18s ease infinite;
 }
@@ -124,8 +124,8 @@ html.pl-gameplay-isolated::-webkit-scrollbar {
   width: 40px;
   height: 40px;
   border-radius: 9999px;
-  border: 3px solid rgba(108, 43, 255, 0.18);
-  border-top-color: #6C2BFF;
+  border: 3px solid rgba(27, 217, 97, 0.18);
+  border-top-color: #1BD961;
   animation: plRouteSpin 0.7s linear infinite;
 }
 @keyframes plRouteSpin {

@@ -7,9 +7,9 @@
 export const BRAND = {
   name: 'Playdham',
   // Cache-bust — bump when the logo asset is replaced so browsers refetch.
-  logoUrl: '/logo.png?v=6',
+  logoUrl: '/logo.png?v=7',
   logoAlt: 'Playdham',
-  primary: '#6C2BFF',
+  primary: '#1BD961',
   gold: '#FFD54A',
   // Aspect ratio of the shipped logo asset (width / height). Playdham emblem is ~0.793.
   logoAspect: 406 / 512,
@@ -28,10 +28,10 @@ export const COMPANY = {
     postcode: 'E7 0RB',
     countryFull: 'United Kingdom',
   },
-  website: 'https://www.prizeleague.co.uk',
+  website: 'https://www.playdham.com',
   emails: {
-    general: 'info@prizeleague.co.uk',
-    support: 'support@prizeleague.co.uk',
+    general: 'info@playdham.com',
+    support: 'support@playdham.com',
   },
 };
 

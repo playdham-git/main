@@ -1351,7 +1351,7 @@ export default function FreeWorldNumberSequence({
                       .attempts
                       .refresh_next_at,
                   ).toLocaleString(
-                    'en-GB',
+                    'en-IN',
                   )}
                 </small>
               </div>

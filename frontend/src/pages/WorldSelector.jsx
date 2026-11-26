@@ -11,7 +11,7 @@ export default function WorldSelector() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const country = user?.country_access?.country;
-  const intl = !!country && country !== 'GB';
+  const intl = !!country && country !== 'IN';
   const [selectionImages, setSelectionImages] = React.useState(() => {
     try { return JSON.parse(localStorage.getItem('pl-world-selection-design') || 'null'); }
     catch { return null; }

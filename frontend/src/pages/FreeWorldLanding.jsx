@@ -6,7 +6,7 @@ import {
 import useSeo from '../hooks/useSeo';
 import WorldAlertPopup from '../world/components/WorldAlertPopup';
 
-const SITE = 'https://www.prizeleague.co.uk';
+const SITE = 'https://www.playdham.com';
 const URL = `${SITE}/free-world`;
 const OG_IMAGE = `${SITE}/og-free-world.png`;
 
@@ -52,11 +52,11 @@ export default function FreeWorldLanding() {
   }, []);
 
   useSeo({
-    title: 'Free Skill Games & Prize Competitions UK | Free World \u2013 Playdham',
+    title: 'Free Skill Games & Prize Competitions India | Free World \u2013 Playdham',
     description:
-      'Join Free World on Playdham \u2014 free skill games in the UK. Progress through skill-based levels, reach Champion challenges and compete for prizes. Free to play, no purchase to progress.',
+      'Join Free World on Playdham \u2014 free skill games in India. Progress through skill-based levels, reach Champion challenges and compete for prizes. Free to play, no purchase to progress.',
     keywords:
-      'free skill games UK, free skill competitions UK, online skill games with prizes, skill-based prize competitions, free online competitions UK, play games to win prizes UK',
+      'free skill games India, free skill competitions India, online skill games with prizes, skill-based prize competitions, free online competitions India, play games to win prizes India',
     canonical: URL,
     robots: 'index, follow, max-image-preview:large, max-snippet:-1',
     ogTitle: 'Free World \u2013 Play Skill Games & Compete for Prizes | Playdham',
@@ -89,7 +89,7 @@ export default function FreeWorldLanding() {
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto px-5 pt-5 text-sm text-slate-500">
         <ol className="flex items-center gap-2">
-          <li><Link to="/" className="hover:text-[#6C2BFF]">Home</Link></li>
+          <li><Link to="/" className="hover:text-[#1BD961]">Home</Link></li>
           <li aria-hidden="true">/</li>
           <li className="text-slate-800 font-semibold" aria-current="page">Free World</li>
         </ol>
@@ -99,14 +99,14 @@ export default function FreeWorldLanding() {
       <header className="relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-5 py-10 md:py-16 grid md:grid-cols-2 gap-8 items-center">
           <div>
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#6C2BFF] bg-[#6C2BFF]/10 rounded-full px-3 py-1">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1BD961] bg-[#1BD961]/10 rounded-full px-3 py-1">
               <Sparkles className="w-3.5 h-3.5" /> Free to play
             </span>
             <h1 className="mt-4 font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-tight">
-              Free World <span className="text-[#6C2BFF]">–</span> Play Skill Games &amp; Compete for Prizes
+              Free World <span className="text-[#1BD961]">–</span> Play Skill Games &amp; Compete for Prizes
             </h1>
             <p className="mt-4 text-base md:text-lg text-slate-600 max-w-xl">
-              Free World is Playdham’s free skill-gaming world for UK players. Progress through
+              Free World is Playdham’s free skill-gaming world for Indian players. Progress through
               skill-based levels, reach Champion challenges and compete for prizes — all through skill,
               with no purchase needed to play.
             </p>
@@ -114,7 +114,7 @@ export default function FreeWorldLanding() {
               <Link
                 to="/world"
                 data-testid="free-world-landing-play"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#8B5CFF] to-[#6C2BFF] text-white font-bold px-7 py-3.5 shadow-lg hover:translate-y-[-1px] transition-transform"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#36E677] to-[#1BD961] text-white font-bold px-7 py-3.5 shadow-lg hover:translate-y-[-1px] transition-transform"
               >
                 Play Free World <ArrowRight className="w-4 h-4" />
               </Link>
@@ -126,7 +126,7 @@ export default function FreeWorldLanding() {
               </Link>
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
-              <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Free online competitions UK</li>
+              <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Free online competitions India</li>
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Skill-based, not chance</li>
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> New level every day</li>
             </ul>
@@ -149,7 +149,7 @@ export default function FreeWorldLanding() {
         <h2 className="font-display font-bold text-2xl md:text-3xl">What is Free World?</h2>
         <p className="mt-4 text-slate-600 max-w-3xl">
           Free World is the free, skill-based side of Playdham. Instead of paying to enter, you play
-          free skill games in the UK and climb a map of 100 Championships. Every Championship is built from
+          free skill games in India and climb a map of 100 Championships. Every Championship is built from
           ten skill levels and finishes with a Champion challenge, so there is always a clear next goal and a
           genuine way to compete for prizes with online skill games.
         </p>
@@ -166,7 +166,7 @@ export default function FreeWorldLanding() {
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {STEPS.map((s, i) => (
               <div key={i} className="bg-white rounded-2xl border border-slate-200 p-5">
-                <div className="w-11 h-11 rounded-xl bg-[#6C2BFF]/10 text-[#6C2BFF] grid place-items-center">
+                <div className="w-11 h-11 rounded-xl bg-[#1BD961]/10 text-[#1BD961] grid place-items-center">
                   <s.icon className="w-5 h-5" />
                 </div>
                 <h3 className="mt-4 font-bold text-base">{s.title}</h3>
@@ -199,7 +199,7 @@ export default function FreeWorldLanding() {
           <p className="mt-3 text-sm text-slate-600">
             Champion results are ranked together on one global leaderboard by score and speed. The top
             finishers win prizes according to Playdham’s published competition rules — a real way to
-            play games to win prizes in the UK through skill.
+            play games to win prizes in India through skill.
           </p>
         </div>
       </section>
@@ -217,7 +217,7 @@ export default function FreeWorldLanding() {
             </ol>
             <Link
               to="/world"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#FFD54A] text-[#1b1440] font-bold px-7 py-3.5 hover:translate-y-[-1px] transition-transform"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#FFD54A] text-[#193b25] font-bold px-7 py-3.5 hover:translate-y-[-1px] transition-transform"
             >
               Start playing Free World <ArrowRight className="w-4 h-4" />
             </Link>
@@ -227,8 +227,8 @@ export default function FreeWorldLanding() {
             <p className="mt-4 text-sm text-slate-600">
               Free World is free to play and open to eligible Playdham players. Full eligibility, prize
               and participation details follow Playdham’s published rules. Please read the{' '}
-              <Link to="/terms" className="text-[#6C2BFF] font-semibold hover:underline">Terms &amp; Conditions</Link>{' '}
-              and <Link to="/how-it-works" className="text-[#6C2BFF] font-semibold hover:underline">How It Works</Link>{' '}
+              <Link to="/terms" className="text-[#1BD961] font-semibold hover:underline">Terms &amp; Conditions</Link>{' '}
+              and <Link to="/how-it-works" className="text-[#1BD961] font-semibold hover:underline">How It Works</Link>{' '}
               before you play.
             </p>
           </div>
@@ -249,14 +249,14 @@ export default function FreeWorldLanding() {
         <div className="mt-10 text-center">
           <Link
             to="/world"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#8B5CFF] to-[#6C2BFF] text-white font-bold px-8 py-4 shadow-lg hover:translate-y-[-1px] transition-transform"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#36E677] to-[#1BD961] text-white font-bold px-8 py-4 shadow-lg hover:translate-y-[-1px] transition-transform"
           >
             Enter Free World <ArrowRight className="w-4 h-4" />
           </Link>
           <p className="mt-4 text-sm text-slate-500">
-            Explore more: <Link to="/competitions" className="text-[#6C2BFF] hover:underline">Contests</Link>{' '}
-            · <Link to="/leaderboard" className="text-[#6C2BFF] hover:underline">Leaderboard</Link>{' '}
-            · <Link to="/winners" className="text-[#6C2BFF] hover:underline">Winners</Link>
+            Explore more: <Link to="/competitions" className="text-[#1BD961] hover:underline">Contests</Link>{' '}
+            · <Link to="/leaderboard" className="text-[#1BD961] hover:underline">Leaderboard</Link>{' '}
+            · <Link to="/winners" className="text-[#1BD961] hover:underline">Winners</Link>
           </p>
         </div>
       </section>

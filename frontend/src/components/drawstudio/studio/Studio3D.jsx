@@ -54,7 +54,7 @@ export function Studio3D({ S, view, numbers, onCanvas }) {
       <Suspense fallback={null}>
         <Environment resolution={256} frames={1}>
           <Lightformer form="rect" intensity={4} color="#ffffff" position={[0, 5, 4]} scale={[8, 2, 1]} />
-          <Lightformer form="rect" intensity={3} color="#a36bff" position={[-6, 2, 2]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
+          <Lightformer form="rect" intensity={3} color="#41e87e" position={[-6, 2, 2]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
           <Lightformer form="rect" intensity={3} color="#4f8bff" position={[6, 2, 2]} rotation-y={-Math.PI / 2} scale={[6, 3, 1]} />
           <Lightformer form="ring" intensity={2.5} color="#ffd36b" position={[0, 2, -5]} scale={3} />
         </Environment>

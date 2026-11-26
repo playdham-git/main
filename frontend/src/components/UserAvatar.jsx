@@ -11,7 +11,7 @@ export default function UserAvatar({ user, size = 'h-8 w-8', className = '', tes
     return <span className={`${size} shrink-0 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden ${className}`} aria-label={`${name}'s profile`} data-testid={testId}><FreeWorldAvatar avatarId={user.free_world_avatar_id} className="h-full w-full" /></span>;
   }
   return (
-    <span className={`${size} shrink-0 rounded-full bg-gradient-to-br from-violet-500 to-indigo-700 text-white text-xs font-bold flex items-center justify-center select-none ${className}`} aria-label={`${name}'s profile`} data-testid={testId}>
+    <span className={`${size} shrink-0 rounded-full bg-gradient-to-br from-green-500 to-emerald-700 text-white text-xs font-bold flex items-center justify-center select-none ${className}`} aria-label={`${name}'s profile`} data-testid={testId}>
       {name.slice(0, 1).toUpperCase()}
     </span>
   );

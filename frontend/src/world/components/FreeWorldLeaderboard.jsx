@@ -10,24 +10,24 @@ import ShareMenu from '../../components/ShareMenu';
 import UserAvatar from '../../components/UserAvatar';
 import '../styles/pl-global-lb.css';
 
-const LOGO_URL = '/logo.png?v=6';
+const LOGO_URL = '/logo.png?v=7';
 const CHAMPIONSHIP_COUNT = 100;
 
 /* Authoritative prize model (mirrors backend _champion_final_prize):
-   base rank prize x championship multiplier, multiplier = 1 + (stage-1)*0.5 */
-const BASE_PRIZES = { 1: 50, 2: 20, 3: 15, 4: 10, 5: 5 };
+   base rank prize x championship multiplier, multiplier = 1 + (stage-1)*0.2 */
+const BASE_PRIZES = { 1: 250, 2: 100, 3: 75, 4: 50, 5: 25 };
 const WINNER_RANKS = [1, 2, 3, 4, 5];
-const champMultiplier = (stage) => 1 + (Math.max(1, Number(stage) || 1) - 1) * 0.5;
-const finalPrize = (rank, stage) => (BASE_PRIZES[rank] || 0) * champMultiplier(stage);
+const champMultiplier = (stage) => Math.round((1 + (Math.max(1, Number(stage) || 1) - 1) * 0.2) * 100) / 100;
+const finalPrize = (rank, stage) => Math.round((BASE_PRIZES[rank] || 0) * champMultiplier(stage) * 100) / 100;
 
-// Displayed total prize pool (matches the seeded season pool of £257,500).
-const TOTAL_PRIZE_POOL = Array.from({ length: CHAMPIONSHIP_COUNT }, (_, i) => 50 * (i + 2))
+// Displayed total prize pool (Championship 1 = ₹500, +₹100 each: ₹5,45,000 over 100 Championships).
+const TOTAL_PRIZE_POOL = Array.from({ length: CHAMPIONSHIP_COUNT }, (_, i) => 400 + 100 * (i + 1))
   .reduce((t, p) => t + p, 0);
 
-const gbp0 = (v) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 }).format(Number(v) || 0);
+const gbp0 = (v) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(v) || 0);
 const gbp2 = (v) => {
   const n = Number(v) || 0;
-  return new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
+  return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
 };
 const fmtMult = (m) => `${Number.isInteger(m) ? m : m.toFixed(1)}x`;
 
@@ -266,15 +266,15 @@ export default function FreeWorldLeaderboard({ open, onClose, activeGc: activeGc
           <div className="pl-global-lb-pc-left">
             <div className="pl-global-lb-sectlbl">PRIZE CALCULATION</div>
             <div className="pl-global-lb-prizes">
-              <span className="pl-global-lb-prz"><i className="m1"><Crown size={11} /></i><span className="ord">1st</span> <b>£50</b></span>
+              <span className="pl-global-lb-prz"><i className="m1"><Crown size={11} /></i><span className="ord">1st</span> <b>₹50</b></span>
               <span className="pl-global-lb-dot" />
-              <span className="pl-global-lb-prz"><i className="m2">2</i><span className="ord">2nd</span> <b>£20</b></span>
+              <span className="pl-global-lb-prz"><i className="m2">2</i><span className="ord">2nd</span> <b>₹20</b></span>
               <span className="pl-global-lb-dot" />
-              <span className="pl-global-lb-prz"><i className="m3">3</i><span className="ord">3rd</span> <b>£15</b></span>
+              <span className="pl-global-lb-prz"><i className="m3">3</i><span className="ord">3rd</span> <b>₹15</b></span>
               <span className="pl-global-lb-dot" />
-              <span className="pl-global-lb-prz"><i className="m4">4</i><span className="ord">4th</span> <b>£10</b></span>
+              <span className="pl-global-lb-prz"><i className="m4">4</i><span className="ord">4th</span> <b>₹10</b></span>
               <span className="pl-global-lb-dot" />
-              <span className="pl-global-lb-prz"><i className="m5">5</i><span className="ord">5th</span> <b>£5</b></span>
+              <span className="pl-global-lb-prz"><i className="m5">5</i><span className="ord">5th</span> <b>₹5</b></span>
             </div>
             <p className="pl-global-lb-pc-note">Base prizes × championship multiplier = final prize</p>
           </div>

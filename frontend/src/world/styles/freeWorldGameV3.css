@@ -113,7 +113,7 @@
   display: block;
   height: 132px;
   overflow: hidden;
-  background: #161433;
+  background: #0D2A1A;
 }
 
 .fwv3-paid-image img {
@@ -196,7 +196,7 @@
 .fwv3-paid-actions > button {
   padding: 0 9px;
   background: #FFD54A;
-  color: #171033;
+  color: #142f1e;
   font-size: 10px;
   font-weight: 900;
 }
@@ -827,9 +827,9 @@
   box-shadow:
     0 10px 24px
     rgba(
-      100,
-      32,
-      200,
+      41,
+      149,
+      81,
       0.22
     );
 }
@@ -2050,7 +2050,7 @@
 
   padding: 18px;
 
-  background: rgba(24, 10, 48, .55);
+  background: rgba(14, 44, 25, .55);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 
@@ -2070,7 +2070,7 @@
   background: var(--fw-card);
 
   box-shadow:
-    0 24px 60px rgba(60, 20, 130, .35),
+    0 24px 60px rgba(32, 118, 64, .35),
     inset 0 1px 0 rgba(255,255,255,.6);
 
   animation: fwv3ModalPop .22s cubic-bezier(.2,.9,.3,1.2);
@@ -2107,7 +2107,7 @@
 
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(100,32,200,.18);
+  border: 1px solid rgba(41,149,81,.18);
   margin-bottom: 16px;
 }
 
@@ -2117,7 +2117,7 @@
   justify-content: space-between;
 
   padding: 11px 14px;
-  background: rgba(123,43,226,.05);
+  background: rgba(45,176,93,.05);
 }
 
 .fwv3-token-modal-rows > div span {

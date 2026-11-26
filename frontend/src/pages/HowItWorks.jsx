@@ -11,22 +11,22 @@ const NOTES = [
 
 export default function HowItWorks() {
   useSeo({
-    title: 'How Playdham Works | Skill-Based Prize Competitions UK',
+    title: 'How Playdham Works | Skill-Based Prize Competitions India',
     description:
-      'Learn how Playdham works — a UK skill-based prize competition platform. Play skill games, enter competitions and win real prizes in four simple steps. 18+, free postal entry always available.',
+      'Learn how Playdham works — an Indian skill-based prize competition platform. Play skill games, enter competitions and win real prizes in four simple steps. 18+, free postal entry always available.',
     keywords:
-      'how prize competitions work UK, skill-based prize competitions, play skill games UK, win prizes UK, free postal entry competitions',
-    canonical: 'https://www.prizeleague.co.uk/how-it-works',
+      'how prize competitions work India, skill-based prize competitions, play skill games India, win prizes India, free postal entry competitions',
+    canonical: 'https://www.playdham.com/how-it-works',
     robots: 'index, follow, max-image-preview:large',
-    ogUrl: 'https://www.prizeleague.co.uk/how-it-works',
-    ogImage: 'https://www.prizeleague.co.uk/og-image.png',
+    ogUrl: 'https://www.playdham.com/how-it-works',
+    ogImage: 'https://www.playdham.com/og-image.png',
     jsonLd: [
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.prizeleague.co.uk/' },
-          { '@type': 'ListItem', position: 2, name: 'How It Works', item: 'https://www.prizeleague.co.uk/how-it-works' },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.playdham.com/' },
+          { '@type': 'ListItem', position: 2, name: 'How It Works', item: 'https://www.playdham.com/how-it-works' },
         ],
       },
     ],
@@ -56,7 +56,7 @@ export default function HowItWorks() {
         <div className="max-w-7xl mx-auto px-4 lg:px-8 grid md:grid-cols-3 gap-4">
           {NOTES.map(({ Icon, title, text }) => (
             <div key={title} className="rounded-2xl border border-slate-100 bg-slate-50 p-6">
-              <Icon className="w-8 h-8 text-[#6C2BFF]" />
+              <Icon className="w-8 h-8 text-[#1BD961]" />
               <h3 className="mt-3 font-display font-bold text-lg text-slate-900">{title}</h3>
               <p className="mt-1 text-sm text-slate-600">{text}</p>
             </div>

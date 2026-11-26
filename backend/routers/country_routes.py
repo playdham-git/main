@@ -540,19 +540,19 @@ async def admin_otp_overview(request: Request):
 
 
 _LEGAL_DRAFTS = {
-    'terms': ('Terms & Conditions', """## Access from outside the United Kingdom
+    'terms': ('Terms & Conditions', """## Access from outside India
 1. Playdham accepts registrations from users in many countries. You must give your true country of residence when you register, and you must keep it accurate.
-2. Prize competitions, paid contests, prize draws, wallet top-ups, prize claims and withdrawals are currently available only to eligible UK residents aged 18 or over who have verified their UK mobile number. Other features (such as browsing and non-prize games) may be available in your country, as shown in your account.
+2. Prize competitions, paid contests, prize draws, wallet top-ups, prize claims and withdrawals are currently available only to eligible Indian residents aged 18 or over who have verified their Indian mobile number. Other features (such as browsing and non-prize games) may be available in your country, as shown in your account.
 3. Choosing a country does not by itself make you eligible for any prize. We may ask for proof of age, identity and residency (KYC) before you can enter, claim or withdraw, and we may refuse or cancel entries and prizes where eligibility cannot be confirmed.
 4. You must not give false residence information, use tools to hide your location in order to bypass restrictions, or open more than one account. If you do, we may close the account and void any entries or prizes.
 5. You can ask to change your country of residence from your account. Changes take effect only after we approve them and may require evidence.
 6. The features available in each country may change at any time to follow the law, payment-provider rules or our risk policies."""),
     'competition-terms': ('Competition Terms', """## Eligibility by country
-Competitions, paid contests and prize draws are open only to UK residents aged 18 or over with a verified UK mobile number, unless we state otherwise for a specific country. Entries from users outside the eligible countries, or from users whose residency, age or identity cannot be verified, are void and no prize will be awarded. Free non-prize games do not give any entitlement to prizes."""),
+Competitions, paid contests and prize draws are open only to Indian residents aged 18 or over with a verified Indian mobile number, unless we state otherwise for a specific country. Entries from users outside the eligible countries, or from users whose residency, age or identity cannot be verified, are void and no prize will be awarded. Free non-prize games do not give any entitlement to prizes."""),
     'privacy': ('Privacy Policy', """## Country of residence and location data
-We collect the country of residence you give us when you register or when you confirm it in your account. We use it to decide which features are available to you, to meet legal and payment-provider requirements, and for anonymised country-level statistics. Our hosting provider may give us an approximate country for your visit based on your connection; we use this only for traffic statistics and to suggest a country on the sign-up form, never as proof of where you live. UK users also verify a mobile number by SMS through our provider Twilio; users in other countries verify by email only unless SMS verification is required for their country."""),
+We collect the country of residence you give us when you register or when you confirm it in your account. We use it to decide which features are available to you, to meet legal and payment-provider requirements, and for anonymised country-level statistics. Our hosting provider may give us an approximate country for your visit based on your connection; we use this only for traffic statistics and to suggest a country on the sign-up form, never as proof of where you live. India users also verify a mobile number by SMS through our provider Twilio; users in other countries verify by email only unless SMS verification is required for their country."""),
     'age-eligibility': ('Age & Eligibility Policy', """## Residency
-Prize features are restricted to eligible UK residents aged 18 or over. Residency is based on the country you declare plus a verified UK mobile number, and may be checked further through KYC before prizes are paid. Administrators cannot override legal age, residency, KYC or payment-provider requirements."""),
+Prize features are restricted to eligible Indian residents aged 18 or over. Residency is based on the country you declare plus a verified Indian mobile number, and may be checked further through KYC before prizes are paid. Administrators cannot override legal age, residency, KYC or payment-provider requirements."""),
 }
 
 

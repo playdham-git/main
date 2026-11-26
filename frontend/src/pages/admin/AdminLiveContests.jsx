@@ -7,7 +7,7 @@ async function load(url) {
   const response = await api.get(url);
   return response.data;
 }
-const money = value => value == null ? 'Unknown' : `£${Number(value).toFixed(2)}`;
+const money = value => value == null ? 'Unknown' : `₹${Number(value).toFixed(2)}`;
 const date = value => value ? new Date(value).toLocaleString() : 'Unknown';
 
 export default function AdminLiveContests() {
@@ -47,12 +47,12 @@ export default function AdminLiveContests() {
   return <div className="space-y-5">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div><h1 className="text-2xl font-bold text-slate-900">Live Contests</h1><p className="text-sm text-slate-500">Read-only ticket and purchase monitoring · refreshes every 30 seconds</p></div>
-      <button onClick={refresh} disabled={loading} className="rounded-lg bg-violet-700 px-4 py-2 text-white disabled:opacity-50">{loading ? 'Refreshing…' : 'Refresh now'}</button>
+      <button onClick={refresh} disabled={loading} className="rounded-lg bg-green-700 px-4 py-2 text-white disabled:opacity-50">{loading ? 'Refreshing…' : 'Refresh now'}</button>
     </div>
     {error && <div role="alert" className="rounded-lg bg-red-50 p-3 text-red-700">{error}</div>}
     <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
       {contests.map(c => <button key={c.contest_id} onClick={() => openContest(c.contest_id)}
-        className={`rounded-xl border bg-white p-4 text-left shadow-sm ${selected === c.contest_id ? 'border-violet-600' : 'border-slate-200'}`}>
+        className={`rounded-xl border bg-white p-4 text-left shadow-sm ${selected === c.contest_id ? 'border-green-600' : 'border-slate-200'}`}>
         <h2 className="font-semibold text-slate-900">{c.title}</h2>
         <p className="mt-2 text-sm text-slate-600">{c.issued_tickets} issued tickets · {c.participant_count} users</p>
         <p className="text-sm text-slate-600">Price {money(c.price)} · Limit/user {c.max_tickets_per_user ?? 'Not set'}</p>

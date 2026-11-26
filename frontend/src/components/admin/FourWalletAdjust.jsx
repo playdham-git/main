@@ -6,7 +6,7 @@ import { Label } from '../ui/label';
 import { toast } from '../ui/sonner';
 
 const WALLETS = [['winnings', 'Winnings Tokens'], ['bonus', 'Bonus Tokens'], ['winning_bonus', 'Winning Bonus Tokens'], ['topup', 'Top-Up Tokens']];
-const fmt = (v) => Number(v || 0).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt = (v) => Number(v || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const newOp = () => globalThis.crypto?.randomUUID?.() || `adj-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
 
 // Super Admin / Admin: credit (+) or debit (−) exactly one of the four token wallets. Applied instantly and audited.
@@ -42,7 +42,7 @@ export function FourWalletAdjust({ userId, disabled, onDone }) {
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {WALLETS.map(([k, l]) => (
           <button key={k} type="button" onClick={() => setWallet(k)} data-testid={`wallet-pick-${k}`}
-            className={`rounded-xl border p-3 text-left transition-colors ${wallet === k ? 'border-violet-500 bg-violet-50 ring-2 ring-violet-200' : 'border-slate-200 hover:bg-slate-50'}`}>
+            className={`rounded-xl border p-3 text-left transition-colors ${wallet === k ? 'border-green-500 bg-green-50 ring-2 ring-green-200' : 'border-slate-200 hover:bg-slate-50'}`}>
             <div className="text-[11px] font-bold uppercase tracking-wide text-slate-500">{l}</div>
             <div className="text-lg font-black text-slate-900" data-testid={`wallet-balance-${k}`}>{data ? fmt(data.wallets[k]) : '…'}</div>
             {k === 'winnings' && Number(data?.wallets?.winnings_pending) > 0 && <div className="text-[10px] text-amber-700">{fmt(data.wallets.winnings_pending)} pending cash-out</div>}
@@ -66,7 +66,7 @@ export function FourWalletAdjust({ userId, disabled, onDone }) {
         <div className="mb-1 font-bold text-slate-600">Admin adjustment history</div>
         {!data?.adjustments?.length ? <div className="text-slate-400">No admin adjustments yet.</div> : data.adjustments.map((t) => (
           <div key={t.tx_id} className="flex items-center justify-between gap-2 border-b border-slate-100 py-1">
-            <span className="truncate">{new Date(t.created_at).toLocaleString('en-GB')} · {t.note}</span>
+            <span className="truncate">{new Date(t.created_at).toLocaleString('en-IN')} · {t.note}</span>
             <span className={`shrink-0 font-bold ${Number(t.amount) > 0 ? 'text-emerald-700' : 'text-rose-700'}`}>{Number(t.amount) > 0 ? '+' : ''}{fmt(t.amount)}</span>
           </div>
         ))}

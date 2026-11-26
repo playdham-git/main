@@ -65,7 +65,7 @@ export default function WinnerSelectionAdmin() {
   return (
     <div className="space-y-6" data-testid="winner-selection-page">
       <div>
-        <h2 className="font-display text-2xl font-extrabold flex items-center gap-2"><Trophy className="w-6 h-6 text-[#6C2BFF]" /> Winner Selection</h2>
+        <h2 className="font-display text-2xl font-extrabold flex items-center gap-2"><Trophy className="w-6 h-6 text-[#1BD961]" /> Winner Selection</h2>
         <p className="text-slate-500 text-sm mt-1">Random-ticket contests only. Manual winner decisions and corrections are restricted to Super Admin and audited.</p>
       </div>
 

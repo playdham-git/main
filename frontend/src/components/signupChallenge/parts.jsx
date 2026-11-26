@@ -2,7 +2,7 @@ import { Clock3, Gamepad2, Repeat, Trophy, Info } from 'lucide-react';
 import PrizeLeagueLogo from '../layout/PrizeLeagueLogo';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '../ui/alert-dialog';
 
-export const num = (n) => Number(n || 0).toLocaleString('en-GB');
+export const num = (n) => Number(n || 0).toLocaleString('en-IN');
 export const secs = (ms) => (ms == null ? '-' : `${(ms / 1000).toFixed(2)}s`);
 export const tm = (ms) => (ms == null ? '--' : `${(ms / 1000).toFixed(3)}s`);
 
@@ -12,7 +12,7 @@ export function Brand({ ch }) {
       <PrizeLeagueLogo size={40} wordmarkClassName="text-white" />
       <p className="mt-4 text-xs font-black uppercase tracking-[0.35em] text-amber-200/90" data-testid="sc-title">{ch.title}</p>
       <h1 className="sc-gold mt-1 text-4xl font-black leading-tight sm:text-5xl lg:text-6xl" data-testid="sc-prize">{ch.prize_label}</h1>
-      {ch.prize_description && <p className="mt-1 text-sm text-violet-100/80">{ch.prize_description}</p>}
+      {ch.prize_description && <p className="mt-1 text-sm text-green-100/80">{ch.prize_description}</p>}
     </header>
   );
 }
@@ -33,7 +33,7 @@ export function Intro({ state, demoLeft, busy, preview, onDemo, onStart, onScore
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-5" data-testid="sc-intro">
       <Brand ch={ch} />
-      {ch.description && <p className="sc-rise text-center text-sm text-violet-100/85 md:text-base">{ch.description}</p>}
+      {ch.description && <p className="sc-rise text-center text-sm text-green-100/85 md:text-base">{ch.description}</p>}
       <section className="sc-card sc-rise p-5" style={{ animationDelay: '80ms' }}>
         <div className="flex items-center gap-3">
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-300/15"><Gamepad2 className="h-6 w-6 text-amber-300" /></span>
@@ -47,7 +47,7 @@ export function Intro({ state, demoLeft, busy, preview, onDemo, onStart, onScore
         <h2 className="mt-5 text-base font-black md:text-lg">How to play</h2>
         <ol className="mt-2 space-y-2" data-testid="sc-how-to-play">
           {(ch.how_to_play || []).map((s, i) => (
-            <li key={i} className="flex gap-3 text-sm text-white/85"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet-500/40 text-xs font-black">{i + 1}</span>{s}</li>
+            <li key={i} className="flex gap-3 text-sm text-white/85"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-500/40 text-xs font-black">{i + 1}</span>{s}</li>
           ))}
         </ol>
       </section>

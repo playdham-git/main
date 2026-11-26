@@ -1,7 +1,7 @@
 """Cash-Out (manual INR withdrawal of Championship-winnings tokens).
 
 Only WITHDRAWABLE tokens (championship prizes + Something Special winnings)
-can be cashed out. 1 token = £1. Purchased and bonus tokens are never
+can be cashed out. 1 token = ₹1. Purchased and bonus tokens are never
 withdrawable. Reservation, payout and release all mutate the single token
 wallet atomically via helpers in wallet_routes. Backend-enforced feature
 flag (CASHOUT_ENABLED) gates live submissions.

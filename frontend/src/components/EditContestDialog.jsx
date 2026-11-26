@@ -175,11 +175,11 @@ export default function EditContestDialog({ contest, open, onClose, onSaved, mod
       : '';
 
     const start = form.open_date
-      ? new Date(form.open_date).toLocaleString('en-GB')
+      ? new Date(form.open_date).toLocaleString('en-IN')
       : 'the published opening time';
 
     const end = form.end_date
-      ? new Date(form.end_date).toLocaleString('en-GB')
+      ? new Date(form.end_date).toLocaleString('en-IN')
       : 'the published closing time';
 
     const priceText =
@@ -189,12 +189,12 @@ export default function EditContestDialog({ contest, open, onClose, onSaved, mod
 
     const ticketText =
       totalTickets > 0
-        ? `A total of ${totalTickets.toLocaleString('en-GB')} tickets are available.`
+        ? `A total of ${totalTickets.toLocaleString('en-IN')} tickets are available.`
         : '';
 
     const limitText =
       maxPerUser > 0
-        ? `Each user may enter a maximum of ${maxPerUser.toLocaleString('en-GB')} tickets.`
+        ? `Each user may enter a maximum of ${maxPerUser.toLocaleString('en-IN')} tickets.`
         : '';
 
     const attemptText =
@@ -451,7 +451,7 @@ export default function EditContestDialog({ contest, open, onClose, onSaved, mod
           <div className="grid grid-cols-2 gap-2" data-testid="contest-mode-toggle">
             <button type="button" onClick={() => upd('public_coming_soon', false)}
               data-testid="contest-mode-real"
-              className={`rounded-xl border-2 px-4 py-3 text-sm font-extrabold ${!form.public_coming_soon ? 'border-[#6C2BFF] bg-[#6C2BFF]/5 text-[#6C2BFF]' : 'border-slate-200 text-slate-500'}`}>
+              className={`rounded-xl border-2 px-4 py-3 text-sm font-extrabold ${!form.public_coming_soon ? 'border-[#1BD961] bg-[#1BD961]/5 text-[#1BD961]' : 'border-slate-200 text-slate-500'}`}>
               REAL CONTEST
             </button>
             <button type="button" onClick={() => upd('public_coming_soon', true)}
@@ -492,12 +492,12 @@ export default function EditContestDialog({ contest, open, onClose, onSaved, mod
                   type="button"
                   onClick={onPickFile}
                   disabled={uploading}
-                  className="flex aspect-[2/1] w-full flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 transition hover:border-[#6C2BFF] hover:bg-[#6C2BFF]/5 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex aspect-[2/1] w-full flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 transition hover:border-[#1BD961] hover:bg-[#1BD961]/5 disabled:cursor-not-allowed disabled:opacity-60"
                   data-testid="coming-soon-image-upload"
                 >
                   {uploading ? (
                     <>
-                      <Loader2 className="h-8 w-8 animate-spin text-[#6C2BFF]" />
+                      <Loader2 className="h-8 w-8 animate-spin text-[#1BD961]" />
 
                       <span className="mt-3 text-sm font-extrabold text-slate-800">
                         Uploading image...
@@ -505,7 +505,7 @@ export default function EditContestDialog({ contest, open, onClose, onSaved, mod
                     </>
                   ) : (
                     <>
-                      <Upload className="h-8 w-8 text-[#6C2BFF]" />
+                      <Upload className="h-8 w-8 text-[#1BD961]" />
 
                       <span className="mt-3 text-sm font-extrabold text-slate-900">
                         Upload Rectangle Image
@@ -722,7 +722,7 @@ export default function EditContestDialog({ contest, open, onClose, onSaved, mod
 
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 {['cash', 'mixed'].includes(form.prize_type || 'cash') && <div>
-                  <Label>Cash prize (£)</Label>
+                  <Label>Cash prize (₹)</Label>
                   <Input
                     type="number"
                     min="0"
@@ -751,7 +751,7 @@ export default function EditContestDialog({ contest, open, onClose, onSaved, mod
                     <Input value={form.other_prize_description || ''} onChange={event => upd('other_prize_description', event.target.value)} placeholder="e.g. Tablet, car, mobile phone" maxLength={500} data-testid="real-other-prize-description" />
                   </div>
                   <div>
-                    <Label>Estimated prize value (£)</Label>
+                    <Label>Estimated prize value (₹)</Label>
                     <Input type="number" min="0.01" step="0.01" value={form.other_prize_value ?? 0} onChange={event => upd('other_prize_value', event.target.value)} data-testid="real-other-prize-value" />
                   </div>
                 </>}
@@ -872,7 +872,7 @@ export default function EditContestDialog({ contest, open, onClose, onSaved, mod
                         entry_mode: engine === 'leaderboard' ? 'skill_game' : 'random_tickets',
                       }));
                     }}
-                    className={`rounded-xl border-2 px-3 py-3 text-xs font-black ${form.category === section.key ? 'border-[#6C2BFF] bg-[#6C2BFF]/5 text-[#6C2BFF]' : 'border-slate-200 bg-white text-slate-600'}`}
+                    className={`rounded-xl border-2 px-3 py-3 text-xs font-black ${form.category === section.key ? 'border-[#1BD961] bg-[#1BD961]/5 text-[#1BD961]' : 'border-slate-200 bg-white text-slate-600'}`}
                     data-testid={`real-category-${section.key}`}
                   >
                     {section.label.toUpperCase()}
@@ -889,7 +889,7 @@ export default function EditContestDialog({ contest, open, onClose, onSaved, mod
                     <p className="text-xs text-slate-500">Winning tickets are randomly allocated across the full ticket pool and locked when the contest launches.</p>
                   </div>
                   {form.category === 'mega' && (
-                    <input type="checkbox" checked={!!form.instant_prize_enabled} onChange={(event) => upd('instant_prize_enabled', event.target.checked)} className="h-5 w-5 accent-[#6C2BFF]" data-testid="instant-prizes-enabled" />
+                    <input type="checkbox" checked={!!form.instant_prize_enabled} onChange={(event) => upd('instant_prize_enabled', event.target.checked)} className="h-5 w-5 accent-[#1BD961]" data-testid="instant-prizes-enabled" />
                   )}
                 </div>
                 {form.instant_prize_enabled && <div className="space-y-2">
@@ -950,7 +950,7 @@ export default function EditContestDialog({ contest, open, onClose, onSaved, mod
                     onClick={() => upd('engine_type', value)}
                     className={`rounded-xl border-2 px-3 py-3 text-xs font-black ${
                       (form.engine_type || 'leaderboard') === value
-                        ? 'border-[#6C2BFF] bg-[#6C2BFF]/5 text-[#6C2BFF]'
+                        ? 'border-[#1BD961] bg-[#1BD961]/5 text-[#1BD961]'
                         : 'border-slate-200 bg-white text-slate-600'
                     }`}
                     data-testid={`real-engine-${value}`}
@@ -1169,7 +1169,7 @@ export default function EditContestDialog({ contest, open, onClose, onSaved, mod
             onClick={save}
             disabled={busy || uploading}
             data-testid="contest-save-btn"
-            className="bg-[#6C2BFF] hover:bg-[#4A15D9]"
+            className="bg-[#1BD961] hover:bg-[#23A051]"
           >{busy
             ? 'Saving...'
             : uploading

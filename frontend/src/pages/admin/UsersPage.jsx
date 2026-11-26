@@ -19,7 +19,7 @@ const ROLES = ['user', 'operator', 'support', 'admin', 'super_admin'];
 const ROLE_COLORS = {
   user: 'bg-slate-100 text-slate-700',
   operator: 'bg-blue-100 text-blue-700',
-  support: 'bg-indigo-100 text-indigo-700',
+  support: 'bg-emerald-100 text-emerald-700',
   admin: 'bg-amber-100 text-amber-700',
   super_admin: 'bg-rose-100 text-rose-700',
 };
@@ -63,7 +63,7 @@ function VerifiedPill({ verified }) {
 function fmtDate(iso) {
   if (!iso) return '—';
   try {
-    return new Date(iso).toLocaleDateString('en-GB', {
+    return new Date(iso).toLocaleDateString('en-IN', {
       year: 'numeric',
       month: 'short',
       day: '2-digit',
@@ -91,12 +91,12 @@ function expiryDescription(choice, customDays, customDate) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(customDate)) return null;
     const todayUk = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
     if (customDate <= todayUk) return null;
-    const displayDate = new Date(`${customDate}T12:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'Europe/London' });
+    const displayDate = new Date(`${customDate}T12:00:00Z`).toLocaleDateString('en-IN', { timeZone: 'Europe/London' });
     return `Unused tokens expire at the end of ${displayDate} (UK time).`;
   }
   const days = choice === 'custom_days' ? Number(customDays) : Number(choice);
   if (!Number.isInteger(days) || days < 1 || days > 3650) return null;
-  const when = new Date(Date.now() + days * 86400000).toLocaleDateString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'long', year: 'numeric' });
+  const when = new Date(Date.now() + days * 86400000).toLocaleDateString('en-IN', { timeZone: 'Europe/London', day: 'numeric', month: 'long', year: 'numeric' });
   return `Unused tokens expire in ${days} day${days === 1 ? '' : 's'} (about ${when}).`;
 }
 
@@ -125,7 +125,7 @@ function Select({ value, onChange, children, testid }) {
       value={value}
       onChange={onChange}
       data-testid={testid}
-      className="h-10 rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#6C2BFF]/20"
+      className="h-10 rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1BD961]/20"
     >
       {children}
     </select>
@@ -153,9 +153,9 @@ export default function UsersPage() {
   const [consentEvidence, setConsentEvidence] = useState('');
   const [bulkBusy, setBulkBusy] = useState(false);
   const [webPushBusyUserId, setWebPushBusyUserId] = useState('');
-  const [bulkCountry, setBulkCountry] = useState('GB');
+  const [bulkCountry, setBulkCountry] = useState('IN');
   const [editingCountryUserId, setEditingCountryUserId] = useState('');
-  const [editingCountry, setEditingCountry] = useState('GB');
+  const [editingCountry, setEditingCountry] = useState('IN');
   const [countryReason, setCountryReason] = useState('');
   const [countryBusy, setCountryBusy] = useState(false);
 
@@ -326,7 +326,7 @@ export default function UsersPage() {
 
   const editUserCountry = (user) => {
     setEditingCountryUserId(user.user_id);
-    setEditingCountry(user.country_of_residence || 'GB');
+    setEditingCountry(user.country_of_residence || 'IN');
     setCountryReason('');
   };
 
@@ -680,7 +680,7 @@ export default function UsersPage() {
             <SlidersHorizontal className="w-4 h-4 mr-2" />
             Filters
             {activeFilterCount > 0 && (
-              <span className="ml-2 rounded-full bg-[#6C2BFF] text-white text-xs min-w-5 h-5 px-1.5 inline-flex items-center justify-center">
+              <span className="ml-2 rounded-full bg-[#1BD961] text-white text-xs min-w-5 h-5 px-1.5 inline-flex items-center justify-center">
                 {activeFilterCount}
               </span>
             )}
@@ -735,7 +735,7 @@ export default function UsersPage() {
           <Button type="button" variant="outline" onClick={() => openBulkAction('web_push_revoke')} disabled={!selectedUserIds.size}>
             Disable Web Push
           </Button>
-          {canEditCountry && <Button type="button" variant="outline" onClick={() => { openBulkAction('country_change'); setBulkCountry('GB'); }} disabled={!selectedUserIds.size}>
+          {canEditCountry && <Button type="button" variant="outline" onClick={() => { openBulkAction('country_change'); setBulkCountry('IN'); }} disabled={!selectedUserIds.size}>
             <Globe2 className="mr-2 h-4 w-4" /> Change country
           </Button>}
           <Button type="button" variant="outline" className="border-rose-300 text-rose-700" onClick={removeAllBonusTokens} data-testid="remove-all-bonus-tokens">
@@ -745,7 +745,7 @@ export default function UsersPage() {
       </div>
 
       {bulkAction && (
-        <section className="space-y-3 rounded-xl border border-indigo-200 bg-indigo-50/70 p-4" data-testid="bulk-user-action-panel">
+        <section className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4" data-testid="bulk-user-action-panel">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h3 className="font-bold text-slate-900">
@@ -1023,7 +1023,7 @@ export default function UsersPage() {
 
           <div>
             <div className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">
-              Financial ranges (£)
+              Financial ranges (₹)
             </div>
 
             <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -1073,7 +1073,7 @@ export default function UsersPage() {
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
         <div className="bg-white border rounded-xl p-3">
-          <UsersIcon className="w-4 h-4 text-indigo-500 mb-1" />
+          <UsersIcon className="w-4 h-4 text-emerald-500 mb-1" />
           <div className="text-xl font-extrabold">{list.length}</div>
           <div className="text-xs text-slate-500">Filtered users</div>
         </div>
@@ -1109,7 +1109,7 @@ export default function UsersPage() {
         </div>
 
         <div className="bg-white border rounded-xl p-3">
-          <UserPlus className="w-4 h-4 text-purple-500 mb-1" />
+          <UserPlus className="w-4 h-4 text-green-500 mb-1" />
           <div className="text-xl font-extrabold">
             {list.filter(
               u => u.acquisition_type === 'influencer'
@@ -1148,7 +1148,7 @@ export default function UsersPage() {
                     onClick={() => list.every(user => selectedUserIds.has(user.user_id)) ? setSelectedUserIds(new Set()) : selectFilteredUsers()}
                     aria-label="Select filtered users"
                     title="Select filtered users"
-                    className="text-slate-500 hover:text-indigo-700"
+                    className="text-slate-500 hover:text-emerald-700"
                   >
                     {list.length > 0 && list.every(user => selectedUserIds.has(user.user_id))
                       ? <CheckSquare className="h-4 w-4" />
@@ -1192,10 +1192,10 @@ export default function UsersPage() {
                       onChange={() => toggleUserSelection(u.user_id)}
                       aria-label={`Select ${u.name || u.email || 'user'}`}
                       data-testid={`select-user-${u.user_id}`}
-                      className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                      className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
                     />
                   </td>
-                  <td className="p-3 font-mono text-xs font-bold text-indigo-700">
+                  <td className="p-3 font-mono text-xs font-bold text-emerald-700">
                     <Link
                       to={`/admin/users/${u.user_id}`}
                       className="hover:underline"
@@ -1230,7 +1230,7 @@ export default function UsersPage() {
                             </div>
                           </div>
                         ) : (
-                          <button type="button" className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 hover:underline" onClick={() => editUserCountry(u)} data-testid={`edit-user-country-${u.user_id}`}>
+                          <button type="button" className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:underline" onClick={() => editUserCountry(u)} data-testid={`edit-user-country-${u.user_id}`}>
                             <Globe2 className="h-3 w-3" /> Change country
                           </button>
                         )}
@@ -1303,7 +1303,7 @@ export default function UsersPage() {
                     </div>
 
                     {u.influencer_code && (
-                      <div className="text-[11px] text-purple-600 mt-1">
+                      <div className="text-[11px] text-green-600 mt-1">
                         {u.influencer_code}
                       </div>
                     )}
@@ -1363,7 +1363,7 @@ export default function UsersPage() {
                       )}
 
                       {u.influencer_reward_granted && (
-                        <span className="text-[10px] px-2 py-1 rounded-full bg-purple-100 text-purple-700">
+                        <span className="text-[10px] px-2 py-1 rounded-full bg-green-100 text-green-700">
                           Influencer ✓
                         </span>
                       )}

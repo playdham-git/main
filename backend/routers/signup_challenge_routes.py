@@ -80,7 +80,7 @@ class ChallengeIn(BaseModel):
     description: str = Field('', max_length=600)
     prize_type: Literal['cash', 'gift', 'voucher', 'other'] = 'cash'
     prize_amount_gbp: Optional[float] = Field(50, ge=0, le=100000)
-    prize_label: str = Field('£50 GIVEAWAY', min_length=1, max_length=80)
+    prize_label: str = Field('₹50 GIVEAWAY', min_length=1, max_length=80)
     prize_description: str = Field('', max_length=300)
     game_id: str
     game_config: dict = Field(default_factory=dict)
@@ -95,12 +95,12 @@ class ChallengeIn(BaseModel):
     eligible_signups_from: Optional[datetime] = None
     uk_only: bool = True
     winner_count: int = Field(1, ge=1, le=100)
-    prize_distribution: list[PrizeTier] = Field(default_factory=lambda: [PrizeTier(rank=1, prize='£50')])
+    prize_distribution: list[PrizeTier] = Field(default_factory=lambda: [PrizeTier(rank=1, prize='₹50')])
     ranking_method: Literal['fastest_time'] = 'fastest_time'
     tie_break: Literal['earliest_finish'] = 'earliest_finish'
     whatsapp_url: str = Field('https://chat.whatsapp.com/I6L15DZ3r9FD4NEaNPDesL', max_length=300)
     instagram_url: str = Field('https://www.instagram.com/prizeleague', max_length=300)
-    share_url: str = Field('https://www.prizeleague.co.uk', max_length=300)
+    share_url: str = Field('https://www.playdham.com', max_length=300)
     background_url: str = Field('', max_length=500)
     scorecard_bg_url: str = Field('', max_length=500)
     rules_text: str = Field('', max_length=6000)
@@ -185,9 +185,9 @@ def _real_eligibility(user: dict, snap: dict) -> tuple[bool, str | None]:
         return True, None
     if not snap.get('uk_only'):
         return bool(user.get('phone_verified') or user.get('phone_otp_required') is False), None
-    if user.get('country_of_residence') == 'GB' and verified_resident(user):
+    if user.get('country_of_residence') == 'IN' and verified_resident(user):
         return True, None
-    return False, 'The real giveaway challenge is open to UK residents with a verified UK (+44) mobile number. You can still try the practice game.'
+    return False, 'The real giveaway challenge is open to Indian residents with a verified Indian (+91) mobile number. You can still try the practice game.'
 
 
 async def _event(db, ch_id: str, user: dict | None, etype: str, meta: dict | None = None) -> None:

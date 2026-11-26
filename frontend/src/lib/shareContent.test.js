@@ -73,7 +73,7 @@ test('share artwork is branded, 4K, link-free, and respects its row limit', asyn
     paintedText.length = 0;
     await renderScorecard({
       title: 'Challenge', prize: 'Weekly prize', name: 'Player', game: 'Game',
-      url: 'https://www.prizeleague.co.uk/?sc=CODE&ref=REF', best: '10.2s', attempts: [],
+      url: 'https://www.playdham.com/?sc=CODE&ref=REF', best: '10.2s', attempts: [],
     }, 'story');
     expect(paintedText.some((text) => /https?:\/\//i.test(text))).toBe(false);
     expect(paintedText).toContain('PLAYDHAM');

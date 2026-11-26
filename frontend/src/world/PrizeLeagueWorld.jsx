@@ -483,7 +483,7 @@ export default function PrizeLeagueWorld() {
   return (
     <div className="pl-world-page">
       <WorldAlertPopup />
-      {worldPaused && <div role="status" data-testid="free-world-paused-banner" style={{ position: 'fixed', left: '50%', transform: 'translateX(-50%)', top: 'calc(var(--pl-topbar-h, 113px) + 12px)', zIndex: 60, background: '#1f1147', color: '#FFD54A', border: '1px solid #FFD54A', borderRadius: 999, padding: '10px 18px', fontWeight: 800, fontSize: 14, maxWidth: '92vw', textAlign: 'center' }}>{worldPaused}</div>}
+      {worldPaused && <div role="status" data-testid="free-world-paused-banner" style={{ position: 'fixed', left: '50%', transform: 'translateX(-50%)', top: 'calc(var(--pl-topbar-h, 113px) + 12px)', zIndex: 60, background: '#174126', color: '#FFD54A', border: '1px solid #FFD54A', borderRadius: 999, padding: '10px 18px', fontWeight: 800, fontSize: 14, maxWidth: '92vw', textAlign: 'center' }}>{worldPaused}</div>}
 
       {!showWorldLeaderboard && (
 <WorldCanvas />
@@ -537,7 +537,7 @@ export default function PrizeLeagueWorld() {
           <b aria-hidden="true">&bull;</b>
 
           <span>
-            UP TO {'\u00A3'}257,500 IN PRIZES
+            UP TO {'\u20B9'}5,45,000 IN PRIZES
           </span>
           <b aria-hidden="true">&bull;</b>
 
@@ -557,7 +557,7 @@ export default function PrizeLeagueWorld() {
           <b aria-hidden="true">&bull;</b>
 
           <span>
-            UP TO {'\u00A3'}257,500 IN PRIZES
+            UP TO {'\u20B9'}5,45,000 IN PRIZES
           </span>
           <b aria-hidden="true">&bull;</b>
 

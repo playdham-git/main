@@ -33,7 +33,7 @@ export default function SignupChallengeGate() {
     return () => window.removeEventListener('pl-intl-tour-done', on);
   }, []);
   useReferralCapture();
-  const intl = user?.country_access?.country && user.country_access.country !== 'GB';
+  const intl = user?.country_access?.country && user.country_access.country !== 'IN';
   const tourPending = intl && (() => { try { return localStorage.getItem(`pl_intl_tour_done_${user.user_id}`) !== '1'; } catch { return false; } })();
   const ready = !!user && (!user.role || user.role === 'user') && !!user.terms_accepted_at && !!user.country_of_residence && !tourPending;
   const readyKey = ready ? `${user.user_id}:${user.phone_verified ? 1 : 0}` : '';

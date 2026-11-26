@@ -74,7 +74,7 @@ export default function SantaIntro({ name, onDone }) {
   const toggleMute = () => { const m = !muted; setMuted(m); setSantaMuted(m); if (!m) playSantaSong(); };
   return createPortal(
     <div className={`pl-santa-intro ${leaving ? 'is-leaving' : ''}`} data-testid="santa-intro">
-      <div className="pl-santa-intro-sky">{Array.from({ length: 16 }, (_, i) => <span key={i} className="pl-firework" style={{ left: `${(i * 23) % 92 + 4}%`, top: `${(i * 31) % 55 + 4}%`, animationDelay: `${(i * 0.6) % 6}s`, '--fw': ['#facc15', '#f472b6', '#38bdf8', '#a3e635', '#fb7185', '#c084fc'][i % 6] }} />)}
+      <div className="pl-santa-intro-sky">{Array.from({ length: 16 }, (_, i) => <span key={i} className="pl-firework" style={{ left: `${(i * 23) % 92 + 4}%`, top: `${(i * 31) % 55 + 4}%`, animationDelay: `${(i * 0.6) % 6}s`, '--fw': ['#facc15', '#f472b6', '#38bdf8', '#a3e635', '#fb7185', '#91efb4'][i % 6] }} />)}
         {Array.from({ length: 70 }, (_, i) => <span key={`s${i}`} className="pl-snow" style={{ left: `${(i * 37) % 100}%`, top: `${(i * 29) % 100}%`, animationDelay: `${-((i * 1.3) % 10)}s`, animationDuration: `${7 + (i % 6)}s`, width: 4 + (i % 4), height: 4 + (i % 4) }} />)}</div>
       <div className="pl-santa-intro-controls">
         <button type="button" onClick={toggleMute} aria-label={muted ? 'Unmute' : 'Mute'} data-testid="santa-intro-mute">{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>

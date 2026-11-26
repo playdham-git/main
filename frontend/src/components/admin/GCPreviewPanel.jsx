@@ -86,12 +86,12 @@ export const GCPreviewPanel = ({ gcNumber }) => {
     }
   };
   return (
-    <section className="rounded-lg border-2 border-dashed border-indigo-300 bg-indigo-50/40 p-4" data-testid="gc-preview-panel">
+    <section className="rounded-lg border-2 border-dashed border-emerald-300 bg-emerald-50/40 p-4" data-testid="gc-preview-panel">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 font-bold text-indigo-950"><FlaskConical className="h-4 w-4" /> Preview Mode · sandbox only</h2>
+        <h2 className="flex items-center gap-2 font-bold text-emerald-950"><FlaskConical className="h-4 w-4" /> Preview Mode · sandbox only</h2>
         <button type="button" className={btn} disabled={busy} onClick={() => { setRevealed({}); call(gcApi.previewReset(gcNumber)); }} data-testid="preview-reset-btn"><RotateCcw className="mr-1 inline h-3 w-3" />Reset preview from GC{gcNumber}</button>
       </div>
-      <p className="mt-1 text-xs text-indigo-900">Nothing here touches real competitions, schedules, leaderboards, wallets or prizes.</p>
+      <p className="mt-1 text-xs text-emerald-900">Nothing here touches real competitions, schedules, leaderboards, wallets or prizes.</p>
       {error && <p role="alert" className="mt-2 text-sm text-rose-700" data-testid="preview-error">{error}</p>}
       {!preview ? <p className="mt-3 text-sm text-slate-600">Reset preview to start a simulation.</p> : <div className="mt-3 space-y-3">
         <div className="flex flex-wrap items-end gap-2">

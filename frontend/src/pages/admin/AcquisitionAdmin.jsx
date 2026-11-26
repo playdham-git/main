@@ -33,7 +33,7 @@ function BarList({ title, icon: Icon, items, total, labelMap }) {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-5">
       <div className="flex items-center gap-2 mb-4">
-        <Icon className="w-4 h-4 text-indigo-600" />
+        <Icon className="w-4 h-4 text-emerald-600" />
         <h2 className="font-display font-bold text-base">{title}</h2>
       </div>
       {!items?.length ? (
@@ -53,7 +53,7 @@ function BarList({ title, icon: Icon, items, total, labelMap }) {
                 </div>
                 <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#8B5CFF] to-[#6C2BFF]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#36E677] to-[#1BD961]"
                     style={{ width: `${Math.max(4, (item.count / max) * 100)}%` }}
                   />
                 </div>
@@ -145,7 +145,7 @@ export default function AcquisitionAdmin({ period: sharedPeriod }) {
           {/* Daily trend */}
           <div className="bg-white rounded-2xl border border-slate-200 p-5">
             <div className="flex items-center gap-2 mb-4">
-              <TrendingUp className="w-4 h-4 text-indigo-600" />
+              <TrendingUp className="w-4 h-4 text-emerald-600" />
               <h2 className="font-display font-bold text-base">{['1y', 'all_time'].includes(period) ? 'Monthly visits' : ['1h', '6h', '24h'].includes(period) ? 'Visits by day (selected hours)' : 'Daily visits'}</h2>
             </div>
             {!data.trend?.length ? (
@@ -155,7 +155,7 @@ export default function AcquisitionAdmin({ period: sharedPeriod }) {
                 {data.trend.map((t) => (
                   <div key={t.day} className="flex flex-col items-center gap-1 min-w-[14px] flex-1" title={`${t.day}: ${t.visits} visits`}>
                     <div
-                      className="w-full rounded-t bg-gradient-to-t from-[#6C2BFF] to-[#8B5CFF]"
+                      className="w-full rounded-t bg-gradient-to-t from-[#1BD961] to-[#36E677]"
                       style={{ height: `${Math.max(3, (t.visits / trendMax) * 130)}px` }}
                     />
                     <span className="text-[9px] text-slate-400 rotate-0 whitespace-nowrap">
@@ -224,7 +224,7 @@ export default function AcquisitionAdmin({ period: sharedPeriod }) {
           {/* Recent visits */}
           <div className="bg-white rounded-2xl border border-slate-200 p-5">
             <div className="flex items-center gap-2 mb-4">
-              <MousePointerClick className="w-4 h-4 text-indigo-600" />
+              <MousePointerClick className="w-4 h-4 text-emerald-600" />
               <h2 className="font-display font-bold text-base">Recent visits</h2>
             </div>
             {!visits.length ? (
@@ -246,7 +246,7 @@ export default function AcquisitionAdmin({ period: sharedPeriod }) {
                     {visits.map((v) => (
                       <tr key={v.visit_id} className="border-t border-slate-100">
                         <td className="px-3 py-2 whitespace-nowrap">
-                          {v.created_at ? new Date(v.created_at).toLocaleString('en-GB') : '—'}
+                          {v.created_at ? new Date(v.created_at).toLocaleString('en-IN') : '—'}
                         </td>
                         <td className="px-3 py-2 font-semibold">{v.source || '—'}</td>
                         <td className="px-3 py-2">{CHANNEL_LABELS[v.channel] || v.channel}</td>
@@ -274,7 +274,7 @@ export default function AcquisitionAdmin({ period: sharedPeriod }) {
                 <table className="w-full text-xs">
                   <thead className="bg-slate-50 text-slate-500"><tr><th className="px-3 py-2 text-left">When</th><th className="px-3 py-2 text-left">Page</th><th className="px-3 py-2 text-left">Source</th><th className="px-3 py-2 text-left">Device</th><th className="px-3 py-2 text-left">Visitor state</th></tr></thead>
                   <tbody>{pageViews.map((view) => <tr key={view.view_id} className="border-t border-slate-100">
-                    <td className="px-3 py-2 whitespace-nowrap">{view.created_at ? new Date(view.created_at).toLocaleString('en-GB') : '—'}</td>
+                    <td className="px-3 py-2 whitespace-nowrap">{view.created_at ? new Date(view.created_at).toLocaleString('en-IN') : '—'}</td>
                     <td className="px-3 py-2 font-mono">{view.page_path}</td>
                     <td className="px-3 py-2">{view.source_key || 'unknown'}</td>
                     <td className="px-3 py-2">{view.device_type || 'unknown'}</td>

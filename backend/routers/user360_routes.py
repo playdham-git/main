@@ -1808,7 +1808,7 @@ def _send_sendgrid_campaign_email(
     message: str,
     unsubscribe_url: str,
     contest_sections: Optional[dict] = None,
-    support_email: str = 'support@prizeleague.co.uk',
+    support_email: str = 'support@playdham.com',
 ):
     """Submit to SendGrid; HTTP 202 means accepted, not delivered."""
     import json
@@ -1820,7 +1820,7 @@ def _send_sendgrid_campaign_email(
     sender = os.environ.get('SENDGRID_FROM_EMAIL') or os.environ.get('FROM_EMAIL')
     import re
     text_body = message + "\n\nUnsubscribe from marketing emails: " + unsubscribe_url
-    site_url = (os.environ.get('PUBLIC_SITE_URL') or 'https://prizeleague.co.uk').rstrip('/')
+    site_url = (os.environ.get('PUBLIC_SITE_URL') or 'https://playdham.com').rstrip('/')
     contests_html = ''
     for key, heading in (('latest', 'Latest contests'), ('closing_soon', 'Closing soon')):
         contests = (contest_sections or {}).get(key, [])
@@ -1836,7 +1836,7 @@ def _send_sendgrid_campaign_email(
             text_body += f'{contest_title}{closes}: {url}\n'
             contests_html += f'<div style="padding:7px 0;"><a href="{escape(url, quote=True)}" style="color:#4b27a5;">{escape(contest_title)}</a>{escape(closes)}</div>'
     if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', support_email):
-        support_email = 'support@prizeleague.co.uk'
+        support_email = 'support@playdham.com'
     links = (
         ('Instagram', 'https://www.instagram.com/prizeleague', 'https://img.icons8.com/color/48/instagram-new.png'),
         ('WhatsApp', 'https://chat.whatsapp.com/I6L15DZ3r9FD4NEaNPDesL', 'https://img.icons8.com/color/48/whatsapp.png'),
@@ -1921,7 +1921,7 @@ async def _send_campaign_email(campaign_id: str, title: str, message: str, sends
         return
 
     public_site_url = (
-        os.environ.get('PUBLIC_SITE_URL') or 'https://prizeleague.co.uk'
+        os.environ.get('PUBLIC_SITE_URL') or 'https://playdham.com'
     ).rstrip('/')
     contest_sections = None
     if include_contests:
@@ -1940,7 +1940,7 @@ async def _send_campaign_email(campaign_id: str, title: str, message: str, sends
             return
     company = await db.settings.find_one({'_id': 'company'}, {'email_support': 1}) or {}
     app_settings = await db.settings.find_one({'_id': 'app'}, {'support_email': 1}) or {}
-    support_email = str(company.get('email_support') or app_settings.get('support_email') or 'support@prizeleague.co.uk').strip()
+    support_email = str(company.get('email_support') or app_settings.get('support_email') or 'support@playdham.com').strip()
 
     for item in sends:
         delivery_id = item['delivery_id']

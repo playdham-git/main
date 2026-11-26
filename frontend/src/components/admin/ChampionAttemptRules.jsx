@@ -39,7 +39,7 @@ export default function ChampionAttemptRules() {
   const late = Number(r.from);
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5" data-testid="section-champion-attempt-rules">
-      <h2 className="font-extrabold text-lg text-slate-900 flex items-center gap-2 mb-1"><Coins className="w-5 h-5 text-[#6C2BFF]" /> Championship Attempt Rules</h2>
+      <h2 className="font-extrabold text-lg text-slate-900 flex items-center gap-2 mb-1"><Coins className="w-5 h-5 text-[#1BD961]" /> Championship Attempt Rules</h2>
       <p className="text-xs text-slate-500 mb-4">Applies to the Championship level in each player's personal progression only (not normal levels).</p>
       <div className="mb-4"><Num label="Paid rule starts at Championship" value={r.from} onChange={set('from')} min={2} testid="car-from-stage" /></div>
       <div className="grid gap-3 md:grid-cols-2">
@@ -47,7 +47,7 @@ export default function ChampionAttemptRules() {
         <Group title={`C${late} onwards`} free={r.lf} cost={r.lc} setFree={set('lf')} setCost={set('lc')} prefix="late" />
       </div>
       <div className="mt-4 flex items-center gap-3">
-        <Button className="bg-[#6C2BFF] hover:bg-[#5a22d6] text-white" disabled={saving} onClick={save} data-testid="car-save">{saving ? 'Saving…' : 'Save rules'}</Button>
+        <Button className="bg-[#1BD961] hover:bg-[#2c9f56] text-white" disabled={saving} onClick={save} data-testid="car-save">{saving ? 'Saving…' : 'Save rules'}</Button>
         {msg && <span className="text-xs text-slate-600" data-testid="car-msg">{msg}</span>}
       </div>
     </section>

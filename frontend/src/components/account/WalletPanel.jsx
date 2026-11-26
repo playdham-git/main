@@ -52,7 +52,7 @@ function TxReceipt({ tx, open, onClose, walletBefore }) {
  <DialogContent className="max-w-md" data-testid="tx-receipt">
  <DialogHeader>
  <DialogTitle className="flex items-center gap-2">
- <Receipt className="w-5 h-5 text-[#6C2BFF]" /> Transaction receipt
+ <Receipt className="w-5 h-5 text-[#1BD961]" /> Transaction receipt
  </DialogTitle>
  </DialogHeader>
  <div className="rounded-2xl border-2 border-dashed border-slate-200 p-5 bg-slate-50">
@@ -64,8 +64,8 @@ function TxReceipt({ tx, open, onClose, walletBefore }) {
  </div>
  <div className="space-y-2 text-sm">
  <Row label="Transaction ID" value={<span className="font-mono text-xs">{tx.tx_id}</span>} />
- <Row label="Date" value={dt.toLocaleDateString('en-GB')} />
- <Row label="Time" value={dt.toLocaleTimeString('en-GB')} />
+ <Row label="Date" value={dt.toLocaleDateString('en-IN')} />
+ <Row label="Time" value={dt.toLocaleTimeString('en-IN')} />
  <Row label="Description" value={TX_LABELS[tx.kind] || tx.kind} />
  {tx.note && <Row label="Note" value={<span className="text-slate-500 text-xs">{tx.note}</span>} />}
  {tx.ref_order_id && <Row label="Order" value={<span className="font-mono text-xs">{tx.ref_order_id}</span>} />}
@@ -238,7 +238,7 @@ export default function WalletPanel({ wallet, walletTxs, setWallet, setWalletTxs
  setBusy(true);
  try {
  const originUrl = window.location.origin;
- // Preset packages map 1:1 to Stripe lookup keys (1 token = £1).
+ // Preset packages map 1:1 to Stripe lookup keys (1 token = ₹1).
  const preset = { 5: 'wallet_topup_5', 10: 'wallet_topup_10', 20: 'wallet_topup_20', 50: 'wallet_topup_50', 100: 'wallet_topup_100' }[amount];
  let session;
  if (preset) {
@@ -273,7 +273,7 @@ export default function WalletPanel({ wallet, walletTxs, setWallet, setWalletTxs
   </div>
  )}
  {/* HERO BALANCE CARD */}
- <div className="bg-gradient-to-br from-[#3E0BAA] via-[#6C2BFF] to-[#8B5CFF] rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden" data-testid="wallet-hero">
+ <div className="bg-gradient-to-br from-[#177D3D] via-[#1BD961] to-[#36E677] rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden" data-testid="wallet-hero">
  <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-[#FFD54A]/20 blur-3xl" />
  <div className="relative flex items-start justify-between">
  <div>
@@ -313,7 +313,7 @@ export default function WalletPanel({ wallet, walletTxs, setWallet, setWalletTxs
 
  {/* TOPUP PANEL */}
  {showTopup && (
- <div ref={topupPanelRef} className="scroll-mt-24 bg-white rounded-2xl border-2 border-[#6C2BFF]/30 p-6 md:p-8 shadow-lg" data-testid="wallet-topup-panel">
+ <div ref={topupPanelRef} className="scroll-mt-24 bg-white rounded-2xl border-2 border-[#1BD961]/30 p-6 md:p-8 shadow-lg" data-testid="wallet-topup-panel">
  <div className="flex items-center justify-between mb-1">
  <h3 className="font-display font-extrabold text-2xl text-slate-900">Buy tokens</h3>
  <button className="text-slate-400 hover:text-slate-700" onClick={() => setShowTopup(false)} aria-label="Close"><X className="w-4 h-4" /></button>
@@ -350,7 +350,7 @@ export default function WalletPanel({ wallet, walletTxs, setWallet, setWalletTxs
  disabled={busy || !offer?.topup}
  onClick={() => topupPreset(n)}
  data-testid={`stripe-topup-${n}`}
- className={`group relative rounded-2xl border-2 p-4 text-center transition disabled:opacity-50 ${n === 20 ? 'border-[#FFD54A] bg-[#FFD54A]/5' : 'border-slate-200 hover:border-[#6C2BFF]'}`}
+ className={`group relative rounded-2xl border-2 p-4 text-center transition disabled:opacity-50 ${n === 20 ? 'border-[#FFD54A] bg-[#FFD54A]/5' : 'border-slate-200 hover:border-[#1BD961]'}`}
  >
  {n === 20 && <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-[#FFD54A] text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded-full">Popular</span>}
  <div className="font-display text-2xl md:text-3xl font-extrabold text-slate-900 flex items-center justify-center gap-1">
@@ -412,7 +412,7 @@ export default function WalletPanel({ wallet, walletTxs, setWallet, setWalletTxs
  key={f.id}
  onClick={() => setFilter(f.id)}
  data-testid={`filter-${f.id}`}
- className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${filter === f.id ? 'bg-[#6C2BFF] text-white border-[#6C2BFF]' : 'bg-white text-slate-600 border-slate-200 hover:border-[#6C2BFF]/40'}`}
+ className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${filter === f.id ? 'bg-[#1BD961] text-white border-[#1BD961]' : 'bg-white text-slate-600 border-slate-200 hover:border-[#1BD961]/40'}`}
  >{f.label}</button>
  ))}
  </div>
@@ -443,7 +443,7 @@ export default function WalletPanel({ wallet, walletTxs, setWallet, setWalletTxs
  </div>
  <div className="text-right">
  <div className={`font-bold text-sm ${tx.amount > 0 ? 'text-emerald-600' : 'text-rose-600'}`}>{tx.amount > 0 ? '+' : ''}{fmtTokens(tx.amount)}</div>
- <div className="text-xs text-slate-400">{new Date(tx.created_at).toLocaleDateString('en-GB')}</div>
+ <div className="text-xs text-slate-400">{new Date(tx.created_at).toLocaleDateString('en-IN')}</div>
  </div>
  </button>
  </li>

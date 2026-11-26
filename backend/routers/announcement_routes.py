@@ -208,7 +208,7 @@ async def _generated_announcements(db, now):
         prize = f"{amount:,.0f}" if amount.is_integer() else f"{amount:,.2f}"
         items.append({"id": source_id, "text": "{winner} won {prize}", "icon": "🏆", "kind": "winner",
                       "values": {"winner": winner.get("user_name") or "Player",
-                                 "prize": ("£" if winner.get("currency") == "GBP" else "") + prize}})
+                                 "prize": ("₹" if winner.get("currency") in ("INR", "GBP", None) else "") + prize}})
     promotion = await _promotion_winner(db, now)
     if promotion:
         items.append({**promotion, "kind": "promotion_winner"})

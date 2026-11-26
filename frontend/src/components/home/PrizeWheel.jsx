@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { Sparkles } from 'lucide-react';
 
 const PRIZES = [
-  { label: '£100',  color: '#f97316', text: '#fff' },
-  { label: '£250',  color: '#8b5cf6', text: '#fff' },
-  { label: '£500',  color: '#22d3ee', text: '#0f172a' },
-  { label: '£50',   color: '#ec4899', text: '#fff' },
+  { label: '₹100',  color: '#f97316', text: '#fff' },
+  { label: '₹250',  color: '#39dc75', text: '#fff' },
+  { label: '₹500',  color: '#22d3ee', text: '#0f172a' },
+  { label: '₹50',   color: '#ec4899', text: '#fff' },
   { label: 'Cash!', color: '#f59e0b', text: '#0f172a' },
-  { label: '£1000', color: '#10b981', text: '#fff' },
+  { label: '₹1000', color: '#10b981', text: '#fff' },
   { label: 'FREE',  color: '#ef4444', text: '#fff' },
-  { label: '£25',   color: '#3b82f6', text: '#fff' },
+  { label: '₹25',   color: '#3b82f6', text: '#fff' },
 ];
 
 // Utility: polar → cartesian for SVG arcs
@@ -61,7 +61,7 @@ export default function PrizeWheel() {
 
         {/* Wheel (SVG) */}
         <div
-          className="rounded-full shadow-2xl shadow-fuchsia-500/40 overflow-hidden bg-white p-2"
+          className="rounded-full shadow-2xl shadow-lime-500/40 overflow-hidden bg-white p-2"
           style={{
             transform: `rotate(${rotation}deg)`,
             transition: spinning ? 'transform 4s cubic-bezier(0.17, 0.67, 0.16, 0.99)' : 'none',
@@ -109,7 +109,7 @@ export default function PrizeWheel() {
         onClick={spin}
         disabled={spinning}
         data-testid="wheel-spin-btn"
-        className="mt-5 px-6 py-2.5 rounded-full bg-gradient-to-r from-orange-500 via-rose-500 to-fuchsia-500 hover:from-orange-600 hover:via-rose-600 hover:to-fuchsia-600 text-white font-bold shadow-xl shadow-fuchsia-500/40 disabled:opacity-70"
+        className="mt-5 px-6 py-2.5 rounded-full bg-gradient-to-r from-orange-500 via-rose-500 to-lime-500 hover:from-orange-600 hover:via-rose-600 hover:to-lime-600 text-white font-bold shadow-xl shadow-lime-500/40 disabled:opacity-70"
       >
         {spinning ? 'Spinning…' : (result ? 'Spin again' : 'Spin to reveal a prize')}
       </button>

@@ -9,7 +9,7 @@ import TokenAccountingPanel from './TokenAccountingPanel';
 import PeriodFilter, { periodLabel, usePeriod } from '../../components/admin/PeriodFilter';
 
 function Metric({ title, value, period, onClick }) {
-  return <button type="button" onClick={onClick} className="rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-indigo-300 hover:bg-indigo-50">
+  return <button type="button" onClick={onClick} className="rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-emerald-300 hover:bg-emerald-50">
     <div className="text-xs font-bold uppercase tracking-wide text-slate-500">{title}</div>
     <div className="mt-1 text-2xl font-black text-slate-950">{value}</div>
     <div className="mt-1 text-xs text-slate-400">{periodLabel(period)} · click for details</div>

@@ -66,7 +66,7 @@ export default function CompetitionsAdmin() {
   const sectionContests = contests.filter(c => competitionSectionOf(c) === activeSection);
   const filtered = sectionContests.filter(c => inTab(c, tab));
   const PHASE_LABEL = { awaiting_draw: 'Awaiting draw', completed: 'Completed' };
-  const colors = { live: 'bg-emerald-100 text-emerald-700', draft: 'bg-slate-200 text-slate-700', drawn: 'bg-amber-100 text-amber-700', awaiting_draw: 'bg-violet-100 text-violet-700', completed: 'bg-sky-100 text-sky-700', archived: 'bg-slate-100 text-slate-500' };
+  const colors = { live: 'bg-emerald-100 text-emerald-700', draft: 'bg-slate-200 text-slate-700', drawn: 'bg-amber-100 text-amber-700', awaiting_draw: 'bg-green-100 text-green-700', completed: 'bg-sky-100 text-sky-700', archived: 'bg-slate-100 text-slate-500' };
 
   return (
     <div className="space-y-4">
@@ -77,7 +77,7 @@ export default function CompetitionsAdmin() {
             {STATUS_TABS.map(t => {
               const count = sectionContests.filter(c => inTab(c, t.key)).length;
               return (
-                <button key={t.key} data-testid={`contests-tab-${t.key}`} onClick={() => setTab(t.key)} className={`px-2.5 md:px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium whitespace-nowrap ${tab === t.key ? 'bg-[#6C2BFF] text-white' : 'text-slate-600 hover:bg-slate-50'}`}>
+                <button key={t.key} data-testid={`contests-tab-${t.key}`} onClick={() => setTab(t.key)} className={`px-2.5 md:px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium whitespace-nowrap ${tab === t.key ? 'bg-[#1BD961] text-white' : 'text-slate-600 hover:bg-slate-50'}`}>
                   {t.label} <span className={`ml-1 text-[10px] md:text-xs ${tab === t.key ? 'text-white/80' : 'text-slate-400'}`}>({count})</span>
                 </button>
               );
@@ -136,7 +136,7 @@ export default function CompetitionsAdmin() {
                   <div className="flex items-center gap-2"><span data-testid={`contest-phase-${c.contest_id}`} className={`text-[10px] uppercase px-2 py-0.5 rounded-full ${colors[phaseOf(c)] || colors.draft}`}>{PHASE_LABEL[phaseOf(c)] || c.status}{c.winners_published ? ' · Winners published' : ''}</span><span className="text-xs font-bold text-slate-600">{COMPETITION_SECTIONS.find(section => section.key === activeSection)?.label}</span></div>
                   <div className="font-semibold text-slate-900 line-clamp-2 mt-1">{c.title}</div>
                   <div className="text-xs text-slate-500 mt-1">Prize {c.prize_type === 'other' ? `${c.other_prize_description} (est. ${gbp(c.other_prize_value)})` : `${Number(c.prize_amount || 0) > 0 ? gbp(c.prize_amount) : ''}${Number(c.prize_bonus_tokens || 0) > 0 ? `${Number(c.prize_amount || 0) > 0 ? ' + ' : ''}${Number(c.prize_bonus_tokens).toLocaleString()} Winning Bonus Tokens` : ''}`} • {c.tickets_sold || 0}/{c.tickets_total} • {gbp(c.price)}/entry</div>
-                  <div className="text-xs text-slate-400 mt-0.5">Ends {new Date(c.end_date).toLocaleDateString('en-GB')}</div>
+                  <div className="text-xs text-slate-400 mt-0.5">Ends {new Date(c.end_date).toLocaleDateString('en-IN')}</div>
                   {mobilePct !== null && (
                     <div className="text-[10px] text-slate-500 mt-1 flex items-center gap-1" data-testid={`mobile-share-${c.contest_id}`}>
                       <Smartphone className="w-3 h-3" /> Mobile {mobilePct}% of {totalV} clicks

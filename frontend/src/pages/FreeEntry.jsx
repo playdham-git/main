@@ -36,7 +36,7 @@ export default function FreeEntry() {
       <BackButton className="mb-6" />
 
       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold mb-3">
-        <ShieldCheck className="w-3.5 h-3.5" /> UK-COMPLIANT · FREE ENTRY ROUTE
+        <ShieldCheck className="w-3.5 h-3.5" /> INDIA-COMPLIANT · FREE ENTRY ROUTE
       </div>
       <h1 className="font-display text-4xl font-extrabold text-slate-900">Free Postal Entry</h1>
       <p className="text-slate-600 mt-3 leading-relaxed">

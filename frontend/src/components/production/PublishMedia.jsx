@@ -15,7 +15,7 @@ function PostForm({ c, run }) {
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [file, setFile] = useState(null);
-  const field = 'w-full rounded-lg border border-white/15 bg-[#0b0724] px-3 text-xs';
+  const field = 'w-full rounded-lg border border-white/15 bg-[#0a2112] px-3 text-xs';
   const submit = () => run((p) => (file ? paidWinnersAPI.upload(c.contest_id, 'post', file, '', p, { title, body }) : paidWinnersAPI.createPost(c.contest_id, { title, body })), 'Post added to the gallery.')
     .then(() => { setTitle(''); setBody(''); setFile(null); });
   return (
@@ -26,7 +26,7 @@ function PostForm({ c, run }) {
       <div className="flex flex-wrap items-center gap-2">
         {file ? <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-xs" data-testid={`publish-post-file-${c.contest_id}`}>{file.name}<button type="button" onClick={() => setFile(null)} aria-label="Remove photo"><X className="h-3 w-3" /></button></span>
           : <UploadButton label="Add photo (optional)" accept="image/*" icon={ImagePlus} testid={`publish-post-photo-${c.contest_id}`} onFile={setFile} />}
-        <button type="button" disabled={!title.trim()} onClick={submit} className="rounded-full bg-amber-400 px-4 py-1.5 text-xs font-black text-[#1a1033] disabled:opacity-40" data-testid={`publish-post-submit-${c.contest_id}`}>Publish post</button>
+        <button type="button" disabled={!title.trim()} onClick={submit} className="rounded-full bg-amber-400 px-4 py-1.5 text-xs font-black text-[#142f1e] disabled:opacity-40" data-testid={`publish-post-submit-${c.contest_id}`}>Publish post</button>
       </div>
     </div>
   );
@@ -65,7 +65,7 @@ export function GalleryMedia({ c, run }) {
   return (
     <div className="space-y-3" data-testid={`publish-gallery-${c.contest_id}`}>
       <div className="flex flex-wrap items-center gap-2">
-        <input value={caption} onChange={(e) => setCaption(e.target.value)} maxLength={140} placeholder="Caption (optional)" className="h-8 flex-1 rounded-lg border border-white/15 bg-[#0b0724] px-3 text-xs" data-testid={`publish-caption-${c.contest_id}`} />
+        <input value={caption} onChange={(e) => setCaption(e.target.value)} maxLength={140} placeholder="Caption (optional)" className="h-8 flex-1 rounded-lg border border-white/15 bg-[#0a2112] px-3 text-xs" data-testid={`publish-caption-${c.contest_id}`} />
         <UploadButton label="Add image / video" accept="image/*,video/*" icon={Film} testid={`publish-media-upload-${c.contest_id}`} onFile={(f) => run((p) => paidWinnersAPI.upload(c.contest_id, 'gallery', f, caption, p), 'Media added to the gallery.').then(() => setCaption(''))} />
       </div>
       <PostForm c={c} run={run} />

@@ -76,7 +76,7 @@ function PolicyTable({ data, reload }) {
         <Button variant="outline" onClick={() => setSel(new Set())} data-testid="country-select-none">Clear selection</Button>
         <Button variant="outline" onClick={() => bulk(true)} data-testid="country-enable-all">Enable all{sel.size ? ` (${sel.size})` : ''}</Button>
         <Button variant="outline" onClick={() => bulk(false)} data-testid="country-disable-all">Disable all{sel.size ? ` (${sel.size})` : ''}</Button>
-        <Button onClick={save} disabled={!Object.keys(draft).length} className="bg-[#6C2BFF] text-white" data-testid="country-save">Save changes ({Object.keys(draft).length})</Button>
+        <Button onClick={save} disabled={!Object.keys(draft).length} className="bg-[#1BD961] text-white" data-testid="country-save">Save changes ({Object.keys(draft).length})</Button>
       </div>
       <div className="max-h-[620px] overflow-auto rounded-xl border border-slate-200" data-testid="country-table">
         <table className="w-full text-xs">
@@ -87,7 +87,7 @@ function PolicyTable({ data, reload }) {
           <tbody>{rows.map((c) => (
             <tr key={c.code} className={`border-t ${draft[c.code] ? 'bg-amber-50' : ''}`} data-testid={`country-row-${c.code}`}>
               <td className="p-2"><input type="checkbox" checked={sel.has(c.code)} onChange={() => pick(c.code)} data-testid={`country-check-${c.code}`} /></td>
-              <td className="whitespace-nowrap p-2 font-semibold">{c.name} <span className="text-slate-400">{c.code}</span>{c.custom && <span className="ml-1 rounded bg-violet-100 px-1 text-[10px] text-violet-700">custom</span>}</td>
+              <td className="whitespace-nowrap p-2 font-semibold">{c.name} <span className="text-slate-400">{c.code}</span>{c.custom && <span className="ml-1 rounded bg-green-100 px-1 text-[10px] text-green-700">custom</span>}</td>
               <td className="p-2">{c.users}</td>
               {data.permissions.map((p) => <td key={p.key} className="p-2 text-center">
                 <Switch checked={!!val(c, p.key)} onCheckedChange={() => toggle(c, p.key)} data-testid={`perm-${c.code}-${p.key}`} />
@@ -110,12 +110,12 @@ function DefaultPolicy({ data, reload }) {
   };
   return (
     <div className="space-y-3" data-testid="country-default-policy">
-      <p className="text-sm text-slate-600">Applies to every country except the United Kingdom and countries with their own settings. Prize features still need a verified resident aged 18+.</p>
+      <p className="text-sm text-slate-600">Applies to every country except India and countries with their own settings. Prize features still need a verified resident aged 18+.</p>
       <div className="grid gap-2 sm:grid-cols-2">{data.permissions.map((p) => (
         <label key={p.key} className="flex items-center justify-between rounded-lg border border-slate-200 p-3 text-sm">
           {p.label}<Switch checked={!!v(p.key)} onCheckedChange={(x) => setDraft((d) => ({ ...d, [p.key]: x }))} data-testid={`default-${p.key}`} />
         </label>))}</div>
-      <Button onClick={save} disabled={!Object.keys(draft).length} className="bg-[#6C2BFF] text-white" data-testid="default-save">Save default policy</Button>
+      <Button onClick={save} disabled={!Object.keys(draft).length} className="bg-[#1BD961] text-white" data-testid="default-save">Save default policy</Button>
       {confirmNode}
     </div>
   );
@@ -180,7 +180,7 @@ export default function CountryManagementAdmin() {
   return (
     <div className="space-y-5" data-testid="country-management-page">
       <div>
-        <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900"><Globe2 className="h-6 w-6 text-[#6C2BFF]" /> Country Management</h1>
+        <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900"><Globe2 className="h-6 w-6 text-[#1BD961]" /> Country Management</h1>
         <p className="text-sm text-slate-500">Control what each country can do. Changes apply within seconds, no redeploy. Admin settings never override age, verified residency, KYC or payment-provider rules.</p>
         <p className="mt-1 rounded-lg bg-sky-50 p-2 text-xs text-sky-900" data-testid="country-staff-exempt-note">Admin and staff accounts are not affected by these rules. To test a country&apos;s restrictions, use a normal player account from that country.</p>
         {data && <p className="mt-1 text-xs text-slate-500" data-testid="users-without-country">{data.users_without_country} users have no country recorded (prize features locked until they confirm).</p>}

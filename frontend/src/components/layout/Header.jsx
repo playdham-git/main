@@ -118,7 +118,7 @@ const minimalWorldHeader =
      className="border-b border-white/10"
      style={{
       background:
-       'linear-gradient(180deg, #0B0D1F 0%, #161433 100%)',
+       'linear-gradient(180deg, #071A10 0%, #0D2A1A 100%)',
      }}
     >
      <div className="max-w-7xl mx-auto flex items-center justify-between px-3 sm:px-4 lg:px-8 h-14 sm:h-16 md:h-[70px] gap-3">
@@ -156,7 +156,7 @@ const minimalWorldHeader =
 
          <Link
           to="/world"
-          className="inline-flex items-center justify-center rounded-full border border-[#8B5CFF]/50 bg-[#8B5CFF]/10 px-3 sm:px-4 py-2 text-white text-[11px] sm:text-sm font-extrabold tracking-wide hover:bg-[#8B5CFF]/20 transition"
+          className="inline-flex items-center justify-center rounded-full border border-[#36E677]/50 bg-[#36E677]/10 px-3 sm:px-4 py-2 text-white text-[11px] sm:text-sm font-extrabold tracking-wide hover:bg-[#36E677]/20 transition"
           data-testid="login-header-free-world"
          >
           FREE WORLD
@@ -221,7 +221,7 @@ const minimalWorldHeader =
  }
  data-testid="site-header"
 >
- <div style={{ background: 'linear-gradient(180deg, #0B0D1F 0%, #161433 100%)' }} className="border-b border-white/5">
+ <div style={{ background: 'linear-gradient(180deg, #071A10 0%, #0D2A1A 100%)' }} className="border-b border-white/5">
  <div className="max-w-7xl mx-auto flex items-center justify-between px-3 sm:px-4 lg:px-8 h-14 sm:h-16 md:h-[70px] gap-2">
  <Link to="/" className="shrink-0 flex items-center" data-testid="header-logo">
  {/* Mobile (below 640px): show full wordmark; ≥sm/≥lg keep existing sizes exactly */}
@@ -326,7 +326,7 @@ const minimalWorldHeader =
  <div
  data-testid="profile-dropdown"
  className="absolute right-0 mt-2 w-64 rounded-2xl overflow-hidden shadow-2xl border border-white/10"
- style={{ background: '#161433' }}
+ style={{ background: '#0D2A1A' }}
  >
  <div className="px-4 py-3 border-b border-white/10">
  <div className="text-white font-bold text-sm truncate">{user.name || user.email} <VerifiedReviewerBadge show={user.verified_reviewer} testid="dropdown-verified-badge" /></div>
@@ -363,7 +363,7 @@ const minimalWorldHeader =
    <Link
      to="/my-account/wallet"
      data-testid="free-world-token-balance"
-     className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD54A]/60 bg-gradient-to-b from-[#1a1140] to-[#0a0b1a] px-2.5 py-1.5 text-[#FFDD42] shadow-[0_0_12px_rgba(255,202,31,0.25)] hover:border-[#FFE680] hover:shadow-[0_0_18px_rgba(255,202,31,0.4)] transition whitespace-nowrap"
+     className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD54A]/60 bg-gradient-to-b from-[#163b24] to-[#0a0b1a] px-2.5 py-1.5 text-[#FFDD42] shadow-[0_0_12px_rgba(255,202,31,0.25)] hover:border-[#FFE680] hover:shadow-[0_0_18px_rgba(255,202,31,0.4)] transition whitespace-nowrap"
      title="Your token balance"
    >
      <TokenIcon className="h-3.5 w-3.5" />
@@ -426,7 +426,7 @@ const minimalWorldHeader =
            <div
              className="absolute right-0 mt-2 w-48 rounded-xl overflow-hidden shadow-2xl border border-white/10 z-[9999]"
              style={{
-               background: '#161433',
+               background: '#0D2A1A',
              }}
              data-testid="free-world-profile-menu"
            >
@@ -492,7 +492,7 @@ const minimalWorldHeader =
  {open && (
  <div className="fixed inset-0 z-50 lg:hidden" data-testid="mobile-menu">
  <div className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
- <aside className="absolute top-0 right-0 h-full w-[85%] max-w-sm p-6 flex flex-col" style={{ background: '#0B0D1F' }}>
+ <aside className="absolute top-0 right-0 h-full w-[85%] max-w-sm p-6 flex flex-col" style={{ background: '#071A10' }}>
  <div className="flex items-center justify-between mb-6">
  <PrizeLeagueLogo size={52} />
  <button onClick={() => setOpen(false)} className="p-2 text-white" aria-label="Close">

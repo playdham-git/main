@@ -40,7 +40,7 @@ export default function OtpSettingsAdmin() {
   if (denied) return <p className="text-sm font-semibold text-red-600" data-testid="country-access-denied">Super Admin only.</p>;
   return (
     <div className="space-y-5" data-testid="otp-settings-page">
-      <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900"><MessageSquare className="h-6 w-6 text-[#6C2BFF]" /> OTP &amp; SMS Costs</h1>
+      <h1 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900"><MessageSquare className="h-6 w-6 text-[#1BD961]" /> OTP &amp; SMS Costs</h1>
       <p className="text-sm text-slate-500">SMS codes are only sent to countries with Phone OTP on. Resend cooldown {otp?.rules?.resend_cooldown_seconds ?? 30}s, max {otp?.rules?.max_sends_per_15_min ?? 5} codes per 15 minutes per number. Changing a rule never removes verification from existing accounts.</p>
       {otp && <div className="grid gap-3 lg:grid-cols-2"><TwilioCosts title="This month" usage={otp.twilio_this_month} /><TwilioCosts title="Last month" usage={otp.twilio_last_month} /></div>}
       {otp && <p className="text-xs text-slate-500">{otp.note}</p>}
@@ -48,7 +48,7 @@ export default function OtpSettingsAdmin() {
         {otp.alerts.slice(0, 10).map((a, i) => <p key={i}>{new Date(a.at).toLocaleString()} · {a.country} · {a.kind === 'limit_reached' ? 'Daily SMS limit reached' : 'Alert threshold reached'} ({a.count}/{a.limit || '∞'})</p>)}</div>}
       <div className="flex flex-wrap gap-2">
         <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search country" className="max-w-xs" data-testid="otp-search" />
-        <Button onClick={save} disabled={!Object.keys(draft).length} className="bg-[#6C2BFF] text-white" data-testid="otp-save">Save ({Object.keys(draft).length})</Button>
+        <Button onClick={save} disabled={!Object.keys(draft).length} className="bg-[#1BD961] text-white" data-testid="otp-save">Save ({Object.keys(draft).length})</Button>
       </div>
       {policies && <div className="max-h-[560px] overflow-auto rounded-xl border border-slate-200" data-testid="otp-table">
         <table className="w-full text-sm"><thead className="sticky top-0 bg-slate-50 text-left"><tr><th className="p-2">Country</th><th className="p-2">Email OTP</th><th className="p-2">Phone OTP (SMS)</th>

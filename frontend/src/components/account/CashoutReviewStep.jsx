@@ -9,7 +9,7 @@ function ReviewLinks({ config, platform, setPlatform }) {
     <div className="grid grid-cols-2 gap-2">
       {links.map(([k, label, url]) => (
         <a key={k} href={url} target="_blank" rel="noreferrer" onClick={() => setPlatform(k)} data-testid={`cashout-review-link-${k}`}
-          className={`flex items-center justify-center gap-1.5 rounded-xl border py-2.5 text-xs font-bold ${platform === k ? 'border-[#6C2BFF] bg-violet-50 text-[#6C2BFF]' : 'border-slate-200 hover:bg-slate-50'}`}>
+          className={`flex items-center justify-center gap-1.5 rounded-xl border py-2.5 text-xs font-bold ${platform === k ? 'border-[#1BD961] bg-green-50 text-[#1BD961]' : 'border-slate-200 hover:bg-slate-50'}`}>
           {label}<ExternalLink className="h-3.5 w-3.5" />
         </a>
       ))}
@@ -47,11 +47,11 @@ export function CashoutReviewStep({ config, onDone, onSkip, onBack, onSupport })
       <div className="flex gap-2">
         <Button variant="outline" className="h-11 rounded-2xl" onClick={onBack}>Back</Button>
         {canSkip && <Button variant="outline" className="flex-1 h-11 rounded-2xl" onClick={onSkip} data-testid="cashout-review-skip">Skip review</Button>}
-        <Button className="flex-1 h-11 rounded-2xl bg-[#6C2BFF] text-white font-bold" disabled={!file || busy} onClick={submit} data-testid="cashout-review-submit">{busy ? 'Uploading…' : 'Submit & withdraw'}</Button>
+        <Button className="flex-1 h-11 rounded-2xl bg-[#1BD961] text-white font-bold" disabled={!file || busy} onClick={submit} data-testid="cashout-review-submit">{busy ? 'Uploading…' : 'Submit & withdraw'}</Button>
       </div>
       {config.latest_review_status === 'pending' && !config.has_approved_review && <p className="text-[11px] text-amber-700" data-testid="cashout-review-pending-note">Your earlier screenshot is waiting for approval. Once approved, you'll be able to skip this step.</p>}
       {config.review_mode === 'mandatory' && !canSkip && (
-        <p className="text-[11px] text-slate-500" data-testid="cashout-review-support-note">Prefer not to leave a review? <button type="button" className="font-semibold text-[#6C2BFF] underline" onClick={onSupport} data-testid="cashout-review-contact-support">Contact Support</button> and we'll let you withdraw without one. Your funds are never held back for not reviewing.</p>
+        <p className="text-[11px] text-slate-500" data-testid="cashout-review-support-note">Prefer not to leave a review? <button type="button" className="font-semibold text-[#1BD961] underline" onClick={onSupport} data-testid="cashout-review-contact-support">Contact Support</button> and we'll let you withdraw without one. Your funds are never held back for not reviewing.</p>
       )}
     </div>
   );

@@ -38,7 +38,7 @@ export default function LegalDocPage() {
               <h2 className="font-display font-extrabold text-xl mb-1">Not published yet</h2>
               <p className="text-slate-500 text-sm">
                 This policy has not been published. Please check back soon or contact
-                <a className="text-indigo-600 ml-1" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a>.
+                <a className="text-emerald-600 ml-1" href={`mailto:${COMPANY.emails.support}`}>{COMPANY.emails.support}</a>.
               </p>
             </div>
           )}
@@ -48,7 +48,7 @@ export default function LegalDocPage() {
           {state === 'ok' && doc && (
             <>
               <div className="flex items-start gap-3 mb-2">
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-700 text-white flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-blue-700 text-white flex items-center justify-center shrink-0">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -59,7 +59,7 @@ export default function LegalDocPage() {
                     <span className="inline-flex items-center gap-1"><Hash className="w-3 h-3" /> v{doc.version}</span>
                     <span className="inline-flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
-                      Effective {doc.effective_date ? new Date(doc.effective_date).toLocaleDateString('en-GB') : '—'}
+                      Effective {doc.effective_date ? new Date(doc.effective_date).toLocaleDateString('en-IN') : '—'}
                     </span>
                     <span className="inline-flex items-center gap-1"><UserIcon className="w-3 h-3" /> {doc.owner}</span>
                   </div>
@@ -92,7 +92,7 @@ export default function LegalDocPage() {
                   to={`/legal/${o.slug}`}
                   className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-sm ${
                     o.slug === slug
-                      ? 'bg-indigo-100 text-indigo-800 font-semibold'
+                      ? 'bg-emerald-100 text-emerald-800 font-semibold'
                       : 'text-slate-700 hover:bg-white'
                   }`}
                 >

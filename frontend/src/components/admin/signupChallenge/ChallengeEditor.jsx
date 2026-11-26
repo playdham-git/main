@@ -14,10 +14,10 @@ const toIso = (v) => (v ? new Date(v).toISOString() : null);
 
 export const BLANK = {
   title: 'WELCOME CHALLENGE', description: 'Tap 1 to 20 as fast as you can. The fastest verified time wins.', prize_type: 'cash', prize_amount_gbp: 50,
-  prize_label: '£50 GIVEAWAY', prize_description: '', game_id: 'number_sequence', game_config: { target: 20 }, attempts_allowed: 3, time_limit_s: 60,
+  prize_label: '₹50 GIVEAWAY', prize_description: '', game_id: 'number_sequence', game_config: { target: 20 }, attempts_allowed: 3, time_limit_s: 60,
   demo_enabled: true, demo_time_limit_s: 30, demo_max_runs: 3, how_to_play: [], start_at: null, end_at: null, eligible_signups_from: null,
-  uk_only: true, winner_count: 1, prize_distribution: [{ rank: 1, prize: '£50' }], ranking_method: 'fastest_time', tie_break: 'earliest_finish',
-  whatsapp_url: 'https://chat.whatsapp.com/I6L15DZ3r9FD4NEaNPDesL', instagram_url: 'https://www.instagram.com/prizeleague', share_url: 'https://www.prizeleague.co.uk',
+  uk_only: true, winner_count: 1, prize_distribution: [{ rank: 1, prize: '₹50' }], ranking_method: 'fastest_time', tie_break: 'earliest_finish',
+  whatsapp_url: 'https://chat.whatsapp.com/I6L15DZ3r9FD4NEaNPDesL', instagram_url: 'https://www.instagram.com/prizeleague', share_url: 'https://www.playdham.com',
   background_url: '', scorecard_bg_url: '', rules_text: '', legal_reviewed: false,
 };
 
@@ -76,7 +76,7 @@ export default function ChallengeEditor({ initial, games, onSaved, onPreview }) 
             <option value="cash">Cash</option><option value="gift">Gift / physical prize</option><option value="voucher">Voucher</option><option value="other">Other</option>
           </select>
         </Field>
-        <Field label="Prize value (£, optional)"><Input type="number" min="0" value={f.prize_amount_gbp ?? ''} onChange={(e) => set('prize_amount_gbp', e.target.value)} data-testid="sc-admin-prize-amount" /></Field>
+        <Field label="Prize value (₹, optional)"><Input type="number" min="0" value={f.prize_amount_gbp ?? ''} onChange={(e) => set('prize_amount_gbp', e.target.value)} data-testid="sc-admin-prize-amount" /></Field>
         <Field label="Prize details (e.g. gift name)"><Input value={f.prize_description} onChange={(e) => set('prize_description', e.target.value)} data-testid="sc-admin-prize-description" /></Field>
         <Field label="Description"><Input value={f.description} onChange={(e) => set('description', e.target.value)} data-testid="sc-admin-description" /></Field>
       </section>
@@ -105,7 +105,7 @@ export default function ChallengeEditor({ initial, games, onSaved, onPreview }) 
         <Field label="Starts"><Input type="datetime-local" value={toLocal(f.start_at)} onChange={(e) => set('start_at', toIso(e.target.value))} data-testid="sc-admin-start" /></Field>
         <Field label="Closes (required to publish)"><Input type="datetime-local" value={toLocal(f.end_at)} onChange={(e) => set('end_at', toIso(e.target.value))} data-testid="sc-admin-end" /></Field>
         <Field label="Eligible signups from" hint="Blank = accounts created after publishing."><Input type="datetime-local" value={toLocal(f.eligible_signups_from)} onChange={(e) => set('eligible_signups_from', toIso(e.target.value))} data-testid="sc-admin-eligible-from" /></Field>
-        <div className="flex items-center gap-3"><Switch checked={f.uk_only} onCheckedChange={(v) => set('uk_only', v)} data-testid="sc-admin-uk-only" /><Label>Real attempts: UK + verified +44 mobile only</Label></div>
+        <div className="flex items-center gap-3"><Switch checked={f.uk_only} onCheckedChange={(v) => set('uk_only', v)} data-testid="sc-admin-uk-only" /><Label>Real attempts: India + verified +91 mobile only</Label></div>
       </section>
 
       <section className="grid gap-4 rounded-xl border p-4 md:grid-cols-3">
@@ -130,7 +130,7 @@ export default function ChallengeEditor({ initial, games, onSaved, onPreview }) 
       <section className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
         <Field label="Published giveaway rules (eligibility, closing date, prize terms, winner selection)"><Textarea rows={5} value={f.rules_text} onChange={(e) => set('rules_text', e.target.value)} data-testid="sc-admin-rules" /></Field>
         <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1" checked={f.legal_reviewed} onChange={(e) => set('legal_reviewed', e.target.checked)} data-testid="sc-admin-legal-reviewed" />
-          The rules and UK promotional/legal classification have been reviewed. Publishing is blocked until this is ticked.</label>
+          The rules and Indian promotional/legal classification have been reviewed. Publishing is blocked until this is ticked.</label>
       </section>
 
       <div className="flex flex-wrap gap-2">

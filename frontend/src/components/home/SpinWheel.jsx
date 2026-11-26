@@ -2,7 +2,7 @@ import { Button } from '../ui/button';
 import { useState } from 'react';
 import { useToast } from '../../hooks/use-toast';
 
-const SEGMENTS = ['#14B8A6', '#F97316', '#FBBF24', '#A855F7', '#EF4444', '#3B82F6', '#22C55E', '#EC4899'];
+const SEGMENTS = ['#14B8A6', '#F97316', '#FBBF24', '#34DD72', '#EF4444', '#3B82F6', '#22C55E', '#EC4899'];
 
 export default function SpinWheel() {
   const { toast } = useToast();

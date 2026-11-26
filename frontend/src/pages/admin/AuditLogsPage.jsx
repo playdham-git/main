@@ -6,7 +6,7 @@ import { Button } from '../../components/ui/button';
 
 const SOURCE_TONE = {
   winner_selection: 'bg-amber-100 text-amber-800',
-  support_case:     'bg-[#6C2BFF]/10 text-[#6C2BFF]',
+  support_case:     'bg-[#1BD961]/10 text-[#1BD961]',
 };
 
 function fmt(v) {
@@ -71,7 +71,7 @@ export default function AuditLogsPage() {
             <tbody>
               {filtered.map((l, idx) => (
                 <tr key={`${l.source}-${l.at}-${idx}`} className="border-t border-white/10">
-                  <td className="p-3 text-white/70 text-xs whitespace-nowrap">{l.at ? new Date(l.at).toLocaleString('en-GB') : '—'}</td>
+                  <td className="p-3 text-white/70 text-xs whitespace-nowrap">{l.at ? new Date(l.at).toLocaleString('en-IN') : '—'}</td>
                   <td className="p-3"><span className={`text-[10px] px-2 py-1 rounded-full ${SOURCE_TONE[l.source] || 'bg-slate-100 text-slate-700'}`}>{(l.source || 'system').replace('_', ' ')}</span></td>
                   <td className="p-3 font-semibold">{l.action}</td>
                   <td className="p-3 text-white/70">{l.admin_email || l.admin_id || '—'}</td>

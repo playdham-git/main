@@ -156,7 +156,7 @@ export default function ForgotPassword() {
                     key={name}
                     className={`h-1.5 flex-1 rounded-full ${
                       index <= currentIndex
-                        ? 'bg-[#6C2BFF]'
+                        ? 'bg-[#1BD961]'
                         : 'bg-slate-200'
                     }`}
                   />
@@ -167,8 +167,8 @@ export default function ForgotPassword() {
 
           {step === 'phone' && (
             <form onSubmit={sendCode} className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#6C2BFF]/10 flex items-center justify-center">
-                <Phone className="w-6 h-6 text-[#6C2BFF]" />
+              <div className="w-12 h-12 rounded-2xl bg-[#1BD961]/10 flex items-center justify-center">
+                <Phone className="w-6 h-6 text-[#1BD961]" />
               </div>
 
               <div>
@@ -176,7 +176,7 @@ export default function ForgotPassword() {
                   Forgot password?
                 </h1>
                 <p className="text-sm text-slate-500 mt-2">
-                  Enter the email address or verified UK mobile number on your
+                  Enter the email address or verified Indian mobile number on your
                   Playdham account. We'll send you a reset code.
                 </p>
               </div>
@@ -224,8 +224,8 @@ export default function ForgotPassword() {
                 Change number
               </button>
 
-              <div className="w-12 h-12 rounded-2xl bg-[#6C2BFF]/10 flex items-center justify-center">
-                <ShieldCheck className="w-6 h-6 text-[#6C2BFF]" />
+              <div className="w-12 h-12 rounded-2xl bg-[#1BD961]/10 flex items-center justify-center">
+                <ShieldCheck className="w-6 h-6 text-[#1BD961]" />
               </div>
 
               <div>
@@ -266,7 +266,7 @@ export default function ForgotPassword() {
                 type="button"
                 onClick={sendCode}
                 disabled={busy || cooldown > 0}
-                className="block mx-auto text-sm font-semibold text-[#6C2BFF] disabled:text-slate-400"
+                className="block mx-auto text-sm font-semibold text-[#1BD961] disabled:text-slate-400"
                 data-testid="forgot-password-resend"
               >
                 {cooldown > 0
@@ -288,7 +288,7 @@ export default function ForgotPassword() {
               </button>
 
               <div className="w-12 h-12 rounded-2xl bg-[#FFD54A]/20 flex items-center justify-center">
-                <KeyRound className="w-6 h-6 text-[#6C2BFF]" />
+                <KeyRound className="w-6 h-6 text-[#1BD961]" />
               </div>
 
               <div>

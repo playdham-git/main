@@ -10,12 +10,12 @@ import { downloadBlob } from '../../components/drawstudio/studio/useRecorder';
 import { HallPublishButton } from '../../components/drawstudio/HallPublishButton';
 
 const errText = (e) => { const d = e?.response?.data?.detail; return typeof d === 'string' ? d : Array.isArray(d) ? d.map((x) => x.msg).join('; ') : 'Request failed'; };
-const money = (v) => `£${Number(v || 0).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const money = (v) => `₹${Number(v || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const pill = 'inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-black transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-40';
-const card = 'rounded-2xl border border-white/10 bg-gradient-to-b from-[#15103f] to-[#0b0724] p-5';
+const card = 'rounded-2xl border border-white/10 bg-gradient-to-b from-[#153a23] to-[#0a2112] p-5';
 
 function Stat({ icon: Icon, label, value, id }) {
-  return <div className="rounded-xl border border-white/10 bg-[#0b0724] p-3"><div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-indigo-200/60"><Icon className="h-3.5 w-3.5 text-amber-300" />{label}</div><div className="mt-1 text-lg font-black text-white" data-testid={id}>{value}</div></div>;
+  return <div className="rounded-xl border border-white/10 bg-[#0a2112] p-3"><div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-200/60"><Icon className="h-3.5 w-3.5 text-amber-300" />{label}</div><div className="mt-1 text-lg font-black text-white" data-testid={id}>{value}</div></div>;
 }
 
 export default function DrawStudio() {
@@ -81,7 +81,7 @@ export default function DrawStudio() {
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-4xl font-black tracking-tight sm:text-5xl">Draw Studio</h1>
-          <p className="mt-2 max-w-xl text-sm text-indigo-200/70">Create, preview and run broadcast-quality ticket draws for Paid World contests. The server picks every official winner; the show only reveals it.</p>
+          <p className="mt-2 max-w-xl text-sm text-emerald-200/70">Create, preview and run broadcast-quality ticket draws for Paid World contests. The server picks every official winner; the show only reveals it.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {awaiting.length > 0 && <button type="button" onClick={() => setContestId(awaiting[0].contest_id)} className="rounded-full border border-rose-400/60 bg-rose-500/15 px-4 py-1.5 text-xs font-black tracking-widest text-rose-200 transition-colors hover:bg-rose-500/25" data-testid="draw-queue-badge">{awaiting.length} ENDED · AWAITING DRAW</button>}
@@ -96,7 +96,7 @@ export default function DrawStudio() {
           <section className={card}>
             <h2 className="text-lg font-black">1. Select Contest</h2>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <select className="h-11 min-w-0 flex-1 rounded-xl border border-white/15 bg-[#0b0724] px-3 text-sm" value={contestId} onChange={(e) => setContestId(e.target.value)} data-testid="draw-contest-select">
+              <select className="h-11 min-w-0 flex-1 rounded-xl border border-white/15 bg-[#0a2112] px-3 text-sm" value={contestId} onChange={(e) => setContestId(e.target.value)} data-testid="draw-contest-select">
                 <option value="">Select a Paid World or Promotion contest</option>
                 {[['paid_world', 'Paid World contests'], ['promotion', 'Promotion prize draws']].map(([k, label]) => (
                   <optgroup key={k} label={label}>{contests.filter((c) => (c.kind || 'paid_world') === k).map((c) => <option key={c.contest_id} value={c.contest_id}>{c.awaiting_draw ? '[ENDED · AWAITING DRAW] ' : c.drawn ? '[COMPLETED] ' : ''}{c.title} · {c.eligible_tickets} tickets</option>)}</optgroup>
@@ -105,7 +105,7 @@ export default function DrawStudio() {
               {pool && <span className="rounded-lg border border-emerald-400/40 px-3 py-1 text-xs font-bold capitalize text-emerald-300" data-testid="draw-contest-status">{pool.contest.status}</span>}
             </div>
             {pool && <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4" data-testid="draw-pool-summary">
-              <Stat icon={Ticket} label="Eligible tickets" value={pool.count.toLocaleString('en-GB')} id="draw-pool-count" />
+              <Stat icon={Ticket} label="Eligible tickets" value={pool.count.toLocaleString('en-IN')} id="draw-pool-count" />
               <Stat icon={Trophy} label="Published prize" value={money(published)} id="draw-published-prize" />
               <Stat icon={ShieldCheck} label="Pool hash" value={`${(plan?.pool_hash_sha256 || pool.pool_hash).slice(0, 10)}…`} id="draw-pool-hash" />
               <Stat icon={Lock} label="Draw status" value={plan ? plan.status.replace('_', ' ') : 'not saved'} id="draw-plan-status" />
@@ -114,23 +114,23 @@ export default function DrawStudio() {
 
           {pool && <section className={card}>
             <h2 className="text-lg font-black">2. Configure Draw Rounds</h2>
-            <p className="mb-3 mt-1 text-xs text-indigo-200/60">Every round uses this contest's ticket pool. Durations are in seconds. Use the "Earlier winners" switch on each round to let winners from earlier rounds enter and win again.</p>
+            <p className="mb-3 mt-1 text-xs text-emerald-200/60">Every round uses this contest's ticket pool. Durations are in seconds. Use the "Earlier winners" switch on each round to let winners from earlier rounds enter and win again.</p>
             <RoundsEditor rounds={rounds} setRounds={setRounds} locked={locked} results={results} />
             <TotalsRow rounds={rounds} budget={budget} published={published} />
             {budget > published && <p className="mt-2 text-sm font-bold text-rose-300" data-testid="draw-budget-error">Total prizes exceed the contest's published prize of {money(published)}.</p>}
             {pool.contest?.status === 'live' && !locked && <p className="mt-3 rounded-xl border border-sky-400/40 bg-sky-400/10 p-3 text-sm text-sky-100" data-testid="draw-sales-open-notice">Ticket sales are still open. Close the contest before locking the official draw so every ticket is included.</p>}
-            {!pool.official_draws_enabled && <p className="mt-3 rounded-xl border border-amber-400/40 bg-amber-400/10 p-3 text-sm text-amber-100" data-testid="draw-legal-notice">Official draws are switched off until the Random Draw engine is enabled in Company Settings after UK legal review. Preview works now.</p>}
+            {!pool.official_draws_enabled && <p className="mt-3 rounded-xl border border-amber-400/40 bg-amber-400/10 p-3 text-sm text-amber-100" data-testid="draw-legal-notice">Official draws are switched off until the Random Draw engine is enabled in Company Settings after Indian legal review. Preview works now.</p>}
             <div className="mt-5 flex flex-wrap gap-3">
-              {!locked && <button type="button" className={`${pill} bg-white text-[#0b0724]`} disabled={busy || budget > published} onClick={save} data-testid="draw-save"><Save className="h-4 w-4" />Save settings</button>}
+              {!locked && <button type="button" className={`${pill} bg-white text-[#0a2112]`} disabled={busy || budget > published} onClick={save} data-testid="draw-save"><Save className="h-4 w-4" />Save settings</button>}
               {plan?.status === 'draft' && <button type="button" className={`${pill} border border-amber-300/60 text-amber-200`} disabled={busy} onClick={lock} data-testid="draw-lock"><Lock className="h-4 w-4" />Approve &amp; lock</button>}
               <button type="button" className={`${pill} bg-[#3b6bff] text-white`} disabled={!tickets.length || budget > published} onClick={() => setShow({ mode: 'preview' })} data-testid="draw-preview"><PlayCircle className="h-4 w-4" />Preview Full Draw</button>
               <button type="button" className={`${pill} border border-white/20 text-white`} onClick={testSounds} data-testid="draw-test-sounds"><Volume2 className="h-4 w-4" />Test Sounds</button>
-              {locked && <button type="button" className={`${pill} bg-gradient-to-r from-amber-300 to-amber-500 text-[#1a1033] shadow-[0_0_30px_rgba(255,213,74,0.35)]`} disabled={busy || !pool.official_draws_enabled} onClick={official} data-testid="draw-official-start"><Sparkles className="h-4 w-4" />{finished ? 'Open finale' : results.length ? 'Continue Official Draw' : 'Start Official Draw'}</button>}
+              {locked && <button type="button" className={`${pill} bg-gradient-to-r from-amber-300 to-amber-500 text-[#142f1e] shadow-[0_0_30px_rgba(255,213,74,0.35)]`} disabled={busy || !pool.official_draws_enabled} onClick={official} data-testid="draw-official-start"><Sparkles className="h-4 w-4" />{finished ? 'Open finale' : results.length ? 'Continue Official Draw' : 'Start Official Draw'}</button>}
               {locked && !plan?.hall_published && <button type="button" className={`${pill} border border-rose-400/60 text-rose-200`} disabled={busy} onClick={voidDraw} data-testid="draw-void"><RotateCcw className="h-4 w-4" />Void &amp; redraw</button>}
               <HallPublishButton key={`${plan?.plan_id}-${plan?.announcement_id}-${plan?.hall_published}`} plan={plan} className={`${pill} border border-emerald-300/60 text-emerald-200`} onDone={({ promotion }) => { setNotice(promotion ? 'Winners announced.' : 'Published to the Hall of Winners.'); refreshPlan(plan.plan_id).catch((e) => setError(errText(e))); }} onError={setError} />
             </div>
           </section>}
-          {pool && pool.contest?.kind !== 'promotion' && <section className={card} data-testid="draw-hall-gallery"><h2 className="text-lg font-black">Hall of Winners gallery</h2><p className="mt-1 text-xs text-indigo-200/60">Upload videos, photos and posts, or remove them, for this contest's public gallery.</p><PaidWinnersPublishing key={`${contestId}-${plan?.status}`} contestId={contestId} /></section>}
+          {pool && pool.contest?.kind !== 'promotion' && <section className={card} data-testid="draw-hall-gallery"><h2 className="text-lg font-black">Hall of Winners gallery</h2><p className="mt-1 text-xs text-emerald-200/60">Upload videos, photos and posts, or remove them, for this contest's public gallery.</p><PaidWinnersPublishing key={`${contestId}-${plan?.status}`} contestId={contestId} /></section>}
           <ResultsPanel results={results} rounds={rounds} busy={busy} onReport={report} onReplay={(i) => setShow({ mode: 'replay', round: i })} />
         </div>
         {pool && <aside className="space-y-6"><FlowPanel rounds={rounds} /></aside>}

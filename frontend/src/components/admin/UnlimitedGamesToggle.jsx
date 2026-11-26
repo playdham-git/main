@@ -14,7 +14,7 @@ export default function UnlimitedGamesToggle() {
   };
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5" data-testid="section-unlimited-games">
-      <h2 className="font-extrabold text-lg text-slate-900 flex items-center gap-2 mb-1"><Gift className="w-5 h-5 text-[#6C2BFF]" /> Unlimited Games button</h2>
+      <h2 className="font-extrabold text-lg text-slate-900 flex items-center gap-2 mb-1"><Gift className="w-5 h-5 text-[#1BD961]" /> Unlimited Games button</h2>
       <p className="text-xs text-slate-500 mb-4">Show or hide the Unlimited Games button on the Free World map.</p>
       {enabled !== null && (
         <div className="flex flex-wrap items-center gap-3">

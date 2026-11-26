@@ -14,7 +14,7 @@
   box-sizing: border-box;
   overflow: auto;
   background:
-    radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.16), transparent 38%),
+    radial-gradient(circle at 50% 0%, rgba(42, 199, 100, 0.16), transparent 38%),
     rgba(2, 6, 23, 0.94);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -116,10 +116,10 @@
   justify-content: center;
   gap: 6px;
   padding: 0 10px;
-  border: 1px solid #ddd6fe;
+  border: 1px solid #dafae6;
   border-radius: 999px;
   background: #f5f3ff;
-  color: #6d28d9;
+  color: #30a35a;
   font-size: 13px;
   font-weight: 850;
 }
@@ -147,13 +147,13 @@
   justify-content: center;
   margin: 2px auto 14px;
   border-radius: 18px;
-  background: linear-gradient(145deg, #f5f3ff, #ede9fe);
-  color: #7c3aed;
+  background: linear-gradient(145deg, #f5f3ff, #ebfcf1);
+  color: #2ac764;
 }
 
 .pl-free-game-v2 .pl-free-kicker {
   margin: 0 0 6px;
-  color: #7c3aed;
+  color: #2ac764;
   font-size: 11px;
   font-weight: 900;
   line-height: 1.2;
@@ -219,8 +219,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 9px;
-  background: #ede9fe;
-  color: #6d28d9;
+  background: #ebfcf1;
+  color: #30a35a;
   font-size: 12px;
   font-weight: 900;
 }
@@ -255,7 +255,7 @@
 
 .pl-free-game-v2 .pl-free-info-row svg {
   grid-row: 1 / 3;
-  color: #7c3aed;
+  color: #2ac764;
 }
 
 .pl-free-game-v2 .pl-free-info-row span {
@@ -308,10 +308,10 @@
 }
 
 .pl-free-game-v2 .pl-free-primary-button {
-  border: 1px solid #6d28d9;
-  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  border: 1px solid #30a35a;
+  background: linear-gradient(135deg, #2ac764, #30a35a);
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(109, 40, 217, 0.2);
+  box-shadow: 0 8px 20px rgba(48, 163, 90, 0.2);
 }
 
 .pl-free-game-v2 .pl-free-secondary-button,
@@ -358,13 +358,13 @@
   justify-content: space-between;
   margin: 0 0 12px;
   padding: 9px 13px;
-  border: 1px solid #ddd6fe;
+  border: 1px solid #dafae6;
   border-radius: 13px;
   background: #f5f3ff;
 }
 
 .pl-free-game-v2 .pl-free-official-bar div {
-  color: #6d28d9;
+  color: #30a35a;
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 0.1em;
@@ -413,8 +413,8 @@
   min-width: 74px;
   padding: 9px;
   border-radius: 11px;
-  background: #ede9fe;
-  color: #6d28d9;
+  background: #ebfcf1;
+  color: #30a35a;
   font-size: 12px;
   font-weight: 900;
   text-align: center;
@@ -481,7 +481,7 @@
 
 .pl-free-game-v2 .pl-free-countdown h1 {
   margin: 8px 0;
-  color: #6d28d9;
+  color: #30a35a;
   font-size: clamp(76px, 22vw, 118px);
   font-weight: 950;
   line-height: 0.95;
@@ -507,7 +507,7 @@
 
 .pl-free-game-v2 .pl-free-encore-icon {
   margin: 0 auto 12px;
-  color: #7c3aed;
+  color: #2ac764;
 }
 
 .pl-free-game-v2 .pl-free-result-score {
@@ -802,7 +802,7 @@
 
 .pl-world-level-kicker {
   margin-top: 2px !important;
-  color: #7c3aed !important;
+  color: #2ac764 !important;
   font-family: inherit !important;
   font-size: 10px !important;
   font-weight: 900 !important;
@@ -887,10 +887,10 @@
 .pl-world-level-rule {
   margin: 8px 0 14px !important;
   padding: 10px 11px !important;
-  border: 1px solid #ddd6fe !important;
+  border: 1px solid #dafae6 !important;
   border-radius: 12px !important;
   background: #f5f3ff !important;
-  color: #5b21b6 !important;
+  color: #28884b !important;
   font-family: inherit !important;
   font-size: 10px !important;
   line-height: 1.45 !important;
@@ -899,11 +899,11 @@
 .pl-world-level-play {
   width: 100% !important;
   min-height: 48px !important;
-  border: 1px solid #6d28d9 !important;
+  border: 1px solid #30a35a !important;
   border-radius: 13px !important;
-  background: linear-gradient(135deg,#7c3aed,#6d28d9) !important;
+  background: linear-gradient(135deg,#2ac764,#30a35a) !important;
   color: #ffffff !important;
-  box-shadow: 0 9px 22px rgba(109,40,217,0.22) !important;
+  box-shadow: 0 9px 22px rgba(48,163,90,0.22) !important;
   font-family: inherit !important;
   font-size: 13px !important;
   font-weight: 900 !important;
@@ -937,10 +937,10 @@
   justify-content: center;
   gap: 5px;
   padding: 0 10px;
-  border: 1px solid #ddd6fe;
+  border: 1px solid #dafae6;
   border-radius: 999px;
   background: #f5f3ff;
-  color: #6d28d9;
+  color: #30a35a;
   font-variant-numeric: tabular-nums;
 }
 

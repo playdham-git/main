@@ -42,7 +42,7 @@ export default function WalletAdmin() {
     setBusy(true);
     try {
       await adminWalletAPI.adjust(openUser.user_id, Number(adjustAmount), adjustNote);
-      toast({ title: 'Wallet adjusted', description: `${adjustAmount > 0 ? '+' : ''}£${adjustAmount} to ${openUser.email}` });
+      toast({ title: 'Wallet adjusted', description: `${adjustAmount > 0 ? '+' : ''}₹${adjustAmount} to ${openUser.email}` });
       load();
       const r = await adminWalletAPI.userTransactions(openUser.user_id);
       setTxs(r?.transactions || []);
@@ -68,10 +68,10 @@ export default function WalletAdmin() {
       {/* Totals */}
       <div className="grid md:grid-cols-4 gap-4">
         {[
-          { label: 'Total on platform', value: totals ? gbp(totals.total_balance) : '£0.00', color: 'from-[#8B5CFF] to-[#6C2BFF]', Icon: Coins },
-          { label: 'Lifetime top-ups', value: totals ? gbp(totals.total_lifetime_topup) : '£0.00', color: 'from-orange-500 to-rose-500', Icon: TrendingUp },
-          { label: 'Lifetime spend', value: totals ? gbp(totals.total_lifetime_spend) : '£0.00', color: 'from-fuchsia-500 to-pink-500', Icon: TrendingDown },
-          { label: 'Wallets', value: totals?.wallet_count || 0, color: 'from-indigo-500 to-purple-600', Icon: Wallet },
+          { label: 'Total on platform', value: totals ? gbp(totals.total_balance) : '₹0.00', color: 'from-[#36E677] to-[#1BD961]', Icon: Coins },
+          { label: 'Lifetime top-ups', value: totals ? gbp(totals.total_lifetime_topup) : '₹0.00', color: 'from-orange-500 to-rose-500', Icon: TrendingUp },
+          { label: 'Lifetime spend', value: totals ? gbp(totals.total_lifetime_spend) : '₹0.00', color: 'from-lime-500 to-pink-500', Icon: TrendingDown },
+          { label: 'Wallets', value: totals?.wallet_count || 0, color: 'from-emerald-500 to-green-600', Icon: Wallet },
         ].map(s => (
           <div key={s.label} className={`rounded-2xl p-5 bg-gradient-to-br ${s.color} text-white shadow-lg`}>
             <s.Icon className="w-6 h-6 opacity-80" />

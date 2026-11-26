@@ -7,7 +7,7 @@ const flag = (c) => (c ? String.fromCodePoint(...[...c].map((x) => 127397 + x.ch
 // Mobile input locked to the country of residence's dialling code; emits a full +E.164 number.
 export default function DialPhoneInput({ country, value, onChange, testId, autoFocus }) {
   const countries = useCountries();
-  const dial = countries.find((c) => c.code === country)?.dial || (country === 'GB' ? '44' : '');
+  const dial = countries.find((c) => c.code === country)?.dial || (country === 'IN' ? '91' : '');
   const [raw, setRaw] = useState(() => (value && dial && value.startsWith(`+${dial}`) ? value.slice(dial.length + 1) : ''));
   useEffect(() => { if (!value) setRaw(''); }, [value]);
   useEffect(() => { setRaw(''); }, [country]);
@@ -22,7 +22,7 @@ export default function DialPhoneInput({ country, value, onChange, testId, autoF
         {flag(country)} +{dial || '…'}
       </span>
       <Input data-testid={testId} type="tel" inputMode="tel" value={raw} onChange={(e) => change(e.target.value)}
-        placeholder={country === 'GB' ? '7700 900123' : 'Mobile number'} autoFocus={autoFocus} />
+        placeholder={country === 'IN' ? '98765 43210' : 'Mobile number'} autoFocus={autoFocus} />
     </div>
   );
 }

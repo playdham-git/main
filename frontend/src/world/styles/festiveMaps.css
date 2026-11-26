@@ -160,7 +160,7 @@
 .pl-santa.pl-dance-disco .pl-santa-body { animation: pl-santa-hop .45s ease-in-out infinite; }
 .pl-santa.pl-dance-disco .pl-santa-arm-r { animation: pl-d-point .9s steps(1) infinite; }
 .pl-santa.pl-dance-disco .pl-santa-arm-l { animation: pl-d-point-l .9s steps(1) infinite; }
-.pl-santa.pl-dance-disco .pl-santa-svg { filter: drop-shadow(0 0 16px #f0abfc) drop-shadow(0 0 30px #67e8f9); }
+.pl-santa.pl-dance-disco .pl-santa-svg { filter: drop-shadow(0 0 16px #b4f3cb) drop-shadow(0 0 30px #67e8f9); }
 @keyframes pl-d-point { 0% { transform: rotate(-150deg); } 50% { transform: rotate(-20deg); } }
 @keyframes pl-d-point-l { 0% { transform: rotate(20deg); } 50% { transform: rotate(150deg); } }
 

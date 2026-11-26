@@ -20,7 +20,7 @@ function Row({ r, onAdjust, onEdit, onHistory }) {
       <td className="p-3"><div className="flex justify-end gap-1">
         {r.pending_editable && <button type="button" onClick={() => onEdit(r)} className="rounded-full bg-slate-100 p-2 hover:bg-slate-200" aria-label="Edit pending reward" data-testid={`wa-edit-${r.record_id}`}><Pencil className="h-3.5 w-3.5" /></button>}
         {r.adjustments.length > 0 && <button type="button" onClick={() => onHistory(r)} className="rounded-full bg-slate-100 p-2 hover:bg-slate-200" aria-label="Adjustment history" data-testid={`wa-history-${r.record_id}`}><History className="h-3.5 w-3.5" /></button>}
-        <button type="button" onClick={() => onAdjust(r)} className="inline-flex items-center gap-1 rounded-full bg-[#6C2BFF] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#4A15D9]" data-testid={`wa-adjust-${r.record_id}`}><Wallet className="h-3.5 w-3.5" />Credit / Debit</button>
+        <button type="button" onClick={() => onAdjust(r)} className="inline-flex items-center gap-1 rounded-full bg-[#1BD961] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#23A051]" data-testid={`wa-adjust-${r.record_id}`}><Wallet className="h-3.5 w-3.5" />Credit / Debit</button>
       </div></td>
     </tr>
   );
@@ -31,7 +31,7 @@ function HistoryList({ r, onClose }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={onClose} data-testid="wa-history-panel">
       <div className="max-h-[80vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5" onClick={(e) => e.stopPropagation()}>
         <h3 className="font-bold">Wallet adjustments · {r.full_name || r.username}</h3>
-        {r.adjustments.map((a) => <div key={a.tx_id} className="mt-2 rounded-lg bg-slate-50 p-2 text-xs"><b className={a.action === 'debit' ? 'text-rose-600' : 'text-emerald-700'}>{a.action} {a.amount.toFixed(2)} {WALLETS[a.wallet]}</b> · {new Date(a.at).toLocaleString('en-GB')} · {a.admin_email}<br /><i>“{a.reason}”</i></div>)}
+        {r.adjustments.map((a) => <div key={a.tx_id} className="mt-2 rounded-lg bg-slate-50 p-2 text-xs"><b className={a.action === 'debit' ? 'text-rose-600' : 'text-emerald-700'}>{a.action} {a.amount.toFixed(2)} {WALLETS[a.wallet]}</b> · {new Date(a.at).toLocaleString('en-IN')} · {a.admin_email}<br /><i>“{a.reason}”</i></div>)}
         <button type="button" onClick={onClose} className="mt-4 text-sm font-semibold text-slate-600">Close</button>
       </div>
     </div>
@@ -50,7 +50,7 @@ export function WinnersAllWorlds() {
     <section className="rounded-2xl border border-slate-100 bg-white" data-testid="winners-all-worlds">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4">
         <h2 className="font-display text-2xl font-extrabold">Winners Management</h2>
-        <div className="flex gap-1 overflow-x-auto rounded-xl bg-slate-50 p-1">{TABS.map(([k, l]) => <button key={k} type="button" onClick={() => setWorld(k)} className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold ${world === k ? 'bg-[#6C2BFF] text-white' : 'text-slate-600 hover:bg-white'}`} data-testid={`wa-tab-${k}`}>{l}</button>)}</div>
+        <div className="flex gap-1 overflow-x-auto rounded-xl bg-slate-50 p-1">{TABS.map(([k, l]) => <button key={k} type="button" onClick={() => setWorld(k)} className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold ${world === k ? 'bg-[#1BD961] text-white' : 'text-slate-600 hover:bg-white'}`} data-testid={`wa-tab-${k}`}>{l}</button>)}</div>
       </div>
       {msg[0] && <p className="m-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-700" role="alert" data-testid="wa-error">{msg[0]}</p>}
       {msg[1] && <p className="m-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-700" role="status" data-testid="wa-notice">{msg[1]}</p>}

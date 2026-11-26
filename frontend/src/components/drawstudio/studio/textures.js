@@ -39,15 +39,15 @@ export function makeAtlas(numbers) {
     const y = Math.floor(i / COLS) * CELL_H;
     const grad = g.createLinearGradient(x, y, x + CELL_W, y + CELL_H);
     grad.addColorStop(0, '#ffffff');
-    grad.addColorStop(1, '#e9e4f5');
+    grad.addColorStop(1, '#e6f3eb');
     g.fillStyle = grad;
     g.fillRect(x + 2, y + 2, CELL_W - 4, CELL_H - 4);
-    g.strokeStyle = 'rgba(40,20,90,0.55)';
+    g.strokeStyle = 'rgba(28,82,48,0.55)';
     g.setLineDash([5, 4]);
     g.lineWidth = 2;
     g.strokeRect(x + 7, y + 7, CELL_W - 14, CELL_H - 14);
     g.setLineDash([]);
-    g.fillStyle = '#1d1450';
+    g.fillStyle = '#1b492c';
     g.font = '700 34px PLNum, Impact, sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
@@ -78,7 +78,7 @@ export function makeWinnerTicket(number, roundIndex) {
   g.setLineDash([22, 14]);
   g.strokeRect(46, 46, 932, 420);
   g.setLineDash([]);
-  g.fillStyle = 'rgba(30,10,60,0.9)';
+  g.fillStyle = 'rgba(16,54,30,0.9)';
   g.font = '900 54px PLTitle, Georgia, serif';
   g.textAlign = 'center';
   g.fillText('PLAYDHAM', 512, 130);
@@ -100,7 +100,7 @@ export function makeCard(roundIndex) {
   const g = c.getContext('2d');
   const grad = g.createLinearGradient(0, 0, 0, 640);
   grad.addColorStop(0, t.c);
-  grad.addColorStop(0.45, '#140b38');
+  grad.addColorStop(0.45, '#10331d');
   grad.addColorStop(1, '#07041a');
   g.fillStyle = grad;
   g.beginPath();
@@ -128,8 +128,8 @@ export function makePanel(color = '#ffcf3a') {
   c.height = 512;
   const g = c.getContext('2d');
   const grad = g.createLinearGradient(0, 0, 0, 512);
-  grad.addColorStop(0, 'rgba(32,18,92,0.92)');
-  grad.addColorStop(1, 'rgba(8,5,30,0.95)');
+  grad.addColorStop(0, 'rgba(26,84,47,0.92)');
+  grad.addColorStop(1, 'rgba(8,27,15,0.95)');
   g.fillStyle = grad;
   g.beginPath();
   g.roundRect(6, 6, 1012, 500, 40);
@@ -151,16 +151,16 @@ export function makeSlide(item, image) {
   c.height = 800;
   const g = c.getContext('2d');
   const bg = g.createLinearGradient(0, 0, 1792, 800);
-  bg.addColorStop(0, '#1a0b4d');
-  bg.addColorStop(1, '#3a0f6b');
+  bg.addColorStop(0, '#124625');
+  bg.addColorStop(1, '#196133');
   g.fillStyle = bg;
   g.fillRect(0, 0, 1792, 800);
   if (image) {
     const s = Math.max(1000 / image.width, 800 / image.height);
     g.drawImage(image, 1792 - image.width * s, (800 - image.height * s) / 2, image.width * s, image.height * s);
     const fade = g.createLinearGradient(700, 0, 1200, 0);
-    fade.addColorStop(0, '#1a0b4d');
-    fade.addColorStop(1, 'rgba(26,11,77,0)');
+    fade.addColorStop(0, '#124625');
+    fade.addColorStop(1, 'rgba(18,70,37,0)');
     g.fillStyle = fade;
     g.fillRect(700, 0, 520, 800);
   }
@@ -179,7 +179,7 @@ export function makeSlide(item, image) {
   g.fillStyle = '#ffffff';
   (item.title || '').slice(0, 64).match(/.{1,30}(\s|$)/g)?.slice(0, 2).forEach((line, i) => g.fillText(line.trim(), 110, 480 + i * 66));
   g.font = '600 36px PLBold, sans-serif';
-  g.fillStyle = '#c9b8ff';
+  g.fillStyle = '#c0f7d4';
   g.fillText((item.subtitle || '').slice(0, 60), 110, 650);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;

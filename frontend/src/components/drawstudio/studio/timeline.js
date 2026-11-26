@@ -23,7 +23,7 @@ export const STAGE_CAPTION = {
 };
 
 export const REWARD_LABEL = { winnings: 'Winnings Tokens', bonus: 'Bonus Tokens' };
-export const gbp = (v) => `£${Number(v || 0).toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+export const gbp = (v) => `₹${Number(v || 0).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 
 export function eligibleFor(roundIndex, rounds, outcomes, tickets) {
   if (rounds[roundIndex]?.allow_previous_winners) return tickets;

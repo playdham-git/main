@@ -130,7 +130,7 @@ async def _default_legacy_user_country(db, user: dict) -> None:
             {'country_of_residence': ''},
         ]},
         {'$set': {
-            'country_of_residence': 'GB',
+            'country_of_residence': 'IN',
             'country_set_at': datetime.now(timezone.utc),
             'country_set_source': 'legacy_uk_default',
         }},
@@ -181,7 +181,7 @@ async def register(inp: RegisterInput, request: Request):
     if country and country not in COUNTRIES:
         raise HTTPException(status_code=422, detail='Please choose a valid country of residence.')
     # Legacy clients that send no country keep the original UK rules (email + phone OTP).
-    policy = await get_policy(db, country or 'GB')
+    policy = await get_policy(db, country or 'IN')
     if not policy['allow_registration']:
         raise HTTPException(status_code=403, detail='Registration is not currently available in your country.')
     need_email_otp = bool(policy['require_email_otp'])
@@ -785,7 +785,7 @@ async def finalize_google_signup(inp: GoogleFinalizeInput, request: Request):
     country = user.get('country_of_residence') or (inp.country_of_residence or '').upper() or None
     if country and country not in COUNTRIES:
         raise HTTPException(status_code=422, detail='Please choose a valid country of residence.')
-    policy = await get_policy(db, country or 'GB')
+    policy = await get_policy(db, country or 'IN')
     if is_new_google_signup and not policy['allow_registration']:
         raise HTTPException(status_code=403, detail='Registration is not currently available in your country.')
     need_phone_otp = bool(policy['require_phone_otp']) if is_new_google_signup else user.get('phone_otp_required') is not False

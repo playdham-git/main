@@ -569,7 +569,7 @@ async def announce_round(plan_id: str, round_index: int, request: Request):
     names = ", ".join(f"#{w['ticket_number']} {w['display_name']}" for w in result["winners"])
     reward_text = (cfg.get("other_prize_description") if cfg.get("reward_type") == "other"
                    else f"{cfg['prize_amount']:g} bonus tokens" if cfg.get("reward_type") == "bonus"
-                   else f"£{cfg['prize_amount']:.2f}")
+                   else f"₹{cfg['prize_amount']:.2f}")
     text = cfg.get("announcement_text") or f"{cfg['name']} winner{'s' if len(result['winners']) > 1 else ''}: {{winners}} — {reward_text}"
     text = text.replace("{winners}", names)
     from routers.announcement_routes import AnnouncementIn, create_announcement

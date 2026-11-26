@@ -178,7 +178,7 @@ export default function TokenAccountingPanel({ compact = false, onOpenDetails, i
             <div>Expired {number(values.expired_tracked)}</div><div>Remaining {number(values.outstanding_tracked)}</div>
           </div>)}
         </div>}
-        {accounting?.accounting && <p className="text-xs text-slate-500">Cash received: {accounting.accounting.stripe_cash_received_gbp == null ? 'unavailable' : `£${number(accounting.accounting.stripe_cash_received_gbp)}`} · refunds: {accounting.accounting.stripe_refunds_gbp == null ? 'unavailable' : `£${number(accounting.accounting.stripe_refunds_gbp)}`} · recognized revenue, fees and net: unavailable without an accounting ledger.</p>}
+        {accounting?.accounting && <p className="text-xs text-slate-500">Cash received: {accounting.accounting.stripe_cash_received_gbp == null ? 'unavailable' : `₹${number(accounting.accounting.stripe_cash_received_gbp)}`} · refunds: {accounting.accounting.stripe_refunds_gbp == null ? 'unavailable' : `₹${number(accounting.accounting.stripe_refunds_gbp)}`} · recognized revenue, fees and net: unavailable without an accounting ledger.</p>}
       </>}
     </section>
   );

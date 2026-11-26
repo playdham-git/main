@@ -5,7 +5,7 @@ import { freeGamesAdminAPI } from '../../lib/api';
 const Stat = ({ icon: Icon, label, value, testId }) => (
   <div className="rounded-2xl border border-slate-200 bg-white p-4" data-testid={testId}>
     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500"><Icon className="h-4 w-4" />{label}</div>
-    <div className="mt-1 text-2xl font-black text-slate-900">{Number(value || 0).toLocaleString('en-GB')}</div>
+    <div className="mt-1 text-2xl font-black text-slate-900">{Number(value || 0).toLocaleString('en-IN')}</div>
   </div>
 );
 
@@ -16,7 +16,7 @@ function Bars({ series }) {
       <div className="flex h-32 items-end gap-1 border-b border-l border-slate-200 pl-1" data-testid="free-games-daily-chart">
         {series.map((s) => (
           <div key={s.date} className="relative h-full max-w-12 flex-1" title={`${s.date}: ${s.starts} starts, ${s.passes} passes`}>
-            <div className="absolute bottom-0 left-0 w-1/2 rounded-t bg-indigo-500/80" style={{ height: `${(s.starts / max) * 100}%` }} />
+            <div className="absolute bottom-0 left-0 w-1/2 rounded-t bg-emerald-500/80" style={{ height: `${(s.starts / max) * 100}%` }} />
             <div className="absolute bottom-0 right-0 w-1/2 rounded-t bg-emerald-500" style={{ height: `${(s.passes / max) * 100}%` }} />
           </div>
         ))}
@@ -43,7 +43,7 @@ export function FreeGamesStats({ names }) {
         <Stat icon={Eye} label="Ad views" value={t.ad_impressions} testId="fg-stat-ad-views" />
         <Stat icon={MousePointerClick} label="Ad clicks" value={t.ad_clicks} testId="fg-stat-ad-clicks" />
       </div>
-      {data.series.length > 0 && <div className="rounded-2xl border border-slate-200 bg-white p-4"><div className="mb-2 text-sm font-black text-slate-800">Daily plays <span className="ml-2 text-xs font-bold text-indigo-500">starts</span> <span className="text-xs font-bold text-emerald-600">passes</span></div><Bars series={data.series} /></div>}
+      {data.series.length > 0 && <div className="rounded-2xl border border-slate-200 bg-white p-4"><div className="mb-2 text-sm font-black text-slate-800">Daily plays <span className="ml-2 text-xs font-bold text-emerald-500">starts</span> <span className="text-xs font-bold text-emerald-600">passes</span></div><Bars series={data.series} /></div>}
       <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
         <table className="w-full min-w-[640px] text-sm" data-testid="free-games-table">
           <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500"><tr>{['Game', 'Starts', 'Passed', 'Failed', 'Pass rate', 'Players', 'Best level', 'Avg level'].map((h) => <th key={h} className="px-3 py-2">{h}</th>)}</tr></thead>

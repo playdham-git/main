@@ -75,7 +75,7 @@ export default function SupportPanel() {
         <>
           <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
             <div className="flex items-center gap-2">
-              <MessageCircle className="w-5 h-5 text-[#6C2BFF]" />
+              <MessageCircle className="w-5 h-5 text-[#1BD961]" />
               <h3 className="font-display font-bold text-lg">Support cases</h3>
             </div>
             <Button data-testid="support-new-btn" onClick={() => setView('new')} className="pl-btn-purple text-white">
@@ -96,7 +96,7 @@ export default function SupportPanel() {
                     <div className="min-w-0">
                       <div className="font-medium text-slate-900 truncate">{c.subject}</div>
                       <div className="text-xs text-slate-500 mt-0.5">
-                        {CATEGORIES.find(x => x.id === c.category)?.label || c.category} · {new Date(c.updated_at || c.created_at).toLocaleDateString('en-GB')} · {c.messages?.length || 0} message{c.messages?.length === 1 ? '' : 's'}
+                        {CATEGORIES.find(x => x.id === c.category)?.label || c.category} · {new Date(c.updated_at || c.created_at).toLocaleDateString('en-IN')} · {c.messages?.length || 0} message{c.messages?.length === 1 ? '' : 's'}
                       </div>
                     </div>
                     <span className={`text-xs px-2 py-1 rounded-full whitespace-nowrap ${STATUS_TONE[c.status] || STATUS_TONE.open}`}>{(c.status || 'open').replace('_', ' ')}</span>
@@ -143,11 +143,11 @@ export default function SupportPanel() {
           <p className="text-xs text-slate-500 mb-4">Ref: <span className="font-mono">{selected.case_id}</span> · {CATEGORIES.find(x => x.id === selected.category)?.label}</p>
           <div className="space-y-3">
             {(selected.messages || []).map((m, idx) => (
-              <div key={`${selected.case_id}-${idx}`} className={`p-3 rounded-lg ${m.author === 'admin' ? 'bg-[#6C2BFF]/5 border border-[#6C2BFF]/20' : 'bg-slate-50 border border-slate-100'}`}>
+              <div key={`${selected.case_id}-${idx}`} className={`p-3 rounded-lg ${m.author === 'admin' ? 'bg-[#1BD961]/5 border border-[#1BD961]/20' : 'bg-slate-50 border border-slate-100'}`}>
                 <div className="flex items-center gap-2 mb-1 text-xs text-slate-500">
-                  {m.author === 'admin' ? <Check className="w-3 h-3 text-[#6C2BFF]" /> : <Clock className="w-3 h-3" />}
+                  {m.author === 'admin' ? <Check className="w-3 h-3 text-[#1BD961]" /> : <Clock className="w-3 h-3" />}
                   <span className="font-semibold">{m.author === 'admin' ? 'Support Team' : 'You'}</span>
-                  <span>· {new Date(m.at).toLocaleString('en-GB')}</span>
+                  <span>· {new Date(m.at).toLocaleString('en-IN')}</span>
                 </div>
                 <div className="text-sm text-slate-800 whitespace-pre-wrap break-words">{m.body}</div>
               </div>

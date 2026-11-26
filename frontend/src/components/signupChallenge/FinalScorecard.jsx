@@ -71,7 +71,7 @@ export function FinalScorecard({ state, partial, preview, onFinish }) {
   );
 }
 
-const shareLink = (ch, p) => `${(ch.share_url || 'https://www.prizeleague.co.uk').replace(/\/$/, '')}/?sc=${p.share_code || ''}`;
+const shareLink = (ch, p) => `${(ch.share_url || 'https://www.playdham.com').replace(/\/$/, '')}/?sc=${p.share_code || ''}`;
 const sharePath = (p) => `/?sc=${encodeURIComponent(p.share_code || '')}`;
 const shareMessage = (ch, time, link, label) => `🏆 I just played the Playdham ${titleCase(ch.title)}!\n⏱️ ${label}: ${time}\n💷 ${ch.prize_label}!\nThink you can beat my time?\nJoin here: ${link}`;
 

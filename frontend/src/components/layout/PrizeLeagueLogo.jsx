@@ -19,7 +19,7 @@ export default function PrizeLeagueLogo({ size = 48, className = '', emblemOnly 
       width={width}
       height={height}
       style={{ width, height }}
-      className={`object-contain shrink-0 select-none drop-shadow-[0_2px_6px_rgba(108,43,255,0.45)] ${className}`}
+      className={`object-contain shrink-0 select-none drop-shadow-[0_2px_6px_rgba(27,217,97,0.45)] ${className}`}
       loading="eager"
       decoding="async"
       data-testid="prizeleague-logo"

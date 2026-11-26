@@ -39,7 +39,7 @@ h1, h2, h3, h4, h5, h6, .font-display { font-family: 'Poppins', sans-serif; lett
     --chart-1: 174 84% 32%;
     --chart-2: 24 95% 53%;
     --chart-3: 43 96% 56%;
-    --chart-4: 262 83% 58%;
+    --chart-4: 142 70% 45%;
     --chart-5: 340 82% 52%;
     --radius: 0.75rem;
   }
@@ -69,12 +69,12 @@ html, body { overflow-x: clip; }
 
 /* ---------- Playdham Premium Palette + Utilities ---------- */
 :root {
-  --pl-purple: #6C2BFF;
-  --pl-purple-2: #8B5CFF;
+  --pl-purple: #1BD961;
+  --pl-purple-2: #36E677;
   --pl-gold: #FFD54A;
   --pl-gold-2: #F5B800;
-  --pl-dark: #0B0D1F;
-  --pl-dark-2: #161433;
+  --pl-dark: #071A10;
+  --pl-dark-2: #0D2A1A;
   --pl-success: #2ECC71;
 }
 
@@ -90,8 +90,8 @@ html, body { overflow-x: clip; }
 /* Deep-purple radial hero backdrop with subtle star noise */
 .pl-hero-bg {
   background:
-    radial-gradient(1200px 500px at 15% 0%, rgba(139,92,255,0.35), transparent 60%),
-    radial-gradient(900px 400px at 85% 20%, rgba(108,43,255,0.45), transparent 60%),
+    radial-gradient(1200px 500px at 15% 0%, rgba(54,230,119,0.35), transparent 60%),
+    radial-gradient(900px 400px at 85% 20%, rgba(27,217,97,0.45), transparent 60%),
     radial-gradient(600px 300px at 50% 100%, rgba(255,213,74,0.10), transparent 60%),
     linear-gradient(180deg, var(--pl-dark) 0%, var(--pl-dark-2) 100%);
 }
@@ -142,7 +142,7 @@ html, body { overflow-x: clip; }
 /* Gold primary button */
 .pl-btn-gold {
   background: linear-gradient(180deg, #FFE68A, #FFD54A);
-  color: #171033;
+  color: #142f1e;
   box-shadow: 0 10px 30px rgba(255,213,74,0.35), inset 0 -2px 0 rgba(0,0,0,0.1);
   transition: transform .15s ease, box-shadow .2s ease;
 }
@@ -153,7 +153,7 @@ html, body { overflow-x: clip; }
 .pl-btn-purple {
   background: linear-gradient(180deg, var(--pl-purple-2), var(--pl-purple));
   color: #fff;
-  box-shadow: 0 10px 30px rgba(108,43,255,0.35);
+  box-shadow: 0 10px 30px rgba(27,217,97,0.35);
 }
 
 /* Nav active underline (gold) */

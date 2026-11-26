@@ -32,7 +32,7 @@ export default function OtpDiagnosticsAdmin() {
       <section className="rounded-2xl border border-slate-100 bg-white p-4 overflow-x-auto">
         <h2 className="mb-2 font-bold">Recent events</h2>
         <table className="w-full min-w-[720px] text-sm" data-testid="otp-recent"><thead className="text-left text-[11px] uppercase text-slate-500"><tr><th className="py-1">Time</th><th>Channel</th><th>Purpose</th><th>Destination</th><th>Result</th><th>Provider</th></tr></thead>
-          <tbody>{d?.recent.map((r, i) => <tr key={i} className={`border-t border-slate-100 ${BAD.test(r.result) ? 'text-rose-700' : ''}`}><td className="py-1 whitespace-nowrap">{new Date(r.at).toLocaleString('en-GB')}</td><td>{r.channel}</td><td>{r.purpose}</td><td className="font-mono text-xs">{r.destination}</td><td>{r.result}</td><td className="text-xs">{r.provider_code ? `${r.provider_code} ${r.detail || ''}` : ''}</td></tr>)}</tbody></table>
+          <tbody>{d?.recent.map((r, i) => <tr key={i} className={`border-t border-slate-100 ${BAD.test(r.result) ? 'text-rose-700' : ''}`}><td className="py-1 whitespace-nowrap">{new Date(r.at).toLocaleString('en-IN')}</td><td>{r.channel}</td><td>{r.purpose}</td><td className="font-mono text-xs">{r.destination}</td><td>{r.result}</td><td className="text-xs">{r.provider_code ? `${r.provider_code} ${r.detail || ''}` : ''}</td></tr>)}</tbody></table>
       </section>
     </div>
   );
