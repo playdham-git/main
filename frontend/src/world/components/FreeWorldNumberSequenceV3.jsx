@@ -32,7 +32,6 @@ import '../styles/freeWorldGameV3.css';
 import '../styles/freeWorldFullscreen.css';
 import { WorldClientGame, isWorldClientGame } from './WorldClientGame';
 import TokenIcon from '../../components/TokenIcon';
-import FreeWorldPaidContests from './FreeWorldPaidContests';
 import { gameplayTelemetrySnapshot, startGameplayTelemetry, stopGameplayTelemetry } from '../../lib/gameplayTelemetry';
 import { ChromaBoard, SequenceBoard } from '../../components/games/premium/boards';
 import GameSoundToggle from '../../components/games/GameSoundToggle';
@@ -1764,7 +1763,6 @@ if (
 
           <GameSoundToggle className="mt-2" />
 
-          <FreeWorldPaidContests />
 
           <section className="fwv3-entry-actions">
 
@@ -2088,7 +2086,6 @@ if (
 
           </section>
 
-          <FreeWorldPaidContests />
 
           <section className="fwv3-entry-actions">
 
@@ -2567,7 +2564,6 @@ if (
 
           </section>
 
-          <FreeWorldPaidContests />
 
           {
             success && !championMode && !unlimitedLevelRetries && resultFreeAttempts <= 0 ? (

@@ -29,7 +29,7 @@ DEFAULT_REWARD_SETTINGS = {
     # Personal referral bonus
     "referral_offer_enabled": True,
     "referral_offer_audience": "new_users",
-    "referral_reward_tokens": 5.0,
+    "referral_reward_tokens": 10.0,
     "referral_referred_reward_tokens": 0.0,
     "referral_qualifying_topup_gbp": 10.0,
     "referral_contest_entry_required": True,
@@ -59,9 +59,14 @@ async def get_reward_settings(db) -> dict:
         {"_id": 0},
     ) or {}
 
+    # Playdham: no tokens. Signup / top-up token bonuses are off; referrals pay
+    # `referral_reward_tokens` as a cash winning (₹), with no top-up needed.
     return {
         **DEFAULT_REWARD_SETTINGS,
         **doc,
+        "signup_reward_tokens": 0.0,
+        "normal_topup_bonus_tokens": 0.0,
+        "referral_qualifying_topup_gbp": 0.0,
     }
 
 

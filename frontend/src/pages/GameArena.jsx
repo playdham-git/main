@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Navigate } from 'react-router-dom';
 import { Gamepad2, ShieldCheck } from 'lucide-react';
 
 import { gamesAPI, api } from '../lib/api';
@@ -27,12 +26,12 @@ export default function GameArena() {
   }, []);
   useEffect(() => { if (!authLoading) loadProgress(user).then(setProgress); }, [user, authLoading]);
 
-  const games = useMemo(() => uniqueGames(types, Array.isArray(settings?.game_preview_games) ? settings.game_preview_games : []), [types, settings]);
+  const games = useMemo(() => uniqueGames(types, Array.isArray(settings?.game_preview_games) && settings.game_preview_games.length ? settings.game_preview_games : null), [types, settings]);
   const cats = useMemo(() => ['All', ...new Set(games.map((g) => g.category))], [games]);
   const shown = cat === 'All' ? games : games.filter((g) => g.category === cat);
 
   if (loading) return <div className="mx-auto max-w-7xl px-4 py-16 text-center text-slate-500">Loading games…</div>;
-  if (!settings?.game_preview_enabled) return <Navigate to="/" replace />;
+  // Playdham: free games are the home page and always on.
 
   return (
     <div className="min-h-screen bg-slate-950">
@@ -41,7 +40,7 @@ export default function GameArena() {
           <div className="flex items-center justify-between gap-3"><div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#FFD54A]"><Gamepad2 className="h-4 w-4" />Playdham Game Arena</div><LeaderboardButton testId="arena-leaderboard-link" /></div>
           <h1 className="mt-3 font-display text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">{games.length} games. Endless levels.</h1>
           <p className="mt-3 max-w-2xl text-sm text-white/70 md:text-lg">Start easy, unlock level after level. New levels keep coming, so your streak never has to end.</p>
-          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs sm:text-sm"><ShieldCheck className="h-4 w-4 text-emerald-400" />Free · No ticket · No official score</div>
+          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs sm:text-sm"><ShieldCheck className="h-4 w-4 text-emerald-400" />Free · No deposit · Unlimited levels</div>
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-3 py-6 sm:px-4 md:py-10 lg:px-8">

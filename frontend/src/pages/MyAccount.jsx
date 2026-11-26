@@ -5,16 +5,14 @@ import ProfilePictureCrop from '../components/account/ProfilePictureCrop';
 import SetPasswordCard from '../components/account/SetPasswordCard';
 import { VerifiedReviewerBadge } from '../components/VerifiedReviewerBadge';
 import { useEffect, useState } from 'react';
-import { ordersAPI, userAPI, referralAPI, pushAPI } from '../lib/api';
+import { userAPI, referralAPI, pushAPI } from '../lib/api';
 import PhoneOtpModal from '../components/auth/PhoneOtpModal';
 import CashOutCard from '../components/account/CashOutCard';
-import WinningsWallet from './WinningsWallet';
 import SupportPanel from '../components/account/SupportPanel';
 import MyGamesPanel from '../components/account/MyGamesPanel';
 import PromotionsConsent from '../components/account/PromotionsConsent';
-import ContestWinnersPanel from '../components/account/ContestWinnersPanel';
 import {
-  User, Wallet, Ticket, Gamepad2, Bell, ShieldCheck, Lock,
+  User, Wallet, Gamepad2, Bell, ShieldCheck, Lock,
   LifeBuoy, FileText, Settings2, Gift, LogOut, ArrowRight,
   Trophy, Copy, Check, Clock, AlertCircle, Mail, ChevronRight, Upload, Sparkles, Coins, X, ExternalLink,
 } from 'lucide-react';
@@ -50,11 +48,7 @@ const KycBadge = ({ status }) => {
 // 12 navigation tokens — order & colours locked per spec
 const TOKENS = [
   { id: 'profile',       label: 'Profile',        Icon: User,        color: 'from-green-500 to-green-600',   ring: 'ring-green-400/40', hero: true },
-  { id: 'wallet',        label: 'Cash Out',       Icon: Wallet,      color: 'from-amber-500 to-orange-600',    ring: 'ring-amber-400/40' },
-  { id: 'winnings',      label: 'Winnings',       Icon: Coins,       color: 'from-yellow-500 to-amber-600',    ring: 'ring-yellow-400/40' },
-  { id: 'contest-winners', label: 'Winners',      Icon: Trophy,      color: 'from-amber-400 to-yellow-600',    ring: 'ring-amber-400/40' },
-  { id: 'promotions',    label: 'Promotions',     Icon: Trophy,      color: 'from-orange-500 to-rose-600',     ring: 'ring-orange-400/40' },
-  { id: 'tickets',       label: 'Tickets',        Icon: Ticket,      color: 'from-teal-500 to-emerald-600',    ring: 'ring-teal-400/40' },
+  { id: 'wallet',        label: 'Wallet',       Icon: Wallet,      color: 'from-amber-500 to-orange-600',    ring: 'ring-amber-400/40' },
   { id: 'games',         label: 'My Games',       Icon: Gamepad2,    color: 'from-lime-500 to-pink-600',    ring: 'ring-lime-400/40' },
   { id: 'notifications', label: 'Notifications',  Icon: Bell,        color: 'from-sky-500 to-blue-600',        ring: 'ring-sky-400/40' },
   { id: 'kyc',           label: 'KYC',            Icon: ShieldCheck, color: 'from-emerald-500 to-green-600',   ring: 'ring-emerald-400/40' },
@@ -79,7 +73,6 @@ export default function MyAccount() {
   const [promo, setPromo] = useState(null);
   const [promoSaving, setPromoSaving] = useState(false);
 
-  const [tickets, setTickets] = useState([]);
   const [notifications, setNotifications] = useState([]);
   const [notificationFilter, setNotificationFilter] = useState('all');
   const [notificationDetail, setNotificationDetail] = useState(null);
@@ -115,7 +108,6 @@ export default function MyAccount() {
         free_world_avatar_id: me.free_world_avatar_id || null,
       }))
       .catch(() => setProfile(p => ({ ...p, name: user.name || '', email: user.email || '', username: user.username || '', user_id: user.user_id || '', public_id: user.public_id || '', phone_verified: !!user.phone_verified, free_world_avatar_id: user.free_world_avatar_id || null })));
-    ordersAPI.myTickets().then(setTickets).catch(() => {});
     userAPI.kycStatus().then(setKyc).catch(() => {});
     userAPI.notifications().then(r => setNotifications(r?.notifications || [])).catch(() => {});
     const refreshReferralStatus = () => {
@@ -523,65 +515,7 @@ export default function MyAccount() {
           </div>
         )}
 
-        {active === 'winnings' && (
-          <div data-testid="panel-winnings"><WinningsWallet /></div>
-        )}
 
-        {active === 'contest-winners' && <ContestWinnersPanel />}
-
-        {active === 'tickets' && (
-          <div className="bg-white rounded-2xl border border-slate-100 p-6" data-testid="panel-tickets">
-            {tickets.length === 0 ? (
-              <div className="py-8 text-center">
-                <Ticket className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-                <p className="text-slate-500 text-sm">You have no tickets yet.</p>
-                <a href="/competitions" className="inline-flex items-center gap-1 text-teal-600 font-semibold mt-2">
-                  Browse contests <ArrowRight className="w-4 h-4" />
-                </a>
-              </div>
-            ) : (
-              <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
-                {tickets.map(t => {
-                  const c = t.contest || {};
-                  const contestId = c.contest_id || t.contest_id;
-                  const isSkill = (c.entry_mode || 'skill_game') === 'skill_game';
-                  const hasGame = !!c.game_type;
-                  const canPlay = isSkill && hasGame && c.status !== 'ended' && c.status !== 'closed';
-                  return (
-                  <div key={t.ticket_id} className="border border-slate-100 rounded-xl overflow-hidden bg-white flex flex-col" data-testid={`ticket-card-${t.ticket_id}`}>
-                    {c.image && (
-                      <div className="h-24 bg-slate-100 overflow-hidden">
-                        <img src={c.image} alt={c.title || ''} className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                    )}
-                    <div className="p-3 flex-1 flex flex-col">
-                      <div className="text-[10px] text-slate-400 uppercase tracking-wider">Ticket #{t.ticket_number}</div>
-                      <div className="font-bold text-slate-900 text-sm mt-0.5 line-clamp-2">{c.title || 'Contest'}</div>
-                      {c.prize_title && <div className="text-[11px] text-slate-500 mt-0.5">🎁 {c.prize_title}</div>}
-                      <div className="mt-3 flex gap-2">
-                        {canPlay ? (
-                          <Link to={`/play/${contestId}/${t.ticket_id}`} className="flex-1">
-                            <Button size="sm" className="w-full pl-btn-gold text-slate-900 font-extrabold h-8" data-testid={`ticket-play-${t.ticket_id}`}>
-                              <Sparkles className="w-3 h-3 mr-1" /> Play now
-                            </Button>
-                          </Link>
-                        ) : isSkill ? (
-                          <Link to={c.slug ? `/competition/${c.slug}` : '/competitions'} className="flex-1">
-                            <Button size="sm" variant="outline" className="w-full h-8" data-testid={`ticket-view-${t.ticket_id}`}>View contest</Button>
-                          </Link>
-                        ) : (
-                          <div className="flex-1 rounded-md bg-slate-50 px-2 py-2 text-center text-[11px] font-semibold text-slate-500">
-                            Random draw entry · see Draw Centre
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );})}
-              </div>
-            )}
-          </div>
-        )}
 
         {active === 'games' && (
           <div data-testid="panel-games"><MyGamesPanel /></div>
@@ -860,10 +794,10 @@ export default function MyAccount() {
               <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
                 <div>
                   <div className="text-white/85 text-xs uppercase tracking-wider">
-                    Referral tokens earned
+                    Referral winnings earned
                   </div>
                   <div className="font-display text-4xl font-extrabold">
-                    {referral?.tokens_earned ?? 0}
+                    ₹{referral?.tokens_earned ?? 0}
                   </div>
                 </div>
 
@@ -950,7 +884,7 @@ export default function MyAccount() {
                       'bg-amber-100 text-amber-700';
 
                     if (rewarded) {
-                      statusLabel = `Rewarded +${r.reward_tokens} tokens`;
+                      statusLabel = `Rewarded ₹${r.reward_tokens}`;
                       statusClass =
                         'bg-emerald-100 text-emerald-700';
                     } else if (rejected) {
@@ -1027,7 +961,7 @@ export default function MyAccount() {
           <AlertDialogHeader>
             <AlertDialogTitle>Sign out of Playdham?</AlertDialogTitle>
             <AlertDialogDescription>
-              You&apos;ll need to sign in again to access your account, wallet and tickets.
+              You&apos;ll need to sign in again to access your account and wallet.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

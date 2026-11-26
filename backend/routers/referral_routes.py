@@ -228,8 +228,6 @@ async def _complete_referral_if_eligible(db, referred_user_id: str) -> bool:
     terms = current_terms if current_terms.get('audience') == 'all_users' else (candidate.get('offer_terms') or current_terms)
     if not terms.get('enabled', True):
         return False
-    if terms.get('contest_entry_required') and not candidate.get('contest_entered'):
-        return False
 
     ref = await db.referrals.find_one_and_update(
         {
@@ -249,30 +247,29 @@ async def _complete_referral_if_eligible(db, referred_user_id: str) -> bool:
         return False
 
     try:
-        from services.bonus_grants import create_grant
+        # Playdham: referral rewards are paid as cash winnings (withdrawable, ₹1 = 1 unit),
+        # amount set by admin in Referral settings. Tokens were removed.
+        from routers.wallet_routes import credit_withdrawable
 
-        expires_at = expiry_from_terms(terms, now)
         referral_reward_tokens = round(float(terms['referrer_reward_tokens']), 2)
         referred_tokens = round(float(terms.get('referred_reward_tokens') or 0), 2)
         reward_tx = referred_tx = None
 
         if referral_reward_tokens > 0:
-            grant = await create_grant(
-                db, user_id=ref['referrer_user_id'], amount=referral_reward_tokens, expires_at=expires_at,
-                actor_id='referral-reward-system', actor_email='Playdham',
-                reason=f"Qualified referral reward {ref['referral_id']}",
-                ref_key=f"referral_reward:{ref['referral_id']}", source='referral',
+            tx = await credit_withdrawable(
+                db, ref['referrer_user_id'], referral_reward_tokens,
+                note=f"Refer & Earn reward ({ref['referral_id']})",
+                ref_order_id=f"referral_reward:{ref['referral_id']}",
             )
-            reward_tx = next(iter(grant.get('related_tx_ids') or []), None)
+            reward_tx = tx.get('tx_id') if isinstance(tx, dict) else None
 
         if referred_tokens > 0:
-            grant = await create_grant(
-                db, user_id=ref['referred_user_id'], amount=referred_tokens, expires_at=expires_at,
-                actor_id='referral-reward-system', actor_email='Playdham',
-                reason=f"Referral welcome reward {ref['referral_id']}",
-                ref_key=f"referral_referred_reward:{ref['referral_id']}", source='referral',
+            tx = await credit_withdrawable(
+                db, ref['referred_user_id'], referred_tokens,
+                note=f"Refer & Earn welcome reward ({ref['referral_id']})",
+                ref_order_id=f"referral_referred_reward:{ref['referral_id']}",
             )
-            referred_tx = next(iter(grant.get('related_tx_ids') or []), None)
+            referred_tx = tx.get('tx_id') if isinstance(tx, dict) else None
 
         await db.referrals.update_one(
             {'referral_id': ref['referral_id']},
@@ -315,9 +312,7 @@ async def qualify_zero_topup_referral(db, user_id: str) -> None:
     referral = await db.referrals.find_one({'referred_user_id': user_id, 'status': 'pending', 'topup_qualified': {'$ne': True}}, {'_id': 0})
     if not referral:
         return
-    terms = referral.get('offer_terms') or referral_terms(await get_reward_settings(db))
-    if float(terms.get('qualifying_topup_gbp') or 0) != 0:
-        return
+    # Playdham has no top-ups: every referral qualifies at signup.
     await db.referrals.update_one({'referral_id': referral['referral_id'], 'topup_qualified': {'$ne': True}},
                                   {'$set': {'topup_qualified': True, 'topup_qualified_at': datetime.now(timezone.utc), 'topup_amount_gbp': 0.0}})
     await _complete_referral_if_eligible(db, user_id)

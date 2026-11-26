@@ -86,6 +86,9 @@ CHAMPION_WINNER_COUNT = 5
 # Token cost to purchase one additional Champion attempt after the
 # free Champion attempt(s) for the contest are used.
 CHAMPION_TOKEN_RETRY_COST = 1
+# Playdham: tokens removed. Every open Free World level and Champion round
+# can be retried without limit, for free.
+FREE_WORLD_UNLIMITED_RETRIES = True
 
 # Technical capability exists, but prize qualification
 # based on paid contest participation is not enforced
@@ -5289,6 +5292,9 @@ async def _effective_level_config(
                 "timer_mode": (config.get("game_config") or {}).get("timer_mode", "countdown"),
             },
         }
+    if FREE_WORLD_UNLIMITED_RETRIES:
+        config = {**config, "unlimited_free_attempts": True, "token_retry_enabled": False,
+                  "token_unlock_enabled": False, "token_retry_cost": 0, "token_unlock_cost": 0}
     return config
 
 
@@ -5832,6 +5838,8 @@ async def _free_attempt_counter(
             return _unlimited_level_attempts()
         return {**_unlimited_level_attempts(), "free_attempts_available": 0,
                 "total_attempts_available": 0, "attempt_source": None}
+    if FREE_WORLD_UNLIMITED_RETRIES:
+        return _unlimited_level_attempts()
 
     champion_stage = await _user_champion_stage(db, user_id)
     config = await _effective_level_config(db, level, champion_stage)
@@ -6087,6 +6095,8 @@ async def _free_attempt_status(
                 "free_attempts_available": 1 if opened else 0,
                 "total_attempts_available": 1 if opened else 0,
                 "level_open": opened}
+    if FREE_WORLD_UNLIMITED_RETRIES:
+        return _unlimited_level_attempts()
 
     champion_stage = await _user_champion_stage(db, user_id)
     config = await _effective_level_config(
@@ -6798,6 +6808,8 @@ async def _consume_world_attempt(
             raise HTTPException(status_code=409, detail={
                 "code": "LEVEL_NOT_OPEN", "message": "This level is not currently open."
             })
+        return {"source": "unlimited"}
+    if FREE_WORLD_UNLIMITED_RETRIES:
         return {"source": "unlimited"}
 
     status = await _free_attempt_status(
@@ -8794,6 +8806,14 @@ async def _champion_attempt_status(
     We can make this fully admin-configurable in the
     Free World admin panel later.
     """
+    if FREE_WORLD_UNLIMITED_RETRIES:
+        return {
+            "initial_attempts": 1, "attempts_remaining": 1,
+            "free_attempts_available": 1, "unlimited_free_attempts": True,
+            "token_retry_enabled": False, "token_retry_entitlement_remaining": 0,
+            "total_attempts_available": 1, "token_retry_available": False,
+            "token_retry_cost": 0,
+        }
 
     # Personal Champion stage decides only the counter STORE; the free-attempt
     # POLICY is now standardised to 3 across ALL 100 championships (same game,
@@ -9067,6 +9087,9 @@ async def _consume_champion_attempt(
     retry is consumed, the player may purchase another and repeat
     while the Championship contest remains active.
     """
+
+    if FREE_WORLD_UNLIMITED_RETRIES:
+        return 1
 
     now = _utcnow()
 

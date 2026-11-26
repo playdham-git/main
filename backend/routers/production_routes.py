@@ -10,9 +10,7 @@ from fastapi import APIRouter, HTTPException, Request
 from datetime import datetime, timedelta, timezone
 
 from auth import get_current_user
-from services.draw_service import draw_contest
 
-production_router = APIRouter(prefix='/api/production', tags=['production'])
 notif_router = APIRouter(prefix='/api/users/notifications', tags=['notifications'])
 _SUPPORT_REPLY_TITLE = 'Playdham Customer Support replied to your ticket'
 
@@ -35,60 +33,6 @@ def _public_notification(notification):
     return result
 
 
-async def _require_staff(request: Request):
-    user = await get_current_user(request)
-    if user.get('role') not in ('admin', 'super_admin', 'operator'):
-        raise HTTPException(status_code=403, detail='Staff only')
-    return user
-
-
-# ---------- Production ----------
-@production_router.get('/upcoming-draws')
-async def upcoming_draws(request: Request, hours: int = 24):
-    await _require_staff(request)
-    from deps import get_db
-    db = get_db()
-    now = datetime.now(timezone.utc)
-    horizon = now + timedelta(hours=hours)
-
-    ending_soon = await db.contests.find(
-        {'status': 'live', 'end_date': {'$lte': horizon}},
-        {'_id': 0},
-    ).sort('end_date', 1).to_list(200)
-
-    overdue = await db.contests.find(
-        {'status': 'live', 'end_date': {'$lte': now}},
-        {'_id': 0},
-    ).to_list(200)
-
-    recently_drawn = await db.winners.find({}, {'_id': 0}).sort('drawn_at', -1).limit(20).to_list(20)
-    return {
-        'now': now.isoformat(),
-        'ending_soon': ending_soon,
-        'overdue': overdue,
-        'recently_drawn': recently_drawn,
-    }
-
-
-@production_router.post('/draw/{contest_id}')
-async def production_draw(contest_id: str, request: Request):
-    await _require_staff(request)
-    raise HTTPException(status_code=403, detail='Draws are run only from Production Panel > Draw Studio')
-    from deps import get_db
-    db = get_db()
-    result = await draw_contest(db, contest_id)
-    if not result.get('ok'):
-        code_map = {
-            'contest_not_found': 404,
-            'already_drawn': 400,
-            'no_tickets': 400,
-        }
-        raise HTTPException(status_code=code_map.get(result.get('reason'), 400),
-                            detail=result.get('reason', 'Draw failed'))
-    return {'winner': result['winner']}
-
-
-# ---------- Player notifications ----------
 @notif_router.get('')
 async def my_notifications(request: Request, only_unread: bool = False):
     user = await get_current_user(request)

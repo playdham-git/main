@@ -25,7 +25,7 @@ export default function MyGamesPanel() {
         <Gamepad2 className="w-10 h-10 text-slate-300 mx-auto mb-3" />
         <p className="text-slate-600 font-semibold">No skill games yet</p>
         <p className="text-slate-400 text-sm mt-1">Buy a ticket for a contest that includes a skill game and it will appear here.</p>
-        <Link to="/competitions" className="inline-flex items-center gap-1 text-[#1BD961] font-semibold mt-4 hover:underline">
+        <Link to="/" className="inline-flex items-center gap-1 text-[#1BD961] font-semibold mt-4 hover:underline">
           Browse contests <ChevronRight className="w-4 h-4" />
         </Link>
       </div>

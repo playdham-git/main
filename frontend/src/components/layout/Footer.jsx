@@ -26,7 +26,7 @@ export default function Footer() {
  </div>
  </div>
  <p className="text-sm mt-4 leading-relaxed max-w-xs">
- Playdham is a premium skill-based prize competition platform. Play, compete and win amazing prizes.
+ Playdham — 100+ free skill games with unlimited levels. No deposit needed. Climb the Free World and win real cash.
  </p>
  <div className="flex gap-3 mt-4">
  <a href="#" aria-label="Facebook" className="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#1BD961] flex items-center justify-center transition-colors"><Facebook className="w-4 h-4" /></a>
@@ -39,9 +39,7 @@ export default function Footer() {
  <h4 className="text-white font-bold mb-3 text-sm uppercase tracking-widest">Explore</h4>
  <ul className="space-y-2 text-sm">
  <li><Link to="/free-world" className="hover:text-[#FFD54A]">Free World</Link></li>
- <li><Link to="/competitions" className="hover:text-[#FFD54A]">Contests</Link></li>
  <li><Link to="/leaderboard" className="hover:text-[#FFD54A]">Leaderboard</Link></li>
- <li><Link to="/winners" className="hover:text-[#FFD54A]">Winners</Link></li>
  <li><Link to="/how-it-works" className="hover:text-[#FFD54A]">How It Works</Link></li>
  <li><Link to="/faq" className="hover:text-[#FFD54A]">FAQs</Link></li>
  </ul>
@@ -51,7 +49,6 @@ export default function Footer() {
  <h4 className="text-white font-bold mb-3 text-sm uppercase tracking-widest">Company</h4>
  <ul className="space-y-2 text-sm">
  <li><Link to="/my-account" className="hover:text-[#FFD54A]">My Account</Link></li>
- <li><a href="/free-entry" className="hover:text-[#FFD54A]">Free Postal Entry</a></li>
  <li><a href="mailto:prizeleagueadmin@gmail.com" className="hover:text-[#FFD54A]">Contact Us</a></li>
  </ul>
  </div>
@@ -64,7 +61,6 @@ export default function Footer() {
  <li><button type="button" onClick={() => window.dispatchEvent(new CustomEvent('pl-open-privacy-settings'))} data-testid="footer-privacy-settings" className="hover:text-[#FFD54A]">Privacy settings</button></li>
  <li><Link to="/website-terms" data-testid="footer-website-terms" className="hover:text-[#FFD54A]">Website Terms &amp; AUP</Link></li>
  <li><Link to="/mobile-terms" data-testid="footer-mobile-terms" className="hover:text-[#FFD54A]">Mobile Terms of Service</Link></li>
- <li><Link to="/verify" data-testid="footer-verify" className="hover:text-[#FFD54A]">Verify Winners</Link></li>
  <li><Link to="/responsible" className="hover:text-[#FFD54A]">Responsible Play</Link></li>
  </ul>
  </div>

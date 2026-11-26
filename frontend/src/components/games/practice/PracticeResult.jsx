@@ -47,7 +47,7 @@ export function PracticeResult({ result, level, stars, guest, onNext, onRetry, o
           <button type="button" onClick={onRetry} className={`${btn} ${passed ? 'bg-white/10 text-white' : 'bg-amber-400 text-slate-900'}`} data-testid="practice-retry"><RotateCcw className="h-4 w-4" />{passed ? 'Replay' : 'Retry'}</button>
           <button type="button" onClick={onLevels} className={`${btn} bg-white/10 text-white`} data-testid="practice-levels"><LayoutGrid className="h-4 w-4" />Levels</button>
         </div>
-        {guest && <Link to={`/login?tab=signup&next=${encodeURIComponent('/competitions')}`} className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-amber-300" data-testid="practice-signup">Create a free account to save your levels and compete for real prizes<ArrowRight className="h-4 w-4" /></Link>}
+        {guest && <Link to={`/login?tab=signup&next=${encodeURIComponent('/')}`} className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-amber-300" data-testid="practice-signup">Create a free account to save your levels and compete for real prizes<ArrowRight className="h-4 w-4" /></Link>}
       </div>
     </div>
   );

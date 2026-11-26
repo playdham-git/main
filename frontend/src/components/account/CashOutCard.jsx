@@ -84,9 +84,9 @@ export default function CashOutCard() {
     <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm" data-testid="cashout-card">
       <div className="flex items-center justify-between mb-4">
         <h3 className="font-display font-extrabold text-lg text-slate-900 flex items-center gap-2">
-          <Banknote className="w-5 h-5 text-[#1BD961]" /> Championship winnings
+          <Banknote className="w-5 h-5 text-[#1BD961]" /> Winnings
         </h3>
-        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">1 winning token = ₹1</span>
+        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Your winnings</span>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
@@ -107,15 +107,15 @@ export default function CashOutCard() {
             disabled={available <= 0}
             data-testid="cashout-open-btn"
           >
-            <Banknote className="w-4 h-4 mr-2" /> Cash Out
+            <Banknote className="w-4 h-4 mr-2" /> Withdraw
           </Button>
         ) : (
           <Button className="w-full h-12 rounded-2xl bg-slate-100 text-slate-500 font-bold cursor-not-allowed" disabled data-testid="cashout-coming-soon">
-            <Lock className="w-4 h-4 mr-2" /> Cash Out — Coming Soon
+            <Lock className="w-4 h-4 mr-2" /> Withdraw — Coming Soon
           </Button>
         )}
         {available <= 0 && config?.enabled && (
-          <p className="text-[11px] text-slate-400 mt-2 text-center">Only Championship winnings can be cashed out.</p>
+          <p className="text-[11px] text-slate-400 mt-2 text-center">Win Free World championships or refer friends to earn winnings.</p>
         )}
       </div>
 
@@ -150,14 +150,14 @@ export default function CashOutCard() {
               <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
                 <div className="text-xs text-emerald-700 font-semibold uppercase tracking-wide">Available to cash out</div>
                 <div className="text-3xl font-extrabold text-emerald-700">{inr(available)}</div>
-                <div className="text-[11px] text-emerald-600 mt-1">1 winning token = ₹1</div>
+                
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-600">Amount (tokens)</label>
+                <label className="text-xs font-semibold text-slate-600">Amount (₹)</label>
                 <Input type="number" min="1" max={Math.floor(available)} value={amount}
-                  onChange={(e) => setAmount(e.target.value)} placeholder="Enter tokens"
+                  onChange={(e) => setAmount(e.target.value)} placeholder="Enter amount in ₹"
                   data-testid="cashout-amount-input" />
-                <div className="text-sm font-bold text-slate-700 mt-1">{amt} tokens = {inr(amt)}</div>
+                <div className="text-sm font-bold text-slate-700 mt-1">{inr(amt)}</div>
               </div>
               {kyc === 'none' && (
                 <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800 flex items-start gap-2">
@@ -213,7 +213,6 @@ export default function CashOutCard() {
             <div className="space-y-4">
               <div className="rounded-2xl border border-slate-200 p-4 space-y-2 text-sm">
                 <Row label="Amount" value={<b>{inr(amt)}</b>} />
-                <Row label="Tokens" value={`${amt}`} />
                 <Row label="Bank" value={banks.find((b) => b.bank_account_id === bankId)?.account_number_masked || '—'} />
                 <Row label="KYC" value={<span className="capitalize">{kyc}</span>} />
               </div>

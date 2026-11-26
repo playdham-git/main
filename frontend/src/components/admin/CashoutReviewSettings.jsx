@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Check, X } from 'lucide-react';
 import { cashoutAPI } from '../../lib/api';
-import { useBlobUrl } from '../production/useBlobUrl';
+import { useBlobUrl } from '../../hooks/useBlobUrl';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 

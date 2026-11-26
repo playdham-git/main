@@ -238,7 +238,6 @@ from routers.user360_routes import router as user360_router
 from routers.acquisition_routes import public_router as acquisition_public_router, admin_router as acquisition_admin_router
 from routers.acquisition_reports_routes import router as acquisition_reports_router
 from routers.admin_dashboard_stats_routes import router as dashboard_stats_router, public_router as activity_router
-from routers.bonus_grants_routes import router as bonus_grants_router
 from routers.admin_referrals_routes import router as admin_referrals_router
 from routers.influencer_promo_routes import router as influencer_promo_router
 from routers.influencer_routes import (
@@ -252,9 +251,6 @@ from routers.contact_verification_routes import (
 )
 from routers.winnings_routes import router as winnings_router, admin_router as winnings_admin_router
 from routers.cashout_routes import router as cashout_router, admin_router as cashout_admin_router
-from routers.promotion_routes import router as promotion_router, admin_router as promotion_admin_router
-from routers.promotion_draw_routes import router as promotion_draw_router
-from routers.promotion_source_analytics_routes import router as promotion_source_analytics_router
 from routers.signup_challenge_routes import router as signup_challenge_router, admin_router as signup_challenge_admin_router, ensure_signup_challenge_indexes
 
 app.include_router(country_public_router)
@@ -265,23 +261,6 @@ app.include_router(winnings_router)
 app.include_router(winnings_admin_router)
 app.include_router(cashout_router)
 app.include_router(cashout_admin_router)
-# This router also contains Free World admin tools, so filter only Paid World routes.
-_disabled_paid_admin_prefixes = (
-    '/api/admin/orders',
-    '/api/admin/payments',
-    '/api/admin/contests',
-    '/api/admin/winners',
-    '/api/admin/draw',
-    '/api/admin/live-contests',
-    '/api/admin/leaderboards/paid',
-)
-admin_router.routes = [
-    route for route in admin_router.routes
-    if not any(
-        route.path == prefix or route.path.startswith(prefix + '/')
-        for prefix in _disabled_paid_admin_prefixes
-    )
-]
 app.include_router(admin_router)
 app.include_router(marketing_public_router)
 app.include_router(meera_router)
@@ -296,10 +275,6 @@ app.include_router(wallet_router)
 app.include_router(acquisition_reports_router)
 app.include_router(dashboard_stats_router)
 app.include_router(activity_router)
-app.include_router(bonus_grants_router)
-from routers.offer_routes import admin_router as offers_admin_router, public_router as offers_public_router
-app.include_router(offers_public_router)
-app.include_router(offers_admin_router)
 from routers.consent_routes import admin_router as promo_consent_admin_router, user_router as promo_consent_user_router
 app.include_router(promo_consent_user_router)
 app.include_router(promo_consent_admin_router)
@@ -346,10 +321,6 @@ app.include_router(influencer_partner_router)
 app.include_router(influencer_public_router)
 app.include_router(contact_verification_admin_router)
 app.include_router(contact_verification_public_router)
-app.include_router(promotion_router)
-app.include_router(promotion_admin_router)
-app.include_router(promotion_draw_router)
-app.include_router(promotion_source_analytics_router)
 app.include_router(signup_challenge_router)
 app.include_router(signup_challenge_admin_router)
 
@@ -383,10 +354,42 @@ async def _ensure_future_world_gc_indexes():
         try:
             await ensure_world_gc_competition_indexes()
             from deps import get_db as _gdb
-            await ensure_draw_studio_indexes(_gdb())
         except Exception as e:
             import logging
             logging.warning(f'[startup] future world GC index setup failed: {e}')
+    _spawn(_bg())
+
+
+PURGED_PAID_COLLECTIONS = (
+    'contests', 'tickets', 'orders', 'payment_transactions', 'winners', 'winner_audit',
+    'promotion_tickets', 'promotion_entries', 'promotion_campaigns', 'promotion_draws',
+    'promotion_config', 'promotion_events', 'promotion_manual_winners', 'promotion_claims',
+    'draw_studio_recordings', 'draw_studio_plans', 'draw_studio_chunks', 'pw_media_uploads',
+    'pw_media_chunks', 'paid_contest_ticket_locks', 'paid_checkout_locks',
+    'paid_winner_publication', 'instant_win_reveals', 'bonus_grants', 'postal_entries',
+)
+
+
+@app.on_event('startup')
+async def _purge_removed_paid_features():
+    """Playdham: draws, tickets, mega draws, instant wins, daily draws, skill
+    contests, token top-ups and bonus tokens were removed permanently.
+    Drops their data once (idempotent marker in system_migrations)."""
+    from deps import get_db
+    async def _bg():
+        try:
+            db = get_db()
+            if await db.system_migrations.find_one({'_id': 'purge_paid_world_v1'}):
+                return
+            existing = set(await db.list_collection_names())
+            dropped = [c for c in PURGED_PAID_COLLECTIONS if c in existing]
+            for c in dropped:
+                await db.drop_collection(c)
+            await db.system_migrations.insert_one({'_id': 'purge_paid_world_v1', 'dropped': dropped,
+                                                   "at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc)})
+            logging.getLogger(__name__).info(f'[startup] removed paid-feature collections: {dropped}')
+        except Exception as e:
+            logging.getLogger(__name__).warning(f'[startup] paid-feature purge skipped: {e}')
     _spawn(_bg())
 
 

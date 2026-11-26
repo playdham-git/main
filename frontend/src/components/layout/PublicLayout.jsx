@@ -5,7 +5,7 @@ import SupportResources from '../SupportResources';
 
 export default function PublicLayout() {
   const { pathname } = useLocation();
-  const showFooter = pathname === '/' || pathname === '/choose-world' || pathname === '/paid-leagues';
+  const showFooter = pathname === '/';
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <Header />

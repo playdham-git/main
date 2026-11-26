@@ -23,10 +23,10 @@ BADGE_DEFAULTS = {"enabled": True, "text": "", "url": "/my-account/promotions"}
 TICKER_SETTINGS = "ticker"
 DEFAULT_TICKER_DURATION_SECONDS = 30
 FALLBACKS = [
-    {"id": "default:skill", "text": "Play Skill-Based Games", "icon": "🎉"},
-    {"id": "default:contests", "text": "Enter Exciting Contests", "icon": "⚡"},
-    {"id": "default:prizes", "text": "Win Amazing Prizes with Playdham", "icon": "🏆"},
-    {"id": "default:weekly", "text": "New contests every week — brand-new skill games each drop", "icon": "✨"},
+    {"id": "default:skill", "text": "100+ Free Games — No Deposit Needed", "icon": "🎉"},
+    {"id": "default:contests", "text": "Climb the Free World and Win Real Cash", "icon": "⚡"},
+    {"id": "default:prizes", "text": "Refer Friends, Earn Winnings", "icon": "🏆"},
+    {"id": "default:weekly", "text": "Unlimited levels in every game — play free, every day", "icon": "✨"},
 ]
 _TAGS = re.compile(r"[<>]")
 

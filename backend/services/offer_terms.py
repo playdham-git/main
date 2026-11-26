@@ -77,7 +77,7 @@ def referral_terms(settings: dict) -> dict:
         'enabled': bool(settings.get('referral_offer_enabled', True)),
         'audience': settings.get('referral_offer_audience') or 'new_users',
         'qualifying_topup_gbp': _num(settings.get('referral_qualifying_topup_gbp')),
-        'contest_entry_required': bool(settings.get('referral_contest_entry_required', True)),
+        'contest_entry_required': False,  # Playdham: no contests
         'referrer_reward_tokens': _num(settings.get('referral_reward_tokens')),
         'referred_reward_tokens': _num(settings.get('referral_referred_reward_tokens')),
         'expiry_days': _expiry_days(settings, 'referral'),
@@ -134,15 +134,11 @@ def signup_conditions_text(terms: dict) -> str:
 
 
 def referral_conditions_text(terms: dict) -> str:
-    steps = ["signs up with your code" if _num(terms['qualifying_topup_gbp']) == 0 else
-             f"signs up with your code, tops up {money(terms['qualifying_topup_gbp'])} or more in one verified payment"]
-    if terms.get('contest_entry_required'):
-        steps.append('enters at least one contest')
-    text = f"You earn {tokens_text(terms['referrer_reward_tokens'])} when your friend " + ' and '.join(steps) + '.'
+    text = (f"You earn {money(terms['referrer_reward_tokens'])} in cash winnings when your friend "
+            "signs up with your code. Winnings can be withdrawn from your wallet.")
     if _num(terms.get('referred_reward_tokens')) > 0:
-        text += f" Your friend also receives {tokens_text(terms['referred_reward_tokens'])}."
-    days = terms.get('expiry_days')
-    return text + (f' Reward tokens expire {days} days after they are credited.' if days else '')
+        text += f" Your friend also receives {money(terms['referred_reward_tokens'])} in winnings."
+    return text
 
 
 def public_offer(settings: dict) -> dict:

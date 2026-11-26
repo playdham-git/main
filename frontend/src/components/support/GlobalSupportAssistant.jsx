@@ -172,7 +172,7 @@ export default function GlobalSupportAssistant() {
   const staffArea = location.pathname.startsWith('/admin') || location.pathname.startsWith('/production');
   // Launcher only on the main Paid World / Free World screens and the signup page (an opened ticket view stays open).
   const path = location.pathname.replace(/\/+$/, '') || '/';
-  const allowedHere = ['/paid-leagues', '/world', '/free-world'].includes(path) || (path === '/login' && signupMode);
+  const allowedHere = ['/', '/world', '/free-world'].includes(path) || (path === '/login' && signupMode);
   if (!position || fullscreen || staffArea || (!allowedHere && !open)) return null;
 
   return (

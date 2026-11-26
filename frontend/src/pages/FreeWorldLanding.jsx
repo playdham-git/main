@@ -254,9 +254,8 @@ export default function FreeWorldLanding() {
             Enter Free World <ArrowRight className="w-4 h-4" />
           </Link>
           <p className="mt-4 text-sm text-slate-500">
-            Explore more: <Link to="/competitions" className="text-[#1BD961] hover:underline">Contests</Link>{' '}
-            · <Link to="/leaderboard" className="text-[#1BD961] hover:underline">Leaderboard</Link>{' '}
-            · <Link to="/winners" className="text-[#1BD961] hover:underline">Winners</Link>
+            Explore more: <Link to="/" className="text-[#1BD961] hover:underline">Free Games</Link>{' '}
+            · <Link to="/games/leaderboard" className="text-[#1BD961] hover:underline">Leaderboard</Link>
           </p>
         </div>
       </section>

@@ -20,24 +20,14 @@ const LINKS = [
    { to: '/admin/announcements', label: 'Announcement Management', icon: Megaphone, superOnly: true },
  ] },
  { group: 'Paid World', items: [
-   { to: '/admin/competitions', label: 'Contests', icon: Package },
-   { to: '/admin/live-contests', label: 'Live Contests', icon: ClipboardList },
    { to: '/admin/games', label: 'Games', icon: Gamepad2 },
    { to: '/admin/leaderboards', label: 'All Leaderboards', icon: Medal },
-   { to: '/admin/orders', label: 'Orders', icon: ShoppingBag },
-   { to: '/admin/payments', label: 'Payments', icon: CreditCard },
-   { to: '/admin/winners', label: 'Winners', icon: Trophy },
-   { to: '/admin/winner-selection', label: 'Winner Selection', icon: Trophy },
-   { to: '/admin/wallets', label: 'Wallets', icon: WalletIcon },
-   { to: '/admin/winnings-payouts', label: 'Winnings Payouts', icon: Banknote },
    { to: '/admin/cash-out', label: 'Cash Out', icon: Banknote },
  ] },
  { group: 'Free World', items: [
    { to: '/admin/free-world', label: 'Free World', icon: Trophy },
-   { to: '/admin/world-selection', label: 'World Selection Design', icon: Globe2, superOnly: true },
    { to: '/admin/world-gc-settings', label: 'GC Competition Settings', icon: CalendarCog, superOnly: true },
   { to: '/admin/leaderboards', label: 'Leaderboard', icon: Medal, superOnly: true },
-   { to: '/admin/special-challenge', label: 'Special Challenge', icon: Trophy },
    { to: '/admin/signup-challenge', label: 'Signup Challenge', icon: Gift, superOnly: true },
    { to: '/admin/free-games', label: 'Free Games (Stats & Ads)', icon: Gamepad2 },
  ] },
@@ -45,16 +35,12 @@ const LINKS = [
    { to: '/admin/alerts', label: 'Alerts', icon: Bell },
    { to: '/admin/gameplay-investigation', label: 'Gameplay Investigation', icon: ShieldCheck, superOnly: true },
    { to: '/admin/support', label: 'Customer Support', icon: LifeBuoy },
-   { to: '/admin/referrals', label: 'Referrals & Bonuses', icon: Gift },
+   { to: '/admin/referrals', label: 'Refer & Earn', icon: Gift },
    { to: '/admin/roles', label: 'Roles & Permissions', icon: ShieldCheck },
    { to: '/admin/kyc', label: 'KYC', icon: Shield },
-   { to: '/admin/operations', label: 'Production Operations', icon: ClipboardList },
-   { to: '/admin/prize-inventory', label: 'Prize Inventory', icon: Package },
   { to: '/admin/influencers', label: 'Influencers', icon: Handshake, adminOnly: true },
-  { to: '/admin/promotion', label: 'Promotions', icon: Gift, superOnly: true },
    { to: '/admin/legal', label: 'Legal Docs', icon: FileText },
    { to: '/admin/company', label: 'Company Settings', icon: Building2 },
-   { to: '/admin/postal', label: 'Postal Entries', icon: Mailbox },
  ] },
 ];
 
@@ -106,7 +92,6 @@ export default function AdminLayout() {
  ))}
  </nav>
  <div className="p-3 border-t border-white/10 space-y-1" onClick={onNav}>
- <Link to="/production" className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/70 hover:bg-white/5 hover:text-white"><Package className="w-4 h-4" /> Production Panel</Link>
  <button
  data-testid="admin-logout"
  onClick={async () => { await logout(); window.location.href = '/admin/login'; }}

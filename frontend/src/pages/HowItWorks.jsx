@@ -63,7 +63,7 @@ export default function HowItWorks() {
           ))}
         </div>
         <div className="text-center mt-10">
-          <Link to="/competitions">
+          <Link to="/">
             <button className="pl-btn-gold px-8 py-3 rounded-full font-extrabold">PLAY NOW</button>
           </Link>
         </div>

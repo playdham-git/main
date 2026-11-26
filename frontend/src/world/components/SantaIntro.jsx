@@ -13,7 +13,7 @@ const WISHES = [
   'here’s to a cracking New Year of high scores',
   'may every level open like a present today',
   'my elves say you’re on the nice list for prizes',
-  'may your stocking overflow with tokens',
+  'may your stocking overflow with wins',
   'wishing you snowflakes of luck in every game',
   'may your 2027 be merry, bright and full of champions’ glory',
   'let’s make this festive season your best season yet',

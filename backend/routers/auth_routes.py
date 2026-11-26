@@ -379,12 +379,6 @@ async def register(inp: RegisterInput, request: Request):
         from routers.referral_routes import qualify_zero_topup_referral
         await qualify_zero_topup_referral(db, r.referred_user_id)
 
-        # Promotion programme is independent from the token referral
-        # programme. A successful referred signup automatically receives its
-        # first promotion ticket; the referrer receives one extra ticket if
-        # already joined.
-        from routers.promotion_routes import auto_join_referred_signup
-        await auto_join_referred_signup(db, user.user_id)
 
     elif influencer_promo:
         # Influencer attribution only.
@@ -922,8 +916,6 @@ async def _apply_google_personal_referral(db, user_id: str, referral_code: str) 
                 }},
             )
 
-            from routers.promotion_routes import auto_join_referred_signup
-            await auto_join_referred_signup(db, user_id)
 
 
 class PasswordResetSendInput(BaseModel):

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { BadgeCheck, ShoppingCart, User, Menu, X, LogOut, Wallet as WalletIcon, ChevronDown } from 'lucide-react';
+import { BadgeCheck, User, Menu, X, LogOut, Wallet as WalletIcon, ChevronDown } from 'lucide-react';
 import { VerifiedReviewerBadge } from '../VerifiedReviewerBadge';
 import { Button } from '../ui/button';
 import {
@@ -11,17 +11,14 @@ import NotificationsBell from './NotificationsBell';
 import AnnouncementTicker from './AnnouncementTicker';
 import PrizeLeagueLogo from './PrizeLeagueLogo';
 import UserAvatar from '../UserAvatar';
-import TokenIcon from '../TokenIcon';
 import { useAuth } from '../../context/AuthContext';
 import { walletAPI } from '../../lib/api';
 import { tokenCount } from '../../lib/format';
 
 const NAV = [
- { label: 'Home', href: '/paid-leagues' },
- { label: 'Contests', href: '/competitions' },
- { label: 'Leaderboard', href: '/leaderboard' },
- { label: 'Free Games', href: '/games' },
- { label: 'Hall of Winners', href: '/winners' },
+ { label: 'Free Games', href: '/' },
+ { label: 'Free World', href: '/world' },
+ { label: 'Leaderboard', href: '/games/leaderboard' },
  { label: 'How It Works', href: '/how-it-works' },
  { label: 'Refer & Earn', href: '/refer' },
 ];
@@ -32,7 +29,6 @@ export default function Header() {
  const [signOutOpen, setSignOutOpen] = useState(false);
  const [balance, setBalance] = useState(null);
  const [walletSummary, setWalletSummary] = useState(null);
- const [cartCount, setCartCount] = useState(0);
  const { pathname } = useLocation();
  const { user, logout } = useAuth();
 const minimalWorldHeader =
@@ -41,26 +37,11 @@ const minimalWorldHeader =
  const isLoginHeader =
    pathname === '/login';
 
- // World Selection (/ and /choose-world) shares the Free World header.
  const isFreeWorldHeader =
-   pathname === '/world' ||
-   pathname === '/' ||
-   pathname === '/choose-world';
+   pathname === '/world';
  const profileRef = useRef(null);
  const freeProfileRef = useRef(null);
 
- // Cart badge
- useEffect(() => {
- const load = () => {
- const raw = localStorage.getItem('prizeleague_cart') || localStorage.getItem('gamezoo_cart');
- const cart = raw ? JSON.parse(raw) : [];
- setCartCount(cart.reduce((s, i) => s + i.qty, 0));
- };
- load();
- window.addEventListener('storage', load);
- const t = setInterval(load, 1500);
- return () => { window.removeEventListener('storage', load); clearInterval(t); };
- }, [pathname]);
 
  // Wallet balance
  useEffect(() => {
@@ -69,8 +50,7 @@ const minimalWorldHeader =
    setBalance(w.balance);
    const classified = w.source_classified === true;
    setWalletSummary({
-     tokens: classified ? Number(w.topup_tokens || 0) + Number(w.winning_tokens || 0) : Number(w.tokens ?? w.balance ?? 0),
-     bonus: classified ? Number(w.bonus_tokens || 0) + Number(w.winning_bonus_tokens || 0) : 0,
+     winnings: Number((classified ? w.winning_tokens : w.withdrawable_tokens) ?? w.withdrawable ?? 0),
    });
  }).catch(() => {}); };
  load();
@@ -146,13 +126,6 @@ const minimalWorldHeader =
        <>
         <div className="flex items-center gap-2 sm:gap-3 ml-auto">
 
-         <Link
-          to="/paid-leagues"
-          className="inline-flex items-center justify-center rounded-full border border-[#FFD54A]/40 bg-[#FFD54A]/10 px-3 sm:px-4 py-2 text-[#FFD54A] text-[11px] sm:text-sm font-extrabold tracking-wide hover:bg-[#FFD54A]/20 transition"
-          data-testid="login-header-real-world"
-         >
-          REAL WORLD
-         </Link>
 
          <Link
           to="/world"
@@ -217,7 +190,7 @@ const minimalWorldHeader =
  className={
   isFreeWorldHeader
    ? "!fixed !top-0 !left-0 !right-0 !z-[10060]"
-   : (pathname === '/' || pathname === '/paid-leagues') ? "sticky top-0 z-40 max-md:relative" : "sticky top-0 z-40"
+   : (pathname === '/') ? "sticky top-0 z-40 max-md:relative" : "sticky top-0 z-40"
  }
  data-testid="site-header"
 >
@@ -251,25 +224,20 @@ const minimalWorldHeader =
  to="/my-account/wallet"
  data-testid="header-wallet-chip"
  className={isFreeWorldHeader ? "hidden" : "hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[#FFD54A] text-xs font-bold transition"}
- title="Your token balance"
+ title="Your winnings"
  >
  <WalletIcon className="w-3.5 h-3.5" />
- {walletSummary === null ? '…' : <span className="flex flex-col leading-tight"><span className="inline-flex items-center gap-1">Tokens {tokenCount(walletSummary.tokens)} <TokenIcon className="h-3 w-3" /></span><span className="inline-flex items-center gap-1 text-emerald-300">Bonus {tokenCount(walletSummary.bonus)} <TokenIcon className="h-3 w-3" /></span></span>}
+ {walletSummary === null ? '…' : <span>Winnings ₹{tokenCount(walletSummary.winnings)}</span>}
  </Link>
  )}
 
  <span className="inline-flex"><NotificationsBell dark={isFreeWorldHeader} /></span>
 
- {/* Cart — hidden on mobile per spec; desktop unchanged in appearance */}
- <Link to="/cart" className={isFreeWorldHeader ? "hidden" : "hidden sm:inline-flex relative p-2 rounded-lg hover:bg-white/5"} aria-label="Cart" data-testid="header-cart">
- <ShoppingCart className="w-5 h-5 text-white/85" />
- {cartCount > 0 && <span className="absolute -top-1 -right-1 bg-[#FFD54A] text-slate-900 text-[10px] font-bold rounded-full h-4 min-w-[16px] flex items-center justify-center px-1">{cartCount}</span>}
- </Link>
 
  {/* Mobile coin balance opens the wallet. */}
  {user && (
  <Link to="/my-account/wallet" className={isFreeWorldHeader ? "hidden" : "sm:hidden text-[#FFD54A] text-sm font-bold px-2"} data-testid="mobile-coin-balance" aria-label="Open wallet">
- {walletSummary === null ? '…' : <span className="flex flex-col text-right leading-tight"><span>Tokens {tokenCount(walletSummary.tokens)}</span><span className="text-emerald-500">Bonus {tokenCount(walletSummary.bonus)}</span></span>}
+ {walletSummary === null ? '…' : <span>₹{tokenCount(walletSummary.winnings)}</span>}
  </Link>
  )}
 
@@ -364,12 +332,11 @@ const minimalWorldHeader =
      to="/my-account/wallet"
      data-testid="free-world-token-balance"
      className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD54A]/60 bg-gradient-to-b from-[#163b24] to-[#0a0b1a] px-2.5 py-1.5 text-[#FFDD42] shadow-[0_0_12px_rgba(255,202,31,0.25)] hover:border-[#FFE680] hover:shadow-[0_0_18px_rgba(255,202,31,0.4)] transition whitespace-nowrap"
-     title="Your token balance"
+     title="Your winnings"
    >
-     <TokenIcon className="h-3.5 w-3.5" />
+     <WalletIcon className="h-3.5 w-3.5" />
      <span className="flex flex-col text-right leading-tight" data-testid="free-world-token-balance-value">
-       <span className="text-[12px] sm:text-sm font-black">Tokens {walletSummary === null ? '…' : tokenCount(walletSummary.tokens)}</span>
-       <span className="text-[10px] font-black text-emerald-300">Bonus {walletSummary === null ? '…' : tokenCount(walletSummary.bonus)}</span>
+       <span className="text-[12px] sm:text-sm font-black">Winnings ₹{walletSummary === null ? '…' : tokenCount(walletSummary.winnings)}</span>
      </span>
    </Link>
  )}
@@ -543,7 +510,7 @@ const minimalWorldHeader =
  <AlertDialogHeader>
  <AlertDialogTitle>Sign out of Playdham?</AlertDialogTitle>
  <AlertDialogDescription>
- You&apos;ll need to sign in again to access your account, wallet and tickets.
+ You&apos;ll need to sign in again to access your account and wallet.
  </AlertDialogDescription>
  </AlertDialogHeader>
  <AlertDialogFooter>

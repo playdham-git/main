@@ -1,7 +1,6 @@
 import { VerifiedReviewerBadge } from '../../components/VerifiedReviewerBadge';
 import { useEffect, useState } from 'react';
 import { Clock, Crown, Lock } from 'lucide-react';
-import { TokenRulesButton } from './TokenRulesButton';
 import { worldGcCompetitionAPI } from '../../lib/api';
 import { GAME_CATALOG } from '../../lib/gameCatalog';
 import ShareMenu from '../../components/ShareMenu';
@@ -59,7 +58,7 @@ export function LevelLeaderboardPanel({ gcNumber, boards, isMine, initialLevel }
         {!enabled.length && <p className="mt-3 text-sm text-slate-500" data-testid="lb-level-none">No level leaderboards for this GC. {upcoming ? `${upcoming} Every-Level levels are scheduled; rankings appear when each level opens.` : 'Level rankings appear only for Every-Level competitions that have opened.'}</p>}
       </div>
       {board && <div className="pl-global-lb-card pl-global-lb-rankings" data-testid="lb-level-board">
-        <div className="pl-global-lb-rankhead"><h2>LEVEL {board.level} RANKINGS</h2><span className="flex items-center gap-2"><TokenRulesButton rewards={board.rewards} /><ShareMenu path={`/world?leaderboard=1&view=level&gc=${gcNumber}&level=${board.level}`} title={`Free World Championship ${gcNumber} Level ${board.level}`} subtitle="Top 5 level standings" rows={board.leaderboard.slice(0, 5).map((row) => ({ rank: row.rank, name: row.user_name || 'Player', result: `${(Number(row.duration_ms || 0) / 1000).toFixed(2)}s` }))} maxRows={5} label="Share Level leaderboard" /><span className="pl-global-lb-updates" data-testid="lb-level-status">{board.status}</span></span></div>
+        <div className="pl-global-lb-rankhead"><h2>LEVEL {board.level} RANKINGS</h2><span className="flex items-center gap-2"><ShareMenu path={`/world?leaderboard=1&view=level&gc=${gcNumber}&level=${board.level}`} title={`Free World Championship ${gcNumber} Level ${board.level}`} subtitle="Top 5 level standings" rows={board.leaderboard.slice(0, 5).map((row) => ({ rank: row.rank, name: row.user_name || 'Player', result: `${(Number(row.duration_ms || 0) / 1000).toFixed(2)}s` }))} maxRows={5} label="Share Level leaderboard" /><span className="pl-global-lb-updates" data-testid="lb-level-status">{board.status}</span></span></div>
         <div className="mb-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
           <div className="rounded-xl bg-[var(--fw-soft)] p-2"><div className="text-slate-500">Game</div><b data-testid="lb-level-game">{gameName(board.game_id)}</b></div>
           <div className="rounded-xl bg-[var(--fw-soft)] p-2"><div className="text-slate-500">Your best</div><b className="font-mono" data-testid="lb-level-my-best">{fmt(board.mine?.personal_best_ms)}</b></div>

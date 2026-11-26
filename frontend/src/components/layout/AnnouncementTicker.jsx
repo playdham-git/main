@@ -16,10 +16,10 @@ import { api, contestsAPI } from '../../lib/api';
  *     Championship is finalized yet.
  */
 const PROMO_ITEMS = [
-  { icon: '🎉', text: 'Play Skill-Based Games' },
-  { icon: '⚡', text: 'Enter Exciting Contests' },
-  { icon: '🏆', text: 'Win Amazing Prizes with Playdham' },
-  { icon: '✨', text: 'New contests every week — brand-new skill games each drop' },
+  { icon: '🎉', text: '100+ Free Games — No Deposit Needed' },
+  { icon: '⚡', text: 'Climb the Free World and Win Real Cash' },
+  { icon: '🏆', text: 'Refer Friends, Earn Winnings' },
+  { icon: '✨', text: 'Unlimited levels in every game — play free, every day' },
 ];
 
 function formatPrize(amount, currency) {
