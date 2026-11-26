@@ -662,7 +662,7 @@ async def wallet_report(request: Request, include_staff: bool = False, include_t
     result = {
         'generated_at': now.isoformat(),
         'scope': {'staff_included': include_staff, 'test_accounts_included': include_test, 'wallets': wallets.get('wallets', 0)},
-        'units': 'Token figures are tokens (1 token = \u00a31 only when cashed out). INR figures are real money. They are never added together.',
+        'units': 'Token figures are tokens (1 token = \u20b91 only when cashed out). INR figures are real money. They are never added together.',
         'bonus_tokens': {
             'available': available, 'issued': issued,
             'spent_total': bonus_spent_known if unclassified_spend_rows == 0 else None,

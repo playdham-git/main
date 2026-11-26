@@ -53,7 +53,7 @@ def _signup_pending_reason(terms: dict, user: dict) -> str:
 
 def _topup_pending_reason(terms: dict) -> str:
     minimum = terms.get('topup_minimum_gbp') or 0
-    return f'Make a qualifying top-up of \u00a3{minimum:g} or more' if minimum else 'Make a qualifying top-up'
+    return f'Make a qualifying top-up of \u20b9{minimum:g} or more' if minimum else 'Make a qualifying top-up'
 
 
 async def promotion_rows(db, users: list[dict]) -> list[dict]:

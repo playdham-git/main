@@ -23,7 +23,7 @@ def _num(value) -> float:
 
 def money(value) -> str:
     value = _num(value)
-    return f'\u00a3{value:g}' if value == int(value) else f'\u00a3{value:.2f}'
+    return f'\u20b9{value:g}' if value == int(value) else f'\u20b9{value:.2f}'
 
 
 def tokens_text(value) -> str:

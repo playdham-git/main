@@ -22,9 +22,9 @@ function build(name, h, satCap, style) {
     soft: hsl(h, s(70), tint), line: hsl(h, s(45), 86) };
 }
 
-export const DEFAULT_THEME_ID = 'royal-purple-classic';
-const DEFAULT_COLOURS = { accent: '#6724c7', accentStrong: '#5620bd', accentSoft: '#f1edff', ink: '#071226',
-  muted: '#39465a', card: '#ffffff', soft: '#fbf9ff', line: '#d8c8fa' };
+export const DEFAULT_THEME_ID = 'emerald-classic';
+const DEFAULT_COLOURS = { accent: '#16a34a', accentStrong: '#15803d', accentSoft: '#ecfdf3', ink: '#071226',
+  muted: '#39465a', card: '#ffffff', soft: '#f7fdf9', line: '#c6f0d5' };
 
 export const WORLD_THEMES = HUES.flatMap(([name, h, cap]) => STYLES.map((style) => {
   const id = `${name}-${style}`.toLowerCase().replace(/\s+/g, '-');

@@ -2527,7 +2527,7 @@ class WorldUiThemeInput(BaseModel):
 @public_router.get("/ui-theme")
 async def public_ui_theme():
     doc = await get_db().world_settings.find_one({"_id": "ui_theme", "season_id": WORLD_SEASON_ID}, {"_id": 0}) or {}
-    return {"theme_id": doc.get("theme_id", "royal-purple-classic")}
+    return {"theme_id": doc.get("theme_id", "emerald-classic")}
 
 
 @admin_router.put("/ui-theme")

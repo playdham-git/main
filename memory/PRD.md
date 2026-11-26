@@ -1,3 +1,13 @@
+## India launch round (2026-11, preview only, NOT deployed)
+- Super admin adminplaydham@gmail.com (PL10000) via scripts/bootstrap_admin.py (preview DB only).
+- Worlds "not opening": root cause = imported repo had no .env so backend crashed; fixed. Selector/Free World verified (iteration_74). Paid World routes intentionally disabled earlier (empty /paid-leagues).
+- India copy: £->₹, en-GB->en-IN, GBP->INR (display), UK->India across frontend/backend copy + legal (company entity/address/number kept). Home country in services/country_policy.py = IN (+91); otp_verify.normalize_phone India-first. Stripe top-up internals still GBP. "UK time" texts kept (scheduler on Europe/London).
+- Free World prizes: CHAMPION_BASE_RANK_PRIZES 250/100/75/50/25 x (1+(stage-1)*0.2) => Ch1 ₹500, +₹100 each, pool ₹5,45,000; seed amount 400+100n INR; world default currency INR.
+- Domain: playdham.com (canonical/OG/sitemap/emails), CORS allows playdham.com + playdham.co.in.
+- Green theme: purple hues → green via /root/brand/green.py-style hue shift (games dir excluded), dark bg #071A10/#0D2A1A, world game theme default 'emerald-classic', logo/icons recoloured green+gold.
+- India map theme: 'india' in MapThemeInput + MapThemeToggle button + world/styles/indiaMaps.css + world/assets/india/champ-1..10.jpg (1-5 native 4K nano-banana-pro, 6-10 upscaled to 3392x5056 — Universal Key fal credits ran out). Default theme left 'festive'.
+- Legal docs re-seeded in preview (drafts; admin must publish).
+
 ## Rebrand to Playdham (2026-11, preview only, NOT deployed)
 - Product: Playdham — free games + skill-based games, users can win money, no deposit required. Launch India first (INR), other countries later per policy. Web app first, mobile app later. User: "don't touch anything" -> branding only, no logic changes.
 - New assets: `public/logo.png` (purple/gold "P" controller emblem, 406x512, transparent, BRAND.logoAspect 406/512, ?v=6), favicon/pwa-192/pwa-512/maskable (gold P + crown on purple), `og-image.png`, `og-free-world.png` patched, world-selector mobile/tablet webp header patched to PLAYDHAM.

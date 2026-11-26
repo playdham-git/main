@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { adminAPI } from '../../lib/api';
-import { TrendingUp, Users, Ticket, PoundSterling, Eye, UserPlus, Trophy, Wallet, Clock3, Target } from 'lucide-react';
+import { TrendingUp, Users, Ticket, IndianRupee, Eye, UserPlus, Trophy, Wallet, Clock3, Target } from 'lucide-react';
 import { gbp } from '../../lib/format';
 import PeriodFilter, { periodLabel, reportPath, usePeriod } from '../../components/admin/PeriodFilter';
 import DashboardDetails from './DashboardDetails';
@@ -131,7 +131,7 @@ export default function Dashboard() {
           <div className="grid sm:grid-cols-2 gap-3">
             <Stat label="Scores" value={(paidWorld.scores || 0).toLocaleString()} sub={periodLabel(period)} Icon={Trophy} gradient="from-green-500 to-lime-600" active={selectedMetric === 'paid_scores'} onClick={() => selectMetric('paid_scores')} />
             <Stat label="Orders" value={(paidWorld.orders || 0).toLocaleString()} sub={periodLabel(period)} Icon={Ticket} gradient="from-emerald-500 to-green-600" active={selectedMetric === 'orders'} onClick={() => selectMetric('orders')} />
-            <Stat label="Revenue" value={gbp(paidWorld.revenue || 0)} sub={periodLabel(period)} Icon={PoundSterling} gradient="from-green-500 to-green-700" active={selectedMetric === 'revenue'} onClick={() => selectMetric('revenue')} />
+            <Stat label="Revenue" value={gbp(paidWorld.revenue || 0)} sub={periodLabel(period)} Icon={IndianRupee} gradient="from-green-500 to-green-700" active={selectedMetric === 'revenue'} onClick={() => selectMetric('revenue')} />
             <Stat label="Prize payouts" value={gbp(paidWorld.winnings_paid || 0)} sub={periodLabel(period)} Icon={Wallet} gradient="from-rose-500 to-orange-500" active={selectedMetric === 'paid_winnings'} onClick={() => selectMetric('paid_winnings')} />
           </div>
         </div>
@@ -145,7 +145,7 @@ export default function Dashboard() {
             <Stat label="Champion scores" value={(freeWorld.scores || 0).toLocaleString()} sub={periodLabel(period)} Icon={Trophy} gradient="from-emerald-500 to-teal-600" active={selectedMetric === 'free_scores'} onClick={() => selectMetric('free_scores')} />
             <Stat label="Level attempts" value={(freeWorld.level_attempts || 0).toLocaleString()} sub={periodLabel(period)} Icon={Clock3} gradient="from-cyan-500 to-sky-600" active={selectedMetric === 'free_level_attempts'} onClick={() => selectMetric('free_level_attempts')} />
             <Stat label="Token spend" value={(freeWorld.token_spend || 0).toLocaleString()} sub={periodLabel(period)} Icon={Wallet} gradient="from-amber-500 to-orange-600" active={selectedMetric === 'free_token_spend'} onClick={() => selectMetric('free_token_spend')} />
-            <Stat label="Winnings paid" value={gbp(freeWorld.winnings_paid || 0)} sub={periodLabel(period)} Icon={PoundSterling} gradient="from-rose-500 to-red-600" active={selectedMetric === 'free_winnings'} onClick={() => selectMetric('free_winnings')} />
+            <Stat label="Winnings paid" value={gbp(freeWorld.winnings_paid || 0)} sub={periodLabel(period)} Icon={IndianRupee} gradient="from-rose-500 to-red-600" active={selectedMetric === 'free_winnings'} onClick={() => selectMetric('free_winnings')} />
           </div>
         </div>
       </div>
@@ -161,7 +161,7 @@ export default function Dashboard() {
           <Stat testid="ic-visitors" label="Unique visitors" value={dash(challenge.unique_visitors)} sub={periodLabel(period)} Icon={Users} gradient="from-lime-500 to-green-600" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
           <Stat testid="ic-participants" label="Participants" value={dash(challenge.participants)} sub="Unique players who started an attempt" Icon={Trophy} gradient="from-emerald-500 to-teal-600" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
           <Stat testid="ic-entries" label="Contest entries" value={dash(challenge.entries)} sub="Challenge attempts entered" Icon={Ticket} gradient="from-emerald-500 to-green-600" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
-          <Stat testid="ic-revenue" label="Revenue (entry tokens)" value={review ? `${num(challenge.revenue_tokens)} tokens` : '…'} sub={review ? `Top-up ${num(challenge.token_spend_by_category?.topup_tokens)} · Bonus ${num(challenge.token_spend_by_category?.bonus_tokens)} · Winning ${num(challenge.token_spend_by_category?.winning_tokens)}` : ''} Icon={PoundSterling} gradient="from-green-500 to-green-700" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
+          <Stat testid="ic-revenue" label="Revenue (entry tokens)" value={review ? `${num(challenge.revenue_tokens)} tokens` : '…'} sub={review ? `Top-up ${num(challenge.token_spend_by_category?.topup_tokens)} · Bonus ${num(challenge.token_spend_by_category?.bonus_tokens)} · Winning ${num(challenge.token_spend_by_category?.winning_tokens)}` : ''} Icon={IndianRupee} gradient="from-green-500 to-green-700" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
           <Stat testid="ic-conversions" label="Conversions" value={dash(challenge.conversions?.visitors_to_players_pct, pct)} sub={review ? `Visitor to player · completed ${pct(challenge.conversions?.players_to_completed_pct)}` : ''} Icon={Target} gradient="from-rose-500 to-pink-600" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
           <Stat testid="ic-rewards" label="Rewards credited" value={inr(summary?.impossible_challenges?.winnings_awarded_inr ?? 0)} sub={`${num(summary?.impossible_challenges?.winnings_credits ?? 0)} rewards`} Icon={Wallet} gradient="from-rose-500 to-orange-500" onClick={() => openReport({ tab: 'worlds', world: 'impossible_challenges' })} />
         </div>

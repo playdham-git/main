@@ -1,7 +1,7 @@
 import { SITE_STATS } from '../../mock/mockData';
-import { Trophy, BadgePoundSterling, Users, Sparkles, Coins } from 'lucide-react';
+import { Trophy, BadgeIndianRupee, Users, Sparkles, Coins } from 'lucide-react';
 
-const iconMap = { Trophy, BadgePoundSterling, Users, Sparkles, Coins };
+const iconMap = { Trophy, BadgePoundSterling: BadgeIndianRupee, BadgeIndianRupee, Users, Sparkles, Coins };
 
 export default function StatsBar() {
   return (

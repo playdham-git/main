@@ -1,0 +1,49 @@
+{
+  "summary": "Playdham India launch tested. Backend: 13/13 passed (admin login, map theme india round-trip with 422 for bad theme and 401/403 without auth, champion prizes stage1=500 INR / stage2=600 / stage10=1400, final-prize formula 250/100/75/50/25 x (1+(n-1)*0.2), normalize_phone for 10-digit/0-prefix/91-prefix/+91 numbers, /api/auth/otp/send gives 503 'Verification service not configured' because Twilio is not set up, invalid number gives 400, password-reset by phone gives 200). Frontend: the world selector bug is FIXED. Desktop 1920 and mobile 390, logged out and logged in: 'Enter Free World' goes to /world and level-1 renders. 'Enter Paid Leagues' goes to /paid-leagues, which shows an empty hero and 'No verified real-prize winners yet', as expected. /choose-world works the same way. Super admin can log in via /login and /admin/login, and /admin loads. Tapping level 1 opens the Number Sequence intro with Skip Demo / Play Demo. The Admin Free World Map Theme section has Festive/India/Original buttons. India saves ('Saved...'), the public API returns india, and /world shows the India images (sections 8-10 checked, image files load with 200). The theme was set back to festive afterwards and the API confirms it. The Championship 1 node shows ₹500, the prize pool shows ₹5,45,000, and championships 10/11 show ₹1,400/₹1,500. The leaderboard multiplier modal is correct (₹250 x 1.2 = ₹300). Problems found: the leaderboard PRIZE CALCULATION card shows the wrong base prizes, the /refer page shows £, the Free World game screens are still purple, and the /admin-login route does not exist.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /refer (services/offer_terms.py money())", "issue": "money() still formats with \\u00a3, so the /refer page shows 'tops up £10 or more'. services/promo_status.py:56 also builds 'qualifying top-up of \\u00a3...'. admin_dashboard_stats_routes.py:665 units text says '1 token = \\u00a31'."},
+      {"endpoint": "POST /api/auth/otp/send", "issue": "Returns 503 'Verification service not configured' because Twilio is not configured in preview (expected). Phone normalisation itself works: 9876543210 becomes +919876543210, and invalid numbers get a clear 400."},
+      {"endpoint": "auth_routes._phone_variants", "issue": "Only builds legacy variants for +44 numbers. Indian users stored as 0XXXXXXXXXX would not be matched for password reset. Low risk because a fresh DB stores E.164."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "FreeWorldLeaderboard PRIZE CALCULATION card (lines ~269-277)", "issue": "Hardcoded base prizes ₹50/₹20/₹15/₹10/₹5 do not match BASE_PRIZES (250/100/75/50/25) or the backend. The brief expects 1st ₹250. The 'More' multiplier modal is correct. Fix: render from BASE_PRIZES with gbp0().", "selector": ".pl-global-lb-prizecalc", "priority": "HIGH"},
+      {"component": "Routing", "issue": "/admin-login (the path listed in test_credentials.md) has no route and shows a blank page. The real route is /admin/login. There is also no catch-all 404 route, so unknown paths (e.g. /register, /signup, /contact, /about) render a blank white page.", "selector": "App.js routes", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Free World level intro / game screens (fwv3)", "issues": ["Still purple: Play Demo is linear-gradient(#6724c7 to #5620bd), and Skip Demo text, the number icons and the info icon are purple. Cause: lib/worldThemes.js DEFAULT_THEME_ID='royal-purple-classic' with DEFAULT_COLOURS accent '#6724c7'. The default needs to be green to match 'purple to light green everywhere'."]},
+      {"screen": "/world (logged in, desktop)", "issues": ["The floating chatbot (Meera) button sits on top of the map zoom '+' control on the left side, so zoom-in is hidden and can't be clicked. Logged out, the chatbot is on the right."]},
+      {"screen": "Admin dashboard + home StatsBar", "issues": ["Revenue / Winnings paid cards use the lucide PoundSterling icon (£ glyph) next to ₹ values (pages/admin/Dashboard.jsx, components/home/StatsBar.jsx). Swap to IndianRupee."]},
+      {"screen": "Footer 'FREE SUPPORT & ADVICE'", "issues": ["Links only UK services (National Debtline, StepChange, MoneyHelper, GamCare) on an India-first launch (components/SupportResources.jsx)."]},
+      {"screen": "Legal pages /legal/terms, /legal/privacy", "issues": ["The preview DB has every legal doc as an unpublished draft, so the pages show 'Not published yet'. The seed text in legal_docs_seed.py does contain the India copy. An admin must publish the docs before the copy is visible."]},
+      {"screen": "Global", "issues": ["The analytics consent banner and the 'Install Playdham' PWA banner both sit over the bottom middle of /world and the world selector. They partly cover the bottom nav and the Enter buttons until dismissed. Clicks on the main selector cards still work."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_playdham_india_launch.py", "/app/test_reports/pytest/playdham_india.xml"],
+  "action_items": [
+    "FreeWorldLeaderboard.jsx PRIZE CALCULATION: replace hardcoded ₹50/20/15/10/5 with BASE_PRIZES values (₹250/₹100/₹75/₹50/₹25)",
+    "services/offer_terms.py money() and services/promo_status.py: switch \\u00a3 to ₹ (the /refer page shows 'tops up £10')",
+    "lib/worldThemes.js: make the default Free World theme green (DEFAULT_THEME_ID/DEFAULT_COLOURS are still royal purple #6724c7), so the game intro / Play Demo is no longer purple",
+    "Add a /admin-login route that redirects to /admin/login (or fix test_credentials.md), and add a catch-all 404/redirect route instead of a blank page",
+    "Move the chatbot launcher on /world (logged in) so it no longer covers the zoom + control",
+    "Replace PoundSterling icons with IndianRupee in admin Dashboard and StatsBar",
+    "Optional: swap the UK support charities in SupportResources.jsx for Indian equivalents; add data-testids to the AdminLogin inputs/submit"
+  ],
+  "critical_code_review_comments": [
+    "Two separate sources of truth for prizes in FreeWorldLeaderboard (BASE_PRIZES constant vs hardcoded JSX). Derive the card from the constant.",
+    "WorldCanvas championDisplayPrize (400+100n) and backend seed amount (400+number*100) are duplicated formulas. Consider getting them from the API.",
+    "world_routes.py is >13k lines, far beyond the size guideline. Split it into modules.",
+    "AdminLogin.jsx inputs and button have no data-testid"
+  ],
+  "updated_files": ["/app/backend/tests/test_playdham_india_launch.py"],
+  "success_rate": {"backend": "100% (13/13)", "frontend": "~85% (core flows pass; leaderboard prize card wrong, purple game theme, /admin-login blank)"},
+  "test_credentials": "adminplaydham@gmail.com / Herts@910022 works on /login and /admin/login. /admin-login is NOT a valid route.",
+  "seed_data_creation": "None. Map theme was switched to india for the test and restored to festive (verified via GET /api/world/public/map-theme). OTP send attempts for 9876543210 may have written otp_attempts rows only if Twilio had succeeded, which it did not (503).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run the live tests with: cd /app/backend && python -m pytest tests/test_playdham_india_launch.py -n 0 --noconftest (the repo conftest forces an isolated loopback backend on :8002 and skips everything otherwise). The world selector uses button[aria-label='Enter Free World'/'Enter Paid Leagues'] (.world-selector-hit). The admin login route is /admin/login. The /world leaderboard opens via [data-testid=plworld-nav-leaderboard] (the world-nav-leaderboard element is hidden). Map sections are virtualised, so only sections near the viewport get background-image."
+}
