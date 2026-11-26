@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Gift } from 'lucide-react';
 
 const n = (v) => Number(v || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
-const dateText = (iso) => new Date(iso).toLocaleDateString('en-IN', { timeZone: 'Europe/London', day: 'numeric', month: 'long', year: 'numeric' });
+const dateText = (iso) => new Date(iso).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' });
 
 function expiresIn(iso, now = Date.now()) {
   const ms = new Date(iso).getTime() - now;

@@ -31,11 +31,11 @@ import { FreeWorldPauseControl } from '../../components/admin/FreeWorldPauseCont
 import { Button } from '../../components/ui/button';
 import { useToast } from '../../hooks/use-toast';
 
-// Fixed production launch target: 15 September 2026, 00:00 Europe/London.
-// 15 Sep is inside British Summer Time (UTC+1) → send +01:00 offset.
-// The backend re-validates against WORLD_SEASON_START_MUST_BE_UK_MIDNIGHT.
-const SEASON_START_LOCAL_ISO = '2026-09-15T00:00:00+01:00';
-const SEASON_START_LABEL = '15 September 2026, 00:00 Europe/London';
+// Fixed production launch target: 15 September 2026, 00:00 India time (IST).
+// IST is UTC+5:30 all year (no daylight saving) → send +05:30 offset.
+// The backend re-validates against WORLD_SEASON_START_MUST_BE_IST_MIDNIGHT.
+const SEASON_START_LOCAL_ISO = '2026-09-15T00:00:00+05:30';
+const SEASON_START_LABEL = '15 September 2026, 00:00 India time (IST)';
 const CONFIRM_PHRASE = 'CONFIRM SEASON LAUNCH';
 
 const fmtCountdown = (ms) => {
@@ -64,7 +64,7 @@ const ukDate = (value, withTime = true) => {
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return '—';
   return d.toLocaleString('en-IN', {
-    timeZone: 'Europe/London',
+    timeZone: 'Asia/Kolkata',
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -592,7 +592,7 @@ export default function FreeWorldAdmin() {
                     <b data-testid="c1-countdown" className="font-mono font-black">
                       <LiveCountdown targetMs={new Date(c1.start_at).getTime()} offset={serverOffset} />
                     </b>
-                    {' '}· {ukDate(c1.start_at)} (Europe/London)
+                    {' '}· {ukDate(c1.start_at)} (IST)
                   </div>
                 </div>
               )}
@@ -667,7 +667,7 @@ export default function FreeWorldAdmin() {
               </Button>
             )}
             <span className="text-xs text-slate-400">
-              {schedule?.scheduled ? 'Scheduled' : 'Preview'} · times Europe/London
+              {schedule?.scheduled ? 'Scheduled' : 'Preview'} · times IST (India)
             </span>
           </div>
         </div>

@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 from fastapi import HTTPException
 
 # All reports are bucketed in the UK business timezone; timestamps are stored in UTC.
-REPORT_TZ_NAME = 'Europe/London'
+REPORT_TZ_NAME = 'Asia/Kolkata'
 REPORT_TZ = ZoneInfo(REPORT_TZ_NAME)
 
 # Server-verified roles whose activity is internal, never public traffic.

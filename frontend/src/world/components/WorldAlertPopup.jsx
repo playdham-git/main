@@ -114,7 +114,7 @@ export default function WorldAlertPopup() {
   if (!user || !current) return null;
 
   const dateStr = current.created_at
-    ? new Date(current.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' })
+    ? new Date(current.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
     : '';
 
   // Full-screen detail view.

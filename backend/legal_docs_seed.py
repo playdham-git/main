@@ -317,7 +317,7 @@ LEGAL_DOCS = [
                  'You may set deposit limits, time-out periods or self-exclude via Preferences → Play Limits.'),
                 ('3. Awareness',
                  'Skill competitions are for entertainment. Spend only what you can afford. If your participation '
-                 'is affecting your finances or wellbeing please reach out to independent support (e.g. Citizens Advice, GamCare).'),
+                 'is affecting your finances or wellbeing please reach out to independent support (e.g. Tele MANAS on 14416, iCall on 9152987821, or the National Consumer Helpline on 1915).'),
                 ('4. Vulnerable customers',
                  'We follow a documented Vulnerable Customer Policy — contact support if you would like additional protections applied.'),
             ],

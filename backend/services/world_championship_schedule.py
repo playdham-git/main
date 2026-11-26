@@ -5,15 +5,14 @@ Authoritative timing rules:
 
 - 100 Championships
 - 10 numbered levels per Championship
-- Level 1 opens on Championship Day 0 at 00:00 Europe/London
+- Level 1 opens on Championship Day 0 at 00:00 Asia/Kolkata (IST)
 - Levels 2-10 open daily at local midnight
-- Champion opens Day 10 at 00:00 Europe/London
-- Champion closes Day 11 at 22:00 Europe/London
+- Champion opens Day 10 at 00:00 Asia/Kolkata (IST)
+- Champion closes Day 11 at 22:00 Asia/Kolkata (IST)
 - Day 11 22:00 -> Day 12 00:00 is the results/reset gap
-- Next Championship starts Day 12 at 00:00 Europe/London
+- Next Championship starts Day 12 at 00:00 Asia/Kolkata (IST)
 
-All calendar calculations use Europe/London wall-clock dates so
-BST/GMT changes do not move midnight unlocks to 23:00 or 01:00.
+All calendar calculations use Asia/Kolkata (IST) wall-clock dates.
 """
 
 from __future__ import annotations
@@ -28,7 +27,9 @@ from datetime import (
 from zoneinfo import ZoneInfo
 
 
-LONDON_TZ = ZoneInfo("Europe/London")
+# India launch: the whole Free World calendar runs on Indian Standard Time.
+# (Name kept for compatibility with existing imports.)
+LONDON_TZ = ZoneInfo("Asia/Kolkata")
 
 SEASON_CHAMPIONSHIP_COUNT = 100
 LEVELS_PER_CHAMPIONSHIP = 10
@@ -77,7 +78,7 @@ def london_calendar_datetime(
     minute: int = 0,
 ) -> datetime:
     """
-    Return an aware UTC datetime for a Europe/London
+    Return an aware UTC datetime for an Asia/Kolkata (IST)
     calendar-day offset from the Season start date.
     """
 

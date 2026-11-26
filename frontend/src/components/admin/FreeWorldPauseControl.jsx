@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { PauseCircle, PlayCircle } from 'lucide-react';
 import { worldGcCompetitionAdminAPI } from '../../lib/api';
 
-const londonTime = (value) => (value ? new Date(value).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '—');
+const londonTime = (value) => (value ? new Date(value).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—');
 const errorText = (e) => {
   const detail = e?.response?.data?.detail;
   return typeof detail === 'string' ? detail : detail?.message || 'Request failed.';
@@ -38,7 +38,7 @@ export const FreeWorldPauseControl = () => {
         <div>
           <h2 className="font-extrabold text-lg text-slate-900">Free World gameplay</h2>
           <p className="text-sm text-slate-600" data-testid="free-world-pause-state">
-            {paused ? `Paused since ${londonTime(status.state.paused_at)} (UK). New attempts, finalization and reward crediting are blocked.` : 'Running normally.'}
+            {paused ? `Paused since ${londonTime(status.state.paused_at)} (IST). New attempts, finalization and reward crediting are blocked.` : 'Running normally.'}
           </p>
         </div>
         {paused

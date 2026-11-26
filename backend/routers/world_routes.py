@@ -93,7 +93,7 @@ CHAMPION_TOKEN_RETRY_COST = 1
 CHAMPION_PAID_QUALIFICATION_FEATURE_ENABLED = False
 CHAMPION_PAID_QUALIFICATION_START_STAGE = 3
 
-WORLD_TIMEZONE = "Europe/London"
+WORLD_TIMEZONE = "Asia/Kolkata"
 
 
 def _utcnow():
@@ -236,6 +236,30 @@ class ChampionPrizeUpdate(BaseModel):
         min_length=3,
         max_length=3,
     )
+
+
+async def _realign_season_to_ist(db) -> None:
+    """One-time India launch migration: a Season launched on the old
+    Europe/London calendar is moved to India midnight (IST) so every
+    level / Champion unlock happens at 00:00 IST. Idempotent."""
+    setting = await db.world_settings.find_one({"_id": "active_global_contest"})
+    if not setting or setting.get("season_tz") == "Asia/Kolkata":
+        return
+    start = _ensure_aware_datetime(setting.get("season_start_at"))
+    if start is None:
+        await db.world_settings.update_one({"_id": "active_global_contest"}, {"$set": {"season_tz": "Asia/Kolkata"}})
+        return
+    aligned = championship_window(start, 1)["start_at"]
+    patch = {"season_tz": "Asia/Kolkata", "season_tz_migrated_at": datetime.now(timezone.utc)}
+    if ensure_utc(start) != aligned:
+        patch["season_start_at"] = aligned
+        patch["season_start_at_pre_ist"] = start
+        first = championship_window(aligned, 1)
+        await db.world_global_contests.update_one(
+            {"season_id": WORLD_SEASON_ID, "contest_number": 1, "start_at": {"$ne": None}},
+            {"$set": {"start_at": aligned, "end_at": first["champion_closes_at"]}},
+        )
+    await db.world_settings.update_one({"_id": "active_global_contest"}, {"$set": patch})
 
 
 async def ensure_world_indexes():
@@ -474,6 +498,13 @@ async def ensure_world_indexes():
         },
         name="world_progress_user_unique",
     )
+
+    # India launch: move an already-launched Season onto IST midnight (once).
+    try:
+        await _realign_season_to_ist(db)
+    except Exception as exc:  # never block startup
+        logging.getLogger(__name__).warning("[world] IST realign skipped: %s", exc)
+
 
 
 @request_memo
@@ -1547,9 +1578,9 @@ async def activate_admin_world_contest(
         1,
     )
 
-    # Season 1 schedule is defined by Europe/London calendar days.
+    # Season 1 schedule is defined by Asia/Kolkata (IST) calendar days.
     # Admin may choose the launch DATE, but the launch time is
-    # authoritative UK local midnight.
+    # authoritative India midnight.
     if (
         ensure_utc(season_start_at)
         != first_window["start_at"]
@@ -1558,12 +1589,12 @@ async def activate_admin_world_contest(
             status_code=422,
             detail={
                 "code":
-                    "WORLD_SEASON_START_MUST_BE_UK_MIDNIGHT",
+                    "WORLD_SEASON_START_MUST_BE_IST_MIDNIGHT",
 
                 "message":
                     (
                         "Season 1 must start at 00:00 "
-                        "Europe/London."
+                        "India time (IST)."
                     ),
 
                 "authoritative_start_at":
@@ -1989,7 +2020,7 @@ async def admin_world_season_schedule(
     authoritative season start using championship_window(). Never mutates.
     If the season is scheduled, its start is used; otherwise an optional
     ?preview_start=<ISO> lets the admin preview a prospective launch date.
-    All datetimes are returned as UTC ISO; the admin UI renders Europe/London.
+    All datetimes are returned as UTC ISO; the admin UI renders Asia/Kolkata (IST).
     """
     await require_admin(request)
     db = get_db()

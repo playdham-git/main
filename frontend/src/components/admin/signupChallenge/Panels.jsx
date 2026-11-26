@@ -7,7 +7,7 @@ import { Input } from '../../ui/input';
 import { errText } from './ChallengeEditor';
 
 const STATUSES = ['', 'eligible', 'started', 'in_progress', 'completed', 'forfeited', 'expired'];
-const uk = (d) => (d ? new Date(d).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '-');
+const uk = (d) => (d ? new Date(d).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '-');
 
 export function ParticipantsPanel({ challengeId }) {
   const [data, setData] = useState(null);

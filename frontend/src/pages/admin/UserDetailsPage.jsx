@@ -636,7 +636,7 @@ function ProfileManagementCard({ userId, identity, onReload, view = 'profile', h
                 Phone verified:{' '}
                 {new Date(
                   identity.phone_verified_at
-                ).toLocaleString('en-IN', { timeZone: 'Europe/London' })}
+                ).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
               </div>
             )}
 
@@ -645,7 +645,7 @@ function ProfileManagementCard({ userId, identity, onReload, view = 'profile', h
                 Email verified:{' '}
                 {new Date(
                   identity.email_verified_at
-                ).toLocaleString('en-IN', { timeZone: 'Europe/London' })}
+                ).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
               </div>
             )}
           </div>
@@ -1008,9 +1008,9 @@ export default function UserDetailsPage() {
             <p className="text-sm text-slate-500">No consent-linked acquisition journey or influencer attribution is recorded for this account.</p>
           ) : (
             <div className="space-y-3 text-sm">
-              {acquisition && <dl className="grid grid-cols-[130px_1fr] gap-y-1 text-xs"><dt className="text-slate-500">Source</dt><dd>{acquisition.source_key || '—'}</dd><dt className="text-slate-500">Campaign</dt><dd>{acquisition.campaign || '—'}</dd><dt className="text-slate-500">Landing page</dt><dd>{acquisition.landing_path || '—'}</dd><dt className="text-slate-500">Device</dt><dd>{acquisition.device_type || '—'}</dd><dt className="text-slate-500">Attributed</dt><dd>{acquisition.attributed_at ? new Date(acquisition.attributed_at).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '—'}</dd></dl>}
+              {acquisition && <dl className="grid grid-cols-[130px_1fr] gap-y-1 text-xs"><dt className="text-slate-500">Source</dt><dd>{acquisition.source_key || '—'}</dd><dt className="text-slate-500">Campaign</dt><dd>{acquisition.campaign || '—'}</dd><dt className="text-slate-500">Landing page</dt><dd>{acquisition.landing_path || '—'}</dd><dt className="text-slate-500">Device</dt><dd>{acquisition.device_type || '—'}</dd><dt className="text-slate-500">Attributed</dt><dd>{acquisition.attributed_at ? new Date(acquisition.attributed_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—'}</dd></dl>}
               {influencer_attribution && <div className="border-t border-slate-100 pt-3 text-xs"><strong>Influencer campaign:</strong> {influencer_attribution.influencer_name || 'Partner'} · {influencer_attribution.code} · {influencer_attribution.campaign_name || 'Campaign'}<div className="mt-1 text-slate-500">Status: {influencer_attribution.status || 'pending'} · Signup reward: {influencer_attribution.reward_granted ? `${influencer_attribution.reward_tokens || 0} tokens granted` : 'not granted'}</div></div>}
-              <div className="border-t border-slate-100 pt-3"><div className="mb-2 text-xs font-bold">Consented page journey</div>{(page_visits || []).length ? <ul className="max-h-48 space-y-1 overflow-y-auto text-xs">{page_visits.map((visit, index) => <li key={`${visit.created_at}-${index}`} className="flex justify-between gap-3 border-b border-slate-100 py-1"><span className="truncate">{visit.page_path || visit.page_key}</span><span className="shrink-0 text-slate-500">{visit.created_at ? new Date(visit.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '—'}</span></li>)}</ul> : <p className="text-xs text-slate-500">No page visits are available for the attributed signup sessions.</p>}</div>
+              <div className="border-t border-slate-100 pt-3"><div className="mb-2 text-xs font-bold">Consented page journey</div>{(page_visits || []).length ? <ul className="max-h-48 space-y-1 overflow-y-auto text-xs">{page_visits.map((visit, index) => <li key={`${visit.created_at}-${index}`} className="flex justify-between gap-3 border-b border-slate-100 py-1"><span className="truncate">{visit.page_path || visit.page_key}</span><span className="shrink-0 text-slate-500">{visit.created_at ? new Date(visit.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—'}</span></li>)}</ul> : <p className="text-xs text-slate-500">No page visits are available for the attributed signup sessions.</p>}</div>
             </div>
           )}
         </Section>
@@ -1021,7 +1021,7 @@ export default function UserDetailsPage() {
             <div className="flex"><dt className="w-32 text-slate-500">Username</dt><dd>{identity.username || '—'}</dd></div>
             <div className="flex"><dt className="w-32 text-slate-500">DOB</dt><dd>{identity.dob || '—'}</dd></div>
             <div className="flex"><dt className="w-32 text-slate-500">Address</dt><dd className="flex-1">{identity.address || '—'}</dd></div>
-            <div className="flex"><dt className="w-32 text-slate-500">Joined</dt><dd>{identity.created_at ? new Date(identity.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '—'}</dd></div>
+            <div className="flex"><dt className="w-32 text-slate-500">Joined</dt><dd>{identity.created_at ? new Date(identity.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—'}</dd></div>
             <div className="flex"><dt className="w-32 text-slate-500">KYC status</dt><dd>{kyc?.status || 'none'}</dd></div>
           </dl>
         </Section>
@@ -1141,7 +1141,7 @@ export default function UserDetailsPage() {
             <div className="max-h-64 overflow-y-auto text-xs">
               {(sessions || []).map((session, index) => (
                 <div key={session.session_id || session._id || index} className="border-b border-slate-100 py-2">
-                  <div className="flex justify-between gap-2"><strong>{session.status || (session.revoked_at ? 'Ended' : 'Recorded')}</strong><span className="text-slate-500">{session.created_at ? new Date(session.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '—'}</span></div>
+                  <div className="flex justify-between gap-2"><strong>{session.status || (session.revoked_at ? 'Ended' : 'Recorded')}</strong><span className="text-slate-500">{session.created_at ? new Date(session.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—'}</span></div>
                   <div className="mt-1 break-all text-slate-500">{session.current_path || session.last_page || session.user_agent || session.device || 'Session details unavailable'}</div>
                 </div>
               ))}
@@ -1153,7 +1153,7 @@ export default function UserDetailsPage() {
             <div className="max-h-64 overflow-y-auto text-xs">
               {(notifications || []).map((notification, index) => (
                 <div key={notification.notification_id || notification._id || index} className="border-b border-slate-100 py-2">
-                  <div className="flex justify-between gap-2"><strong>{notification.title || notification.kind || 'Notification'}</strong><span className="shrink-0 text-slate-500">{notification.created_at ? new Date(notification.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '—'}</span></div>
+                  <div className="flex justify-between gap-2"><strong>{notification.title || notification.kind || 'Notification'}</strong><span className="shrink-0 text-slate-500">{notification.created_at ? new Date(notification.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—'}</span></div>
                   {notification.body && <p className="mt-1 text-slate-600">{notification.body}</p>}
                 </div>
               ))}
@@ -1169,7 +1169,7 @@ export default function UserDetailsPage() {
             <h3 className="mb-2 text-sm font-bold">Orders ({orders?.length || 0})</h3>
             <table className="w-full min-w-[520px] text-left text-xs">
               <thead className="text-slate-500"><tr><th className="py-2">Order</th><th>User</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
-              <tbody>{(orders || []).map((order, index) => <tr key={order.order_id || order._id || index} className="border-t border-slate-100"><td className="py-2 font-mono">{order.order_id || order.id || '—'}</td><td>{order.product_name || order.contest_title || order.contest_id || '—'}</td><td>{gbp(order.total ?? order.amount ?? 0)}</td><td>{order.status || '—'}</td><td>{order.created_at ? new Date(order.created_at).toLocaleDateString('en-IN', { timeZone: 'Europe/London' }) : '—'}</td></tr>)}</tbody>
+              <tbody>{(orders || []).map((order, index) => <tr key={order.order_id || order._id || index} className="border-t border-slate-100"><td className="py-2 font-mono">{order.order_id || order.id || '—'}</td><td>{order.product_name || order.contest_title || order.contest_id || '—'}</td><td>{gbp(order.total ?? order.amount ?? 0)}</td><td>{order.status || '—'}</td><td>{order.created_at ? new Date(order.created_at).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—'}</td></tr>)}</tbody>
             </table>
             {!orders?.length && <p className="py-3 text-xs text-slate-400">No orders recorded.</p>}
           </div>
@@ -1177,7 +1177,7 @@ export default function UserDetailsPage() {
             <h3 className="mb-2 text-sm font-bold">Tickets ({tickets?.length || 0})</h3>
             <table className="w-full min-w-[480px] text-left text-xs">
               <thead className="text-slate-500"><tr><th className="py-2">Ticket</th><th>Contest</th><th>Number</th><th>Status</th><th>Date</th></tr></thead>
-              <tbody>{(tickets || []).map((ticket, index) => <tr key={ticket.ticket_id || ticket._id || index} className="border-t border-slate-100"><td className="py-2 font-mono">{ticket.ticket_id || ticket.order_id || '—'}</td><td>{ticket.contest_title || ticket.contest_id || '—'}</td><td>{ticket.ticket_number ?? '—'}</td><td>{ticket.status || (ticket.refunded ? 'refunded' : 'valid')}</td><td>{ticket.created_at ? new Date(ticket.created_at).toLocaleDateString('en-IN', { timeZone: 'Europe/London' }) : '—'}</td></tr>)}</tbody>
+              <tbody>{(tickets || []).map((ticket, index) => <tr key={ticket.ticket_id || ticket._id || index} className="border-t border-slate-100"><td className="py-2 font-mono">{ticket.ticket_id || ticket.order_id || '—'}</td><td>{ticket.contest_title || ticket.contest_id || '—'}</td><td>{ticket.ticket_number ?? '—'}</td><td>{ticket.status || (ticket.refunded ? 'refunded' : 'valid')}</td><td>{ticket.created_at ? new Date(ticket.created_at).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—'}</td></tr>)}</tbody>
             </table>
             {!tickets?.length && <p className="py-3 text-xs text-slate-400">No tickets recorded.</p>}
           </div>
@@ -1187,7 +1187,7 @@ export default function UserDetailsPage() {
       <Section title="Winnings history" icon={Trophy} hidden={activeSection !== 'winnings'}>
         <div className="mb-3 text-xs text-slate-500">Lifetime Free World winnings: {inr(world?.winnings_total || 0)}</div>
         <div className="max-h-96 overflow-y-auto text-xs">
-          {(world?.winnings || []).map((winning, index) => <div key={winning.award_id || winning.winning_id || index} className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 py-2"><span>Championship {winning.global_contest_number ?? '—'} · Rank {winning.rank ?? '—'}</span><span>{winning.status || 'pending'} · {inr(winning.winning_amount || 0)}</span><span className="text-slate-500">{(winning.paid_at || winning.frozen_at || winning.created_at) ? new Date(winning.paid_at || winning.frozen_at || winning.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '—'}</span></div>)}
+          {(world?.winnings || []).map((winning, index) => <div key={winning.award_id || winning.winning_id || index} className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 py-2"><span>Championship {winning.global_contest_number ?? '—'} · Rank {winning.rank ?? '—'}</span><span>{winning.status || 'pending'} · {inr(winning.winning_amount || 0)}</span><span className="text-slate-500">{(winning.paid_at || winning.frozen_at || winning.created_at) ? new Date(winning.paid_at || winning.frozen_at || winning.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—'}</span></div>)}
           {!world?.winnings?.length && <p className="py-3 text-slate-400">No winnings recorded.</p>}
         </div>
       </Section>
@@ -1253,7 +1253,7 @@ export default function UserDetailsPage() {
           <div className="rounded-xl border border-slate-200 p-4">
             <div className="font-bold text-sm mb-3">Bonus grant history</div>
             <div className="max-h-64 space-y-2 overflow-y-auto text-xs">
-              {(bonus_grants || []).map(grant => <div key={grant.grant_id} className="border-b border-slate-100 pb-2"><div className="flex justify-between gap-2"><strong>{grant.reason || 'Bonus grant'}</strong><span className="capitalize">{grant.status}</span></div><div className="mt-1 text-slate-600">Granted {Number(grant.original_amount || 0)} · Used {Number(grant.spent_amount || 0)} · Remaining {Number(grant.remaining_amount || 0)} · Expired {Number(grant.expired_amount || 0)}</div><div className="text-slate-500">{grant.expires_at ? `Expires ${new Date(grant.expires_at).toLocaleString('en-IN', { timeZone: 'Europe/London' })}` : 'No expiry'}</div>{grant.status === 'active' && Number(grant.remaining_amount || 0) > 0 && <Button variant="outline" size="sm" className="mt-2" onClick={() => deductBonusGrant(grant)} disabled={busy || erased}>Deduct unused bonus</Button>}</div>)}
+              {(bonus_grants || []).map(grant => <div key={grant.grant_id} className="border-b border-slate-100 pb-2"><div className="flex justify-between gap-2"><strong>{grant.reason || 'Bonus grant'}</strong><span className="capitalize">{grant.status}</span></div><div className="mt-1 text-slate-600">Granted {Number(grant.original_amount || 0)} · Used {Number(grant.spent_amount || 0)} · Remaining {Number(grant.remaining_amount || 0)} · Expired {Number(grant.expired_amount || 0)}</div><div className="text-slate-500">{grant.expires_at ? `Expires ${new Date(grant.expires_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}` : 'No expiry'}</div>{grant.status === 'active' && Number(grant.remaining_amount || 0) > 0 && <Button variant="outline" size="sm" className="mt-2" onClick={() => deductBonusGrant(grant)} disabled={busy || erased}>Deduct unused bonus</Button>}</div>)}
               {!bonus_grants?.length && <p className="text-slate-400">No bonus grant history.</p>}
             </div>
           </div>
@@ -1306,7 +1306,7 @@ export default function UserDetailsPage() {
               {signup_bonus?.granted_at && (
                 <div className="flex justify-between gap-3">
                   <span className="text-slate-500">Granted at</span>
-                  <span>{new Date(signup_bonus.granted_at).toLocaleString('en-IN', { timeZone: 'Europe/London' })}</span>
+                  <span>{new Date(signup_bonus.granted_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</span>
                 </div>
               )}
 
@@ -1533,7 +1533,7 @@ export default function UserDetailsPage() {
                   <div className="flex justify-between"><dt className="text-slate-500">Skipped (this stage)</dt><dd className="font-semibold">{(world.progress.skipped_levels || []).join(', ') || '—'}</dd></div>
                   <div className="flex justify-between"><dt className="text-slate-500">Champion ready</dt><dd className="font-semibold">{world.progress.champion_ready ? 'Yes' : 'No'}</dd></div>
                   <div className="flex justify-between"><dt className="text-slate-500">Season complete</dt><dd className="font-semibold">{world.progress.season_complete ? 'Yes' : 'No'}</dd></div>
-                  <div className="flex justify-between"><dt className="text-slate-500">Last updated</dt><dd>{world.progress.updated_at ? new Date(world.progress.updated_at).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '—'}</dd></div>
+                  <div className="flex justify-between"><dt className="text-slate-500">Last updated</dt><dd>{world.progress.updated_at ? new Date(world.progress.updated_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—'}</dd></div>
                 </dl>
               )}
 
@@ -1544,7 +1544,7 @@ export default function UserDetailsPage() {
                     {world.level_skips.map((s, i) => (
                       <div key={i} className="flex items-center justify-between border-b border-slate-100 py-1">
                         <span>C{s.champion_stage} · Level {s.level}</span>
-                        <span className="text-slate-400">{s.skipped_at ? new Date(s.skipped_at).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '—'}</span>
+                        <span className="text-slate-400">{s.skipped_at ? new Date(s.skipped_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—'}</span>
                       </div>
                     ))}
                   </div>
@@ -1565,7 +1565,7 @@ export default function UserDetailsPage() {
                     <div key={a.attempt_id || i} className="flex items-center justify-between border-b border-slate-100 py-1.5 gap-2">
                       <div>
                         <div className="font-semibold">Level {a.level} · <span className="text-slate-500">{a.source || 'attempt'}</span></div>
-                        <div className="text-slate-400">{a.created_at ? new Date(a.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '—'}</div>
+                        <div className="text-slate-400">{a.created_at ? new Date(a.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—'}</div>
                       </div>
                       <div className="text-right shrink-0">
                         <span className={`px-2 py-0.5 rounded-full font-bold ${a.passed === true ? 'bg-emerald-100 text-emerald-700' : a.passed === false ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-500'}`}>
@@ -1592,7 +1592,7 @@ export default function UserDetailsPage() {
                     <div key={i} className="flex items-center justify-between border-b border-slate-100 py-1.5 gap-2">
                       <div>
                         <div className="font-semibold">Championship {w.global_contest_number} · Rank {w.rank}</div>
-                        <div className="text-slate-400">{(w.paid_at || w.frozen_at) ? new Date(w.paid_at || w.frozen_at).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '—'}</div>
+                        <div className="text-slate-400">{(w.paid_at || w.frozen_at) ? new Date(w.paid_at || w.frozen_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—'}</div>
                       </div>
                       <div className="text-right shrink-0">
                         <div className="font-bold text-emerald-700">{inr(w.winning_amount || 0)}</div>
@@ -1621,7 +1621,7 @@ export default function UserDetailsPage() {
                         <div className="font-semibold">
                           {t.kind === 'level_unlock' ? 'Early unlock' : 'Retry'} · C{t.champion_stage ?? '—'} L{t.level ?? '—'}
                         </div>
-                        <div className="text-slate-400">{t.at ? new Date(t.at).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '—'}</div>
+                        <div className="text-slate-400">{t.at ? new Date(t.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—'}</div>
                       </div>
                       <div className="text-right shrink-0">
                         <div className="inline-flex items-center gap-1 font-bold text-emerald-700">{t.token_cost ?? 1} <TokenIcon className="h-4 w-4" /></div>
@@ -1643,7 +1643,7 @@ export default function UserDetailsPage() {
           <ul className="text-xs space-y-1 max-h-52 overflow-y-auto">
             {admin_actions.map((a, i) => (
               <li key={i} className="flex gap-2">
-                <span className="text-slate-400 shrink-0">{new Date(a.at).toLocaleString('en-IN', { timeZone: 'Europe/London' })}</span>
+                <span className="text-slate-400 shrink-0">{new Date(a.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</span>
                 <span className="font-semibold">{a.kind}</span>
                 <span className="text-slate-500">by {a.admin_email}</span>
                 {a.reason && <span className="text-slate-500 truncate">— {a.reason}</span>}

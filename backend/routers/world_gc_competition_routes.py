@@ -113,7 +113,7 @@ async def _legacy_context(db, gc_number: int) -> dict:
             slot = sequence.index(gc_number) + 1
             window = championship_window(season_start, slot, settings.get("championship_extensions") or {})
             existing_schedule = {
-                "timezone": "Europe/London", "gc_number": gc_number,
+                "timezone": "Asia/Kolkata", "gc_number": gc_number,
                 "levels": [value.isoformat() for value in window["level_unlocks"]],
                 "champion_opens_at": window["champion_opens_at"].isoformat(),
                 "champion_closes_at": window["champion_closes_at"].isoformat(),

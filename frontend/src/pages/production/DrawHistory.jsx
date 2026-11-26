@@ -4,7 +4,7 @@ import { drawStudioAPI } from '../../lib/api';
 import { downloadBlob } from '../../components/drawstudio/studio/useRecorder';
 
 const money = (v) => `₹${Number(v || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-const when = (d) => (d ? new Date(d).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : '—');
+const when = (d) => (d ? new Date(d).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—');
 
 function PlanCard({ plan, onDeleted }) {
   const [results, setResults] = useState(null);

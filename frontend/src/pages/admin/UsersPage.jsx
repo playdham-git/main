@@ -89,14 +89,14 @@ function expiryDescription(choice, customDays, customDate) {
   if (choice === 'none') return 'No expiry: these tokens will not expire.';
   if (choice === 'custom_date') {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(customDate)) return null;
-    const todayUk = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+    const todayUk = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
     if (customDate <= todayUk) return null;
-    const displayDate = new Date(`${customDate}T12:00:00Z`).toLocaleDateString('en-IN', { timeZone: 'Europe/London' });
-    return `Unused tokens expire at the end of ${displayDate} (UK time).`;
+    const displayDate = new Date(`${customDate}T12:00:00Z`).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' });
+    return `Unused tokens expire at the end of ${displayDate} (IST).`;
   }
   const days = choice === 'custom_days' ? Number(customDays) : Number(choice);
   if (!Number.isInteger(days) || days < 1 || days > 3650) return null;
-  const when = new Date(Date.now() + days * 86400000).toLocaleDateString('en-IN', { timeZone: 'Europe/London', day: 'numeric', month: 'long', year: 'numeric' });
+  const when = new Date(Date.now() + days * 86400000).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' });
   return `Unused tokens expire in ${days} day${days === 1 ? '' : 's'} (about ${when}).`;
 }
 
@@ -815,7 +815,7 @@ export default function UsersPage() {
                   )}
                   {expiryChoice === 'custom_date' && (
                 <label className="text-xs font-bold text-slate-600">
-                  Expires at end of (UK date)
+                  Expires at end of (IST date)
                   <Input type="date" value={expiryCustomDate} onChange={event => setExpiryCustomDate(event.target.value)} className="mt-1 bg-white" data-testid="bonus-expiry-date" />
                 </label>
                   )}

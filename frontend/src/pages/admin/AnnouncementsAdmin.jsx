@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Megaphone, Pencil, Trash2 } from 'lucide-react';
 import { announcementsAdminAPI as api } from '../../lib/api';
 
-const TZ = 'Europe/London';
+const TZ = 'Asia/Kolkata';
 const STATUS_STYLE = {
   published: 'bg-emerald-100 text-emerald-800', draft: 'bg-slate-100 text-slate-700', scheduled: 'bg-amber-100 text-amber-800',
   expired: 'bg-rose-100 text-rose-800', disabled: 'bg-slate-200 text-slate-500',
@@ -15,7 +15,7 @@ const londonParts = (date) => Object.fromEntries(new Intl.DateTimeFormat('en-IN'
   timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
 }).formatToParts(date).map((p) => [p.type, p.value]));
 
-// 'YYYY-MM-DDTHH:mm' typed as Europe/London wall time -> UTC ISO string.
+// 'YYYY-MM-DDTHH:mm' typed as Asia/Kolkata wall time -> UTC ISO string.
 export function londonToUtcIso(local) {
   if (!local) return null;
   const [d, t] = local.split('T');
@@ -110,7 +110,7 @@ export default function AnnouncementsAdmin() {
   return (
     <div className="mx-auto max-w-5xl space-y-5" data-testid="announcements-admin">
       <header><h1 className="flex items-center gap-2 text-2xl font-black text-slate-950"><Megaphone className="h-6 w-6" /> Announcement Management</h1>
-        <p className="mt-1 text-sm text-slate-500">Messages shown in the scrolling ticker under the site header. Automatic winner announcements are unaffected. Times are Europe/London.</p></header>
+        <p className="mt-1 text-sm text-slate-500">Messages shown in the scrolling ticker under the site header. Automatic winner announcements are unaffected. Times are India time (IST).</p></header>
       {error && <div role="alert" className="rounded-md border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800" data-testid="announcement-error">{error}</div>}
       {notice && <div role="status" className="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</div>}
 
@@ -140,8 +140,8 @@ export default function AnnouncementsAdmin() {
           <label className="sm:col-span-2"><span className={label}>Announcement text</span><textarea className={`${field} min-h-20 py-2`} rows={3} value={form.text} onChange={(e) => setForm({ ...form, text: e.target.value })} data-testid="ann-text" /></label>
           <label><span className={label}>Link (optional: /page or https://…)</span><input className={field} value={form.link} onChange={(e) => setForm({ ...form, link: e.target.value })} data-testid="ann-link" /></label>
           <label><span className={label}>Priority (0–100, higher shows first)</span><input className={field} type="number" min="0" max="100" value={form.priority} onChange={(e) => setForm({ ...form, priority: e.target.value })} data-testid="ann-priority" /></label>
-          <label><span className={label}>Start (Europe/London, optional)</span><input className={field} type="datetime-local" value={form.start} onChange={(e) => setForm({ ...form, start: e.target.value })} data-testid="ann-start" /></label>
-          <label><span className={label}>End (Europe/London, optional)</span><input className={field} type="datetime-local" value={form.end} onChange={(e) => setForm({ ...form, end: e.target.value })} data-testid="ann-end" /></label>
+          <label><span className={label}>Start (IST, optional)</span><input className={field} type="datetime-local" value={form.start} onChange={(e) => setForm({ ...form, start: e.target.value })} data-testid="ann-start" /></label>
+          <label><span className={label}>End (IST, optional)</span><input className={field} type="datetime-local" value={form.end} onChange={(e) => setForm({ ...form, end: e.target.value })} data-testid="ann-end" /></label>
         </div>
         <div><span className={label}>Live preview</span><Preview form={form} /></div>
         <div className="flex flex-wrap justify-end gap-2">

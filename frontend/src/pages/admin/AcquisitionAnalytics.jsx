@@ -128,7 +128,7 @@ export default function AcquisitionAnalytics({ period: range }) {
           </span>
         </div>
         <div className="text-[11px] text-slate-400">
-          Reporting timezone: <b>{data.overview?.range?.timezone || 'Europe/London'}</b>
+          Reporting timezone: <b>{data.overview?.range?.timezone || 'Asia/Kolkata'}</b>
           {data.overview?.range?.label && <> · {data.overview.range.label}</>}
           {data.overview?.tracking_started_at && <> · session tracking since {new Date(data.overview.tracking_started_at).toLocaleDateString('en-IN')}</>}
         </div>
@@ -225,7 +225,7 @@ export default function AcquisitionAnalytics({ period: range }) {
         <h3 className="font-bold mb-2">Page view log ({events.total})</h3>
         <Table
           cols={[
-            ['Time', (r) => new Date(r.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' })],
+            ['Time', (r) => new Date(r.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })],
             ['Page', (r) => r.page_path], ['From', (r) => r.prev_path || '\u2014'], ['Source', (r) => r.source_key],
             ['Device', (r) => r.device_type], ['State', (r) => r.user_state], ['Engaged', (r) => `${Math.round((r.engaged_ms || 0) / 1000)}s`],
           ]}

@@ -179,7 +179,7 @@ export default function NotificationsBell({ dark = false }) {
                       <div className="min-w-0 flex-1">
                         <div className="text-sm font-semibold text-slate-900">{n.title}</div>
                         <div className="text-xs text-slate-500 mt-0.5 line-clamp-2">{n.body || n.message || n.content || n.description || n.data?.body || n.data?.message || n.title}</div>
-                        <div className="text-[10px] text-slate-400 mt-1">{new Date(n.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' })}</div>
+                        <div className="text-[10px] text-slate-400 mt-1">{new Date(n.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</div>
                       </div>
                     </button>
                     <button
@@ -217,7 +217,7 @@ export default function NotificationsBell({ dark = false }) {
                 </div>
                 <div className="min-w-0">
                   <div className="font-display font-bold text-slate-900 break-words" data-testid="notification-detail-title">{detail.title}</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">{detail.created_at ? new Date(detail.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' }) : ''}</div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">{detail.created_at ? new Date(detail.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : ''}</div>
                 </div>
               </div>
               <button

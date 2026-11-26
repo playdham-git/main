@@ -28,7 +28,7 @@ function AuditList({ challengeId }) {
   useEffect(() => { signupChallengeAdminAPI.audit(challengeId).then((r) => setRows(r.audit)).catch(() => {}); }, [challengeId]);
   return (
     <ul className="space-y-1 text-sm" data-testid="sc-admin-audit">
-      {rows.map((r) => <li key={r.audit_id} className="rounded border px-3 py-2">{new Date(r.created_at).toLocaleString('en-IN', { timeZone: 'Europe/London' })} · <b>{r.action}</b> · {r.admin_email}</li>)}
+      {rows.map((r) => <li key={r.audit_id} className="rounded border px-3 py-2">{new Date(r.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} · <b>{r.action}</b> · {r.admin_email}</li>)}
       {!rows.length && <li className="text-slate-400">No changes recorded yet.</li>}
     </ul>
   );

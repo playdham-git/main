@@ -21,7 +21,7 @@ const FAQS = [
   },
   {
     q: 'How do Free World levels work?',
-    a: 'Each Championship has ten skill levels built around the Number Sequence game \u2014 tap the numbers in order as quickly and accurately as you can. Level 1 is open immediately and the remaining levels unlock one per day at midnight (UK time) as you progress.',
+    a: 'Each Championship has ten skill levels built around the Number Sequence game \u2014 tap the numbers in order as quickly and accurately as you can. Level 1 is open immediately and the remaining levels unlock one per day at midnight India time (IST) as you progress.',
   },
   {
     q: 'What are Champion competitions?',
@@ -39,7 +39,7 @@ const FAQS = [
 
 const STEPS = [
   { icon: Gamepad2, title: 'Start at Championship 1, Level 1', text: 'Jump straight in \u2014 Level 1 is always open, with no payment and no waiting.' },
-  { icon: CalendarDays, title: 'Play a new skill level each day', text: 'A fresh level unlocks daily at midnight UK time as you climb the map.' },
+  { icon: CalendarDays, title: 'Play a new skill level each day', text: 'A fresh level unlocks daily at midnight India time (IST) as you climb the map.' },
   { icon: Crown, title: 'Reach the Champion challenge', text: 'Clear all ten levels to unlock the Championship\u2019s Champion challenge.' },
   { icon: Trophy, title: 'Compete for prizes', text: 'Top the global Champion leaderboard to win prizes through pure skill.' },
 ];

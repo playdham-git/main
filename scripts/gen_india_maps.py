@@ -55,7 +55,7 @@ def gen(i):
 
 
 with cf.ThreadPoolExecutor(5) as ex:
-    for f in cf.as_completed([ex.submit(gen, i) for i in range(10)]):
+    for f in cf.as_completed([ex.submit(gen, i) for i in range(5, 10)]):
         try: f.result()
         except Exception as e: print("ERR", e, flush=True)
 print("DONE")

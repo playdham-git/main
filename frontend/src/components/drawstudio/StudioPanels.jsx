@@ -53,7 +53,7 @@ export function ResultsPanel({ results, rounds, onReplay, onReport, busy }) {
           <div className="flex items-center justify-between gap-2"><b className="text-white">{rounds[r.round_index]?.name || r.round_name}</b>
             <button type="button" className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white hover:bg-white/20" onClick={() => onReplay(r.round_index)} data-testid={`draw-result-replay-${r.round_index}`}><PlayCircle className="h-3.5 w-3.5" />Replay</button></div>
           <div className="mt-1 text-emerald-100">{r.winners.map((w) => `#${w.ticket_number} ${w.display_name}`).join(' · ')}</div>
-          <div className="mt-1 text-[11px] text-emerald-200/60">Drawn {new Date(r.drawn_at).toLocaleString('en-IN', { timeZone: 'Europe/London' })} · {r.candidate_count} eligible · {r.revealed_at ? 'shown on stage' : 'reveal pending'}{r.announcement_id ? ' · announced' : ''}</div>
+          <div className="mt-1 text-[11px] text-emerald-200/60">Drawn {new Date(r.drawn_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} · {r.candidate_count} eligible · {r.revealed_at ? 'shown on stage' : 'reveal pending'}{r.announcement_id ? ' · announced' : ''}</div>
         </div>
       ))}
       <p className="mt-3 flex items-center gap-1 text-[11px] text-emerald-200/60"><Megaphone className="h-3 w-3" />Rewards wait in Winners &amp; Approvals until you approve them.</p>
