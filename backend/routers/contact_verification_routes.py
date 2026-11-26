@@ -49,8 +49,8 @@ def _page(message: str, *, token: str = '', phone_form: bool = False) -> HTMLRes
     return HTMLResponse(
         '<!doctype html><html lang="en"><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>Prize League verification</title><main><h1>Prize League</h1>'
-        f'<p>{safe_message}</p>{body}<p><a href="/">Return to Prize League</a></p></main></html>'
+        '<title>Playdham verification</title><main><h1>Playdham</h1>'
+        f'<p>{safe_message}</p>{body}<p><a href="/">Return to Playdham</a></p></main></html>'
     )
 
 
@@ -62,9 +62,9 @@ def _sendgrid_email(to: str, link: str) -> None:
     payload = {
         'personalizations': [{'to': [{'email': to}]}],
         'from': {'email': sender},
-        'subject': 'Verify your Prize League email address',
+        'subject': 'Verify your Playdham email address',
         'content': [{'type': 'text/html', 'value':
-                    '<p>Confirm your current Prize League email address.</p>'
+                    '<p>Confirm your current Playdham email address.</p>'
                     f'<p><a href="{html.escape(link, quote=True)}">Verify email address</a></p>'
                     '<p>This single-use link expires in 30 minutes. If you did not expect it, ignore this email.</p>'}],
     }
@@ -155,7 +155,7 @@ async def send_verification_link(user_id: str, channel: str, request: Request):
             await asyncio.to_thread(_sendgrid_email, target, link)
         else:
             client, service_sid = twilio_verify_client()
-            body = f'Prize League: open this link to verify your mobile number: {link} (expires in 30 minutes)'
+            body = f'Playdham: open this link to verify your mobile number: {link} (expires in 30 minutes)'
             messaging_sid = os.getenv('TWILIO_MESSAGING_SERVICE_SID', '').strip()
             sms_from = os.getenv('TWILIO_SMS_FROM', '').strip()
             if messaging_sid:

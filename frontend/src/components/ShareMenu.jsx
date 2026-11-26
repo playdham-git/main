@@ -19,7 +19,7 @@ export default function ShareMenu({ path, title, subtitle, imageUrl, imageRender
     if (busy) return;
     setBusy(true);
     try {
-      const text = `${title || 'Prize League'}${subtitle ? ` - ${subtitle}` : ''}`;
+      const text = `${title || 'Playdham'}${subtitle ? ` - ${subtitle}` : ''}`;
       if (action === 'copy') {
         const url = sharedUrl(path, await referralCodeFor(user));
         await navigator.clipboard.writeText(url);

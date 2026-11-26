@@ -1,18 +1,18 @@
 /**
- * Prize League — central branding & company configuration.
+ * Playdham — central branding & company configuration.
  * Every page, email, receipt and admin panel must import from here.
  * DO NOT hardcode company info elsewhere.
  */
 
 export const BRAND = {
-  name: 'Prize League',
+  name: 'Playdham',
   // Cache-bust — bump when the logo asset is replaced so browsers refetch.
-  logoUrl: '/logo.png?v=5',
-  logoAlt: 'Prize League',
+  logoUrl: '/logo.png?v=6',
+  logoAlt: 'Playdham',
   primary: '#6C2BFF',
   gold: '#FFD54A',
-  // Aspect ratio of the shipped logo asset (width / height). Crown emblem is ~0.836.
-  logoAspect: 428 / 512,
+  // Aspect ratio of the shipped logo asset (width / height). Playdham emblem is ~0.793.
+  logoAspect: 406 / 512,
 };
 
 export const COMPANY = {
@@ -41,7 +41,7 @@ export const REGISTERED_ADDRESS_ONE_LINE =
 
 // Legal footer statement — MUST appear in site footer.
 export const LEGAL_FOOTER =
-  'Prize League is operated by PRIZE LEAGUE LTD, a company registered in ' +
+  'Playdham is operated by PRIZE LEAGUE LTD, a company registered in ' +
   'England and Wales under company number 17338919. Registered office: ' +
   '118 Windsor Road, London, England, E7 0RB, United Kingdom.';
 

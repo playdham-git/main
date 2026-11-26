@@ -1,5 +1,5 @@
 """
-Prize League — Admin Referrals & Signup Bonuses dashboard.
+Playdham — Admin Referrals & Signup Bonuses dashboard.
 
 READ-ONLY operational visibility.
 

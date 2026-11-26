@@ -10,7 +10,7 @@ import json
 from playwright.async_api import async_playwright
 
 
-BASE = "https://import-verify-6.preview.emergentagent.com"
+BASE = "https://dham-web--2s0g5oxp.preview.emergentagent.com"
 
 
 async def visible_logo_infos(page, route_label):

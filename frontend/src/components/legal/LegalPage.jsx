@@ -1,5 +1,5 @@
 /**
- * Prize League — legal document renderer.
+ * Playdham — legal document renderer.
  * Renders a plain-text legal doc with light markup:
  *   • Lines that look like a section number (e.g. "1. ", "5A.1", "20.3") → styled heading
  *   • Lines starting with "*" or "•" → list bullets

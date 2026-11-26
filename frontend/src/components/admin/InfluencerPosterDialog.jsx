@@ -54,7 +54,7 @@ async function drawPoster(qrCanvas, code) {
   const logo = await loadImg(brand.logoUrl);
   if (logo) { try { g.drawImage(logo, W / 2 - 60, 60, 120, 120 / brand.logoAspect); } catch { /* poster still renders without the logo */ } }
   g.textAlign = 'center';
-  g.fillStyle = '#fde68a'; g.font = '800 64px Poppins, sans-serif'; g.fillText('PRIZE LEAGUE', W / 2, 270);
+  g.fillStyle = '#fde68a'; g.font = '800 64px Poppins, sans-serif'; g.fillText('PLAYDHAM', W / 2, 270);
   g.fillStyle = '#ffffff'; g.font = '900 104px Poppins, sans-serif'; g.fillText('SCAN & JOIN', W / 2, 400);
   const size = 560; const x = (W - size) / 2; const y = 450; const pad = 36;
   g.fillStyle = '#facc15'; box(g, x - pad - 8, y - pad - 8, size + 2 * pad + 16, size + 2 * pad + 16, 44);
@@ -89,14 +89,14 @@ export function InfluencerPosterDialog({ promo, link, onClose, notify }) {
   const copy = async (text, label) => { try { await navigator.clipboard.writeText(text); notify(`${label} copied`); } catch { notify(`Could not copy ${label.toLowerCase()}`); } };
   const download = () => { if (!url) return; const a = document.createElement('a'); a.href = url; a.download = file().name; document.body.appendChild(a); a.click(); a.remove(); };
   const share = async () => {
-    const text = `Join Prize League with my code ${promo.code}: ${link}`;
+    const text = `Join Playdham with my code ${promo.code}: ${link}`;
     try {
-      if (poster && navigator.canShare?.({ files: [file()] })) await navigator.share({ files: [file()], title: 'Prize League', text });
-      else if (navigator.share) await navigator.share({ title: 'Prize League', text, url: link });
+      if (poster && navigator.canShare?.({ files: [file()] })) await navigator.share({ files: [file()], title: 'Playdham', text });
+      else if (navigator.share) await navigator.share({ title: 'Playdham', text, url: link });
       else await copy(link, 'Link');
     } catch (e) { if (e?.name !== 'AbortError') notify('Sharing is not available on this device'); }
   };
-  const whatsapp = () => window.open(`https://wa.me/?text=${encodeURIComponent(`Join Prize League with my code ${promo.code} 👉 ${link}`)}`, '_blank', 'noopener');
+  const whatsapp = () => window.open(`https://wa.me/?text=${encodeURIComponent(`Join Playdham with my code ${promo.code} 👉 ${link}`)}`, '_blank', 'noopener');
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="max-h-[92vh] max-w-lg overflow-y-auto" data-testid="influencer-poster-dialog">

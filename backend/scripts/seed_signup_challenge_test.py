@@ -18,7 +18,7 @@ from auth import hash_password  # noqa: E402
 
 CID = 'SC-QA-WELCOME'
 USERS = [('sc.uk@example.com', 'sc_qa_uk', 'GB', '+447700900555'), ('sc.intl@example.com', 'sc_qa_intl', 'US', '+12025550188')]
-RULES = ('Prize League Welcome Challenge - £50 giveaway. Open to new UK residents aged 18+ with a verified UK (+44) mobile. '
+RULES = ('Playdham Welcome Challenge - £50 giveaway. Open to new UK residents aged 18+ with a verified UK (+44) mobile. '
          'Winner: the single fastest verified completion time (1 to 20) at the closing date; ties broken by the earliest finish. '
          'Free to enter, no purchase necessary. Prize paid only after winner verification.')
 

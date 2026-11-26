@@ -8,7 +8,7 @@ from pathlib import Path
 
 import requests
 
-BASE = 'https://import-verify-6.preview.emergentagent.com'
+BASE = 'https://dham-web--2s0g5oxp.preview.emergentagent.com'
 OUT = Path('/app/test_reports/bug_iter34_ui_seed.json')
 
 s = requests.Session()

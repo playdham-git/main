@@ -4,7 +4,7 @@ import { Gamepad2, Play, ChevronRight, Trophy, Clock, CheckCircle2, XCircle } fr
 import { ordersAPI } from '../../lib/api';
 
 /**
- * Prize League — My Games panel.
+ * Playdham — My Games panel.
  * Lists every skill-game ticket the user owns with attempts + best score,
  * and offers Play / Continue / View leaderboard depending on state.
  */

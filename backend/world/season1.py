@@ -1,5 +1,5 @@
 ﻿"""
-Prize League Free World - Season 1 contract.
+Playdham Free World - Season 1 contract.
 
 This file defines Season 1 progression only.
 

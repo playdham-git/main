@@ -123,7 +123,7 @@ async def send_notification_push(db, notification: dict) -> dict[str, Any]:
         notification['user_id'],
         {
             'event_id': notification['notification_id'],
-            'title': notification.get('title') or 'Prize League',
+            'title': notification.get('title') or 'Playdham',
             'body': notification.get('body') or '',
             'url': notification.get('target_url') or '/my-account/notifications',
         },
@@ -279,7 +279,7 @@ async def announce_new_contest(db, contest: dict) -> int:
     return await _queue_marketing_announcement(
         db,
         event_id=f'new-contest:{contest_id}',
-        title=f"New contest: {contest.get('title') or 'Prize League'}",
+        title=f"New contest: {contest.get('title') or 'Playdham'}",
         body='A new contest is available to enter.',
         target_url=f"/competition/{quote(str(contest.get('slug') or contest_id), safe='')}",
     )

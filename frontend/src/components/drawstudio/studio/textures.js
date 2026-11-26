@@ -81,7 +81,7 @@ export function makeWinnerTicket(number, roundIndex) {
   g.fillStyle = 'rgba(30,10,60,0.9)';
   g.font = '900 54px PLTitle, Georgia, serif';
   g.textAlign = 'center';
-  g.fillText('PRIZE LEAGUE', 512, 130);
+  g.fillText('PLAYDHAM', 512, 130);
   g.font = '700 230px PLNum, Impact, sans-serif';
   g.textBaseline = 'middle';
   g.fillText(`#${pad(number)}`, 512, 300);

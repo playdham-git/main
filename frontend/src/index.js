@@ -23,7 +23,7 @@ root.render(
 );
 
 /*
- * Prize League PWA registration.
+ * Playdham PWA registration.
  * The service worker intentionally performs no API/network caching.
  */
 if ('serviceWorker' in navigator) {
@@ -31,7 +31,7 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker
       .register('/service-worker.js', { updateViaCache: 'none' })
       .catch((error) => {
-        console.error('Prize League service worker registration failed:', error);
+        console.error('Playdham service worker registration failed:', error);
       });
   });
 }

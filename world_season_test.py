@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 import time
 
 # Backend URL from frontend/.env
-BASE_URL = "https://import-verify-6.preview.emergentagent.com/api"
+BASE_URL = "https://dham-web--2s0g5oxp.preview.emergentagent.com/api"
 
 # Admin credentials from /app/memory/test_credentials.md
 ADMIN_EMAIL = os.environ.get("TEST_ADMIN_EMAIL", "")

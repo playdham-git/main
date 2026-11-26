@@ -119,10 +119,10 @@ export default function WorldSelector() {
       ) : (
         <div className="world-selector-artwork">
           <picture>
-            <source media="(max-width: 767px)" srcSet="/world-selector/choose-world-mobile.webp" />
-            <source media="(orientation: portrait) and (min-width: 768px)" srcSet="/world-selector/choose-world-tablet.webp" />
-            <source media="(max-width: 1199px)" srcSet="/world-selector/choose-world-tablet.webp" />
-            <img src="/world-selector/choose-world-desktop.webp" alt="Choose between Prize League Paid Leagues and Free World" className="world-selector-image" draggable="false" />
+            <source media="(max-width: 767px)" srcSet="/world-selector/choose-world-mobile.webp?v=6" />
+            <source media="(orientation: portrait) and (min-width: 768px)" srcSet="/world-selector/choose-world-tablet.webp?v=6" />
+            <source media="(max-width: 1199px)" srcSet="/world-selector/choose-world-tablet.webp?v=6" />
+            <img src="/world-selector/choose-world-desktop.webp?v=6" alt="Choose between Playdham Paid Leagues and Free World" className="world-selector-image" draggable="false" />
           </picture>
           {intl && <div className="world-selector-intl-ribbon" data-testid="world-selector-intl-ribbon"><i>✦</i> Play free • Climb the leaderboards <i>✦</i></div>}
           <button type="button" className="world-selector-hit world-selector-paid" onClick={enterPaid} aria-label="Enter Paid Leagues" title="Enter Paid Leagues" />

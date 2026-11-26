@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Bot, Send, LoaderCircle, UserRound, TicketPlus } from 'lucide-react';
 import { supportAPI } from '../../lib/api';
 
-const WELCOME = "Hi! 👋 I'm your Prize League AI Assistant. I can help with games, contests, Free World, leaderboards, wallets, prizes and account questions. What do you need help with?";
+const WELCOME = "Hi! 👋 I'm your Playdham AI Assistant. I can help with games, contests, Free World, leaderboards, wallets, prizes and account questions. What do you need help with?";
 const CATEGORIES = [
   ['account', 'Account'], ['payment', 'Payment'], ['ticket', 'Tickets / Draws'],
   ['game', 'Games'], ['kyc', 'Verification'], ['free_world', 'Free World'],
@@ -121,7 +121,7 @@ export default function SupportAIChat({ user, aiAvailable, onBack }) {
         </article>)}
         {busy && <div className="pl-support-message-row"><span className="pl-support-message-avatar"><Bot size={15} /></span><div className="pl-support-bubble pl-support-typing" role="status" aria-label="Assistant is typing"><i /><i /><i /></div></div>}
         {ticketConfirmation && <div className="pl-support-ticket-confirm" role="status" data-testid="support-ticket-confirmation"><b>Ticket created</b><span>Your reference is <code>{ticketConfirmation}</code>.</span><span>Our support team can now review your request.</span></div>}
-        {ticketDraft && <form className="pl-support-ticket-form" onSubmit={createTicket} data-testid="support-ticket-confirm-form"><div><b>Send this to Prize League Support?</b><p>Review the details, then confirm to create one ticket.</p></div>
+        {ticketDraft && <form className="pl-support-ticket-form" onSubmit={createTicket} data-testid="support-ticket-confirm-form"><div><b>Send this to Playdham Support?</b><p>Review the details, then confirm to create one ticket.</p></div>
           <label>Category<select value={ticketForm.category} onChange={event => setTicketForm(form => ({ ...form, category: event.target.value }))}>{CATEGORIES.map(([key, label]) => <option value={key} key={key}>{label}</option>)}</select></label>
           <label>Subject<input required minLength={3} maxLength={200} value={ticketForm.subject} onChange={event => setTicketForm(form => ({ ...form, subject: event.target.value }))} /></label>
           <label>Issue description<textarea required minLength={10} maxLength={5000} rows={3} value={ticketForm.message} onChange={event => setTicketForm(form => ({ ...form, message: event.target.value }))} /></label>
@@ -130,7 +130,7 @@ export default function SupportAIChat({ user, aiAvailable, onBack }) {
         </form>}
         <div ref={endRef} />
       </div>
-      <form className="pl-support-chat-input" onSubmit={send}><textarea value={input} onChange={event => setInput(event.target.value)} placeholder="Ask about Prize League…" aria-label="Your message" maxLength={2000} rows={1} disabled={busy || Boolean(ticketDraft)} /><button type="submit" disabled={busy || !input.trim() || Boolean(ticketDraft)} aria-label="Send message" title="Send message">{busy ? <LoaderCircle className="animate-spin" size={18} /> : <Send size={18} />}</button></form>
+      <form className="pl-support-chat-input" onSubmit={send}><textarea value={input} onChange={event => setInput(event.target.value)} placeholder="Ask about Playdham…" aria-label="Your message" maxLength={2000} rows={1} disabled={busy || Boolean(ticketDraft)} /><button type="submit" disabled={busy || !input.trim() || Boolean(ticketDraft)} aria-label="Send message" title="Send message">{busy ? <LoaderCircle className="animate-spin" size={18} /> : <Send size={18} />}</button></form>
       <p className="pl-support-privacy-note">Messages are processed by our configured AI provider and are not saved in support history unless you confirm a ticket. Never share passwords, one-time codes, or full payment-card details.</p>
     </div>
   );

@@ -1,5 +1,5 @@
 ﻿/**
- * Prize League Free World - Season 1.
+ * Playdham Free World - Season 1.
  *
  * Data/progression contract only.
  * Existing UI is intentionally untouched.

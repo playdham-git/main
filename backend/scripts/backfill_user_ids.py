@@ -1,5 +1,5 @@
 """
-Prize League — backfill sequential PLxxxxx public User IDs.
+Playdham — backfill sequential PLxxxxx public User IDs.
 
 Idempotent: only assigns to users missing `public_id`.
 Rules:

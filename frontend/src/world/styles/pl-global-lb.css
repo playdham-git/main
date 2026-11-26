@@ -1,5 +1,5 @@
 /* ============================================================
-   PRIZE LEAGUE — FREE WORLD GLOBAL LEADERBOARD
+   PLAYDHAM — FREE WORLD GLOBAL LEADERBOARD
    Fully isolated under .pl-global-lb-* . Nothing leaks out to the
    World Map, game modal, nav, wallet or any other page.
    Clean light / premium theme · purple accents · gold prize accents.
@@ -31,7 +31,7 @@
   -webkit-overflow-scrolling: touch;
 }
 
-/* ---------- SLIM PRIZE LEAGUE BRAND BAR ---------- */
+/* ---------- SLIM PLAYDHAM BRAND BAR ---------- */
 .pl-global-lb-topbar {
   position: sticky;
   top: 0;

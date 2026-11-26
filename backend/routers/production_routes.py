@@ -14,7 +14,7 @@ from services.draw_service import draw_contest
 
 production_router = APIRouter(prefix='/api/production', tags=['production'])
 notif_router = APIRouter(prefix='/api/users/notifications', tags=['notifications'])
-_SUPPORT_REPLY_TITLE = 'Prize League Customer Support replied to your ticket'
+_SUPPORT_REPLY_TITLE = 'Playdham Customer Support replied to your ticket'
 
 
 def _public_notification(notification):

@@ -9,7 +9,7 @@ import sys
 from datetime import datetime
 
 # Base URL from frontend/.env
-BASE_URL = "https://import-verify-6.preview.emergentagent.com/api"
+BASE_URL = "https://dham-web--2s0g5oxp.preview.emergentagent.com/api"
 
 # Admin credentials (seeded)
 ADMIN_EMAIL = os.environ.get("TEST_ADMIN_EMAIL", "")

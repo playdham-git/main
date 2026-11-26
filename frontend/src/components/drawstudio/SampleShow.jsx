@@ -3,7 +3,7 @@ import { Suspense, lazy } from 'react';
 const DrawTheatre = lazy(() => import('./studio/DrawTheatre').then((m) => ({ default: m.DrawTheatre })));
 
 const NAMES = ['Oliver G.', 'Amelia K.', 'Harry S.', 'Isla M.', 'Jack T.', 'Ava R.', 'Noah P.', 'Mia L.', 'Leo B.', 'Grace W.'];
-const CONTEST = { contest_id: 'sample_show', title: 'Prize League Sample Draw' };
+const CONTEST = { contest_id: 'sample_show', title: 'Playdham Sample Draw' };
 const ROUNDS = [
   { name: 'Runner-up Prize', prize_amount: 50, num_winners: 2, reward_type: 'winnings', load_duration_s: 5, mix_duration_s: 8, reveal_duration_s: 4, allow_previous_winners: false },
   { name: 'Grand Prize', prize_amount: 500, num_winners: 1, reward_type: 'winnings', load_duration_s: 4, mix_duration_s: 8, reveal_duration_s: 5, allow_previous_winners: false },

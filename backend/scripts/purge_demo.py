@@ -1,5 +1,5 @@
 """
-Prize League — production launch: purge demo/seed/mock data.
+Playdham — production launch: purge demo/seed/mock data.
 
 Removes any data marked as demo/sample/mock so the platform launches with a
 clean slate. Preserves:
@@ -69,7 +69,7 @@ async def main(confirm: bool) -> None:
     preserved = real_txn_users | protected_users
 
     print('=' * 60)
-    print('PRIZE LEAGUE — DEMO DATA PURGE PLAN')
+    print('PLAYDHAM — DEMO DATA PURGE PLAN')
     print('=' * 60)
     print(f'Currently in DB:')
     print(f'  users:              {total_users}')

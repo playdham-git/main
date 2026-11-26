@@ -1862,7 +1862,7 @@ const TEMPLATE_CATEGORIES = {
       },
       {
             "name": "🎉 Winners 03",
-            "message": "You're a Prize League winner!"
+            "message": "You're a Playdham winner!"
       },
       {
             "name": "🎉 Winners 04",
@@ -2018,7 +2018,7 @@ const TEMPLATE_CATEGORIES = {
       },
       {
             "name": "🎉 Winners 42",
-            "message": "Celebrate your Prize League win!"
+            "message": "Celebrate your Playdham win!"
       },
       {
             "name": "🎉 Winners 43",

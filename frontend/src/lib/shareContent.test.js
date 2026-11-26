@@ -62,8 +62,8 @@ test('share artwork is branded, 4K, link-free, and respects its row limit', asyn
     expect(images).toHaveLength(1);
     expect(canvas.width).toBe(3840);
     expect(canvas.height).toBe(2160);
-    expect(paintedText).toContain('PRIZE');
-    expect(paintedText).toContain('LEAGUE');
+    expect(paintedText).toContain('PLAY');
+    expect(paintedText).toContain('DHAM');
     expect(paintedText).toContain('Player 5');
     expect(paintedText).not.toContain('Player 6');
     expect(paintedText).not.toContain('Player 7');
@@ -76,7 +76,7 @@ test('share artwork is branded, 4K, link-free, and respects its row limit', asyn
       url: 'https://www.prizeleague.co.uk/?sc=CODE&ref=REF', best: '10.2s', attempts: [],
     }, 'story');
     expect(paintedText.some((text) => /https?:\/\//i.test(text))).toBe(false);
-    expect(paintedText).toContain('PRIZE LEAGUE');
+    expect(paintedText).toContain('PLAYDHAM');
   } finally {
     global.Image = OriginalImage;
     createElement.mockRestore();

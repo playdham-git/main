@@ -13,8 +13,8 @@ const STATUS_OPTIONS = [
 const PRIORITIES = ['low', 'normal', 'high', 'urgent'];
 const CATEGORIES = ['account', 'payment', 'ticket', 'game', 'kyc', 'free_world', 'leaderboard', 'wallet', 'other'];
 const MANUAL_TEMPLATES = [
-  ['Request details', 'Hello,\n\nThank you for contacting us. To look into this properly, could you please share the contest name, the date it happened and any reference or error message you saw?\n\nKind regards,\nPrize League Customer Support'],
-  ['Basic troubleshooting', 'Hello,\n\nThank you for letting us know. Please refresh the page, log out and back in, and try again in another browser. If it still happens, reply with your device and browser details.\n\nKind regards,\nPrize League Customer Support'],
+  ['Request details', 'Hello,\n\nThank you for contacting us. To look into this properly, could you please share the contest name, the date it happened and any reference or error message you saw?\n\nKind regards,\nPlaydham Customer Support'],
+  ['Basic troubleshooting', 'Hello,\n\nThank you for letting us know. Please refresh the page, log out and back in, and try again in another browser. If it still happens, reply with your device and browser details.\n\nKind regards,\nPlaydham Customer Support'],
 ];
 const when = value => value ? new Date(value).toLocaleString('en-GB') : '—';
 
@@ -108,7 +108,7 @@ export default function SupportTicketsAdmin() {
       setReply('');
       await loadCases();
       if (result.email_client_required && selected.user_email) {
-        const mailto = `mailto:${encodeURIComponent(selected.user_email)}?subject=${encodeURIComponent(`Prize League Support · ${selected.case_id}`)}&body=${encodeURIComponent(message)}`;
+        const mailto = `mailto:${encodeURIComponent(selected.user_email)}?subject=${encodeURIComponent(`Playdham Support · ${selected.case_id}`)}&body=${encodeURIComponent(message)}`;
         window.location.href = mailto;
         toast({ title: 'Reply saved; email draft opened', description: 'Send the draft in your email application to deliver it to the guest.' });
       } else {
@@ -238,7 +238,7 @@ export default function SupportTicketsAdmin() {
       {tab === 'knowledge' && (
         <div className="grid gap-6 xl:grid-cols-[minmax(300px,0.8fr)_minmax(0,1.4fr)]">
           <form onSubmit={saveKnowledge} className="h-fit space-y-4 border-b border-slate-200 pb-5 xl:border-b-0 xl:border-r xl:pr-6" data-testid="support-knowledge-form">
-            <div><h2 className="font-display text-lg font-extrabold">{editingKnowledge ? 'Edit approved answer' : 'Add approved answer'}</h2><p className="mt-1 text-xs text-slate-500">The assistant can only use these approved answers to state Prize League policy.</p></div>
+            <div><h2 className="font-display text-lg font-extrabold">{editingKnowledge ? 'Edit approved answer' : 'Add approved answer'}</h2><p className="mt-1 text-xs text-slate-500">The assistant can only use these approved answers to state Playdham policy.</p></div>
             <label className="block text-xs font-bold text-slate-600">Question or topic<input value={knowledgeForm.title} onChange={e => setKnowledgeForm(form => ({ ...form, title: e.target.value }))} required minLength={3} maxLength={160} className="mt-1 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm font-normal text-slate-900" /></label>
             <label className="block text-xs font-bold text-slate-600">Approved answer<textarea value={knowledgeForm.answer} onChange={e => setKnowledgeForm(form => ({ ...form, answer: e.target.value }))} required minLength={10} maxLength={6000} rows={8} className="mt-1 w-full rounded-lg border border-slate-200 p-3 text-sm font-normal text-slate-900" /></label>
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={knowledgeForm.active} onChange={e => setKnowledgeForm(form => ({ ...form, active: e.target.checked }))} />Active in AI answers</label>

@@ -38,7 +38,7 @@ def db_ref():
 
 
 # Create the main app
-app = FastAPI(title='Prize League API')
+app = FastAPI(title='Playdham API')
 
 
 class _GetRequestCacheMiddleware:

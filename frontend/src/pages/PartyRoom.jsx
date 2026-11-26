@@ -15,7 +15,7 @@ function Lobby({ room, code, onStart, starting }) {
   const link = `${window.location.origin}/play/${code}`;
   const g = PARTY_ONLINE[room.game_id];
   const copy = async () => { try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* ignore */ } };
-  const share = () => (navigator.share ? navigator.share({ title: `Play ${g.label} with me`, text: `Join my ${g.label} game on Prize League!`, url: link }).catch(() => {}) : copy());
+  const share = () => (navigator.share ? navigator.share({ title: `Play ${g.label} with me`, text: `Join my ${g.label} game on Playdham!`, url: link }).catch(() => {}) : copy());
   return (
     <div className="mx-auto max-w-md overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04]" data-testid="room-lobby">
       <div className="relative aspect-[16/9]"><img src={gameCover(room.game_id)} alt="" className="h-full w-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent" />
@@ -36,7 +36,7 @@ function Lobby({ room, code, onStart, starting }) {
             <button type="button" onClick={copy} className="inline-flex h-10 items-center gap-1 rounded-xl bg-white/15 px-3 text-xs font-black text-white" data-testid="room-copy">{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}{copied ? 'Copied' : 'Copy'}</button></div>
           <div className="mt-2 flex gap-2">
             <button type="button" onClick={share} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-sky-500 text-xs font-black text-white" data-testid="room-share"><Share2 className="h-4 w-4" />Share</button>
-            <a href={`https://wa.me/?text=${encodeURIComponent(`Join my ${g.label} game on Prize League! ${link}`)}`} target="_blank" rel="noreferrer" className="inline-flex h-10 flex-1 items-center justify-center rounded-xl bg-emerald-500 text-xs font-black text-white" data-testid="room-whatsapp">WhatsApp</a>
+            <a href={`https://wa.me/?text=${encodeURIComponent(`Join my ${g.label} game on Playdham! ${link}`)}`} target="_blank" rel="noreferrer" className="inline-flex h-10 flex-1 items-center justify-center rounded-xl bg-emerald-500 text-xs font-black text-white" data-testid="room-whatsapp">WhatsApp</a>
           </div>
         </div>
         {room.host ? <button type="button" disabled={room.players.length < 2 || starting} onClick={onStart} className="h-12 w-full rounded-2xl bg-amber-400 font-black text-slate-900 shadow-lg disabled:opacity-50" data-testid="room-start">{room.players.length < 2 ? 'Waiting for at least 1 friend…' : `Start game (${room.players.length} players)`}</button>

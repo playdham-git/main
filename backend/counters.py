@@ -1,5 +1,5 @@
 """
-Prize League — atomic sequential counters (Mongo).
+Playdham — atomic sequential counters (Mongo).
 Used to allocate PLxxxxx public User IDs and any other monotonic sequence
 that must survive restarts and concurrent registrations.
 

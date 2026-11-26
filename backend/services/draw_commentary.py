@@ -63,7 +63,7 @@ def _money(v) -> str:
 
 
 def _facts(stage: str, d: dict) -> str:
-    lines = [f"Draw: {d.get('contest_title') or 'Prize League draw'}",
+    lines = [f"Draw: {d.get('contest_title') or 'Playdham draw'}",
              f"Round {int(d.get('round_index', 0)) + 1} of {d.get('total_rounds', 1)}: {d.get('round_name') or ''}",
              f"Prize per winner this round: {_money(d.get('prize_amount'))}; winners this round: {d.get('num_winners', 1)}",
              f"Tickets in the pool: {d.get('eligible', 0)}; total prize fund across all rounds: {_money(d.get('total_prize'))}"]
@@ -86,7 +86,7 @@ TASKS = {
     "finale": "Close the show: recap every winner briefly, celebrate, thank everyone who played and invite them to the next draw.",
     "test": "A quick, funny sound check: the hosts say hi to the organiser, joke around and show off their personality in a few seconds.",
 }
-TEST_FACTS = {"contest_title": "Prize League Sample Draw", "round_name": "Grand Prize", "prize_amount": 500, "num_winners": 1, "eligible": 240, "total_prize": 600}
+TEST_FACTS = {"contest_title": "Playdham Sample Draw", "round_name": "Grand Prize", "prize_amount": 500, "num_winners": 1, "eligible": 240, "total_prize": 600}
 MOODS = {"excited": "bursting with excitement, fast and loud", "laughing": "laughing out loud mid-sentence, giggly and playful",
          "teasing": "cheeky and teasing, a smile in the voice", "suspense": "low, slow, whispery suspense that builds",
          "warm": "warm, heartfelt and sincere", "shocked": "genuinely astonished, gasping"}
@@ -108,7 +108,7 @@ async def write_lines(cfg: dict, stage: str, data: dict) -> list[dict]:
                  f"{'3-4' if long_stage else '2-3'} alternating lines, each max 28 words. They interrupt, react to and tease each other like real TV presenters.")
     else:
         shape = f"Write 1-2 lines for {HOSTS[hosts[0]]['name']} (max {80 if long_stage else 45} words in total), talking to the audience at home."
-    system = (f"You write LIVE TV commentary for the Prize League Draw Studio. Hosts: {people}. Overall tone: {STYLES[cfg['style']]}. "
+    system = (f"You write LIVE TV commentary for the Playdham Draw Studio. Hosts: {people}. Overall tone: {STYLES[cfg['style']]}. "
               "Make it sound like real people talking off the cuff, not a script: contractions, short punchy sentences, natural reactions "
               "(\"Ooh!\", \"Ha!\", \"No way!\", \"Come on!\"), laughter where it fits, a running joke or callback, talk directly to viewers. "
               "Never sound like an announcement or repeat the same phrasing. The TASK tells you privately what is happening on stage: act on it, "

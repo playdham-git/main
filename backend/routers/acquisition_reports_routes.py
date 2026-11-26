@@ -586,7 +586,7 @@ async def export_csv(request: Request, report: str, range: str = '7d', start: Op
     producer = {'pages': _pages_rows, 'sources': _sources_rows, 'journeys': _journeys}.get(report)
     data = (await producer(db, f)) if producer else (await _funnel(db, f))['steps']
     buf = io.StringIO()
-    buf.write(f'# Prize League {report} report, {f["range"]["label"]}, timezone {REPORT_TZ_NAME}\n')
+    buf.write(f'# Playdham {report} report, {f["range"]["label"]}, timezone {REPORT_TZ_NAME}\n')
     writer = csv.writer(buf)
     writer.writerow(EXPORTS[report])
     for row in data:

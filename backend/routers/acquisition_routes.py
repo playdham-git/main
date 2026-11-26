@@ -1,5 +1,5 @@
 """
-Prize League — Acquisition / traffic-source tracking.
+Playdham — Acquisition / traffic-source tracking.
 
 Public:
     POST /api/acquisition/track                — record a first-visit / landing hit

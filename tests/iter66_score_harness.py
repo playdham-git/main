@@ -1,5 +1,5 @@
 # Iteration 66 harness: result-score display. exec() inside browser_automation.
-BASE = "https://import-verify-6.preview.emergentagent.com"
+BASE = "https://dham-web--2s0g5oxp.preview.emergentagent.com"
 
 async def login_player(page, email="player1@example.com", pw="Player@12345"):
     await page.set_viewport_size({"width": 1920, "height": 1080})

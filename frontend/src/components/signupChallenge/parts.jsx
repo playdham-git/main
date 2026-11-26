@@ -87,7 +87,7 @@ export function AttemptResult({ attempt, state, onRetry, onScores, onClose, onFi
           <div key={k} className="rounded-xl bg-white/[0.06] p-3"><p className="text-[10px] font-bold uppercase tracking-widest text-white/50">{k}</p><p className="text-lg font-black" data-testid={id}>{v}</p></div>
         ))}
       </div>
-      {ok ? <p className="mt-3 text-xs text-white/60">Time verified by Prize League. Fastest time wins.</p> : null}
+      {ok ? <p className="mt-3 text-xs text-white/60">Time verified by Playdham. Fastest time wins.</p> : null}
       <div className="mt-6 grid gap-2">
         {last
           ? <button type="button" className="sc-btn sc-btn-gold" onClick={onFinal} data-testid="sc-open-final">SEE FINAL SCORECARD</button>

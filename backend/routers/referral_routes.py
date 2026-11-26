@@ -1,5 +1,5 @@
 """
-Prize League referral + signup bonus programme.
+Playdham referral + signup bonus programme.
 
 Every threshold, reward amount, expiry and the contest-entry requirement comes from the
 saved reward settings (services.reward_program) or from the terms snapshotted onto the
@@ -94,7 +94,7 @@ async def _grant_normal_topup_bonus_once(db, user_id: str, amount_gbp: float, se
     try:
         await create_grant(
             db, user_id=user_id, amount=amount, expires_at=expiry_from_terms(terms),
-            actor_id='normal-topup-promo-system', actor_email='Prize League',
+            actor_id='normal-topup-promo-system', actor_email='Playdham',
             reason=f'Normal top-up promotion for verified payment {session_id}',
             ref_key=ref_key, source='normal_topup',
         )
@@ -159,7 +159,7 @@ async def _grant_signup_bonus_once(
             grant = await create_grant(
                 db, user_id=user_id, amount=signup_reward_tokens,
                 expires_at=expiry_from_terms(terms, now),
-                actor_id='signup-reward-system', actor_email='Prize League',
+                actor_id='signup-reward-system', actor_email='Playdham',
                 reason=('Verified qualifying Stripe top-up signup reward' if qualifying_session_id
                         else 'Signup reward with no top-up required'),
                 ref_key=f'signup_reward:{user_id}', source='signup',
@@ -259,7 +259,7 @@ async def _complete_referral_if_eligible(db, referred_user_id: str) -> bool:
         if referral_reward_tokens > 0:
             grant = await create_grant(
                 db, user_id=ref['referrer_user_id'], amount=referral_reward_tokens, expires_at=expires_at,
-                actor_id='referral-reward-system', actor_email='Prize League',
+                actor_id='referral-reward-system', actor_email='Playdham',
                 reason=f"Qualified referral reward {ref['referral_id']}",
                 ref_key=f"referral_reward:{ref['referral_id']}", source='referral',
             )
@@ -268,7 +268,7 @@ async def _complete_referral_if_eligible(db, referred_user_id: str) -> bool:
         if referred_tokens > 0:
             grant = await create_grant(
                 db, user_id=ref['referred_user_id'], amount=referred_tokens, expires_at=expires_at,
-                actor_id='referral-reward-system', actor_email='Prize League',
+                actor_id='referral-reward-system', actor_email='Playdham',
                 reason=f"Referral welcome reward {ref['referral_id']}",
                 ref_key=f"referral_referred_reward:{ref['referral_id']}", source='referral',
             )

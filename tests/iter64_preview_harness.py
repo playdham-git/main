@@ -1,6 +1,6 @@
 # Iteration 64 harness: play the 11 batch6 games inside the admin GC preview dialog. exec() inside browser_automation.
 import re
-BASE = "https://import-verify-6.preview.emergentagent.com"
+BASE = "https://dham-web--2s0g5oxp.preview.emergentagent.com"
 
 async def setup_admin(page):
     r = await page.request.post(f"{BASE}/api/auth/login", data={"email": "bachanta8@gmail.com", "password": "Herts@910022"})

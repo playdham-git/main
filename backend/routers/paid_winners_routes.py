@@ -388,7 +388,7 @@ async def _shout_out(db, cid: str) -> int:
     users = {w["user_id"] async for w in db.winners.find({"contest_id": cid}, {"_id": 0}) if _official(w) and w.get("user_id")}
     for uid in users:
         await notify(db, user_id=uid, kind="winner_shoutout", title=f"You're in the Hall of Winners! 🏆",
-                     body=f"Your win in “{c.get('title') or 'Prize League'}” is now published. Tap to see your result.",
+                     body=f"Your win in “{c.get('title') or 'Playdham'}” is now published. Tap to see your result.",
                      contest_id=cid, target_url=f"/my-account/contest-winners?contest={cid}")
     await db[PUB].update_one({"contest_id": cid}, {"$set": {"shoutout_count": len(users)}})
     return len(users)

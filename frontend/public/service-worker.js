@@ -1,8 +1,8 @@
 /*
- * Prize League PWA Service Worker
+ * Playdham PWA Service Worker
  *
  * Intentionally does NOT cache network responses.
- * Live Prize League data must continue to come from the network.
+ * Live Playdham data must continue to come from the network.
  */
 
 self.addEventListener('install', () => {
@@ -23,7 +23,7 @@ self.addEventListener('push', (event) => {
   const target = typeof data.url === 'string' && data.url.startsWith('/') && !data.url.startsWith('//')
     ? data.url
     : '/my-account/notifications';
-  event.waitUntil(self.registration.showNotification(data.title || 'Prize League', {
+  event.waitUntil(self.registration.showNotification(data.title || 'Playdham', {
     body: data.body || '',
     icon: '/pwa-192.png',
     badge: '/pwa-192.png',
@@ -51,7 +51,7 @@ self.addEventListener('notificationclick', (event) => {
  * A fetch handler is required for the browser to treat the app as an
  * installable PWA (so the install prompt can fire). It intentionally does
  * NOT cache anything — every request goes straight to the network so live
- * Prize League data (auth, APIs, contests, wallet, leaderboards, Free World,
+ * Playdham data (auth, APIs, contests, wallet, leaderboards, Free World,
  * Special Challenge) is never served stale.
  */
 self.addEventListener('fetch', (event) => {

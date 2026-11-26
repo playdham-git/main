@@ -64,7 +64,7 @@ export default function MySupportTickets({ user, onBack, focusCaseId = null }) {
       </>}
       {selected && <>
         <div className="pl-support-ticket-heading"><MessageSquareText size={19} /><div><b>{selected.subject}</b><small>{selected.case_id} · {statusLabel(selected.status)}</small></div></div>
-        <div className="pl-support-user-thread">{(selected.messages || []).map((message, index) => <article key={`${selected.case_id}_${index}`} className={message.author === 'admin' ? 'is-support' : ''}><div><b>{message.author === 'admin' ? 'Prize League Customer Support' : message.author === 'assistant' ? 'AI Assistant' : 'You'}</b><time>{when(message.at)}</time></div><p>{message.body}</p></article>)}</div>
+        <div className="pl-support-user-thread">{(selected.messages || []).map((message, index) => <article key={`${selected.case_id}_${index}`} className={message.author === 'admin' ? 'is-support' : ''}><div><b>{message.author === 'admin' ? 'Playdham Customer Support' : message.author === 'assistant' ? 'AI Assistant' : 'You'}</b><time>{when(message.at)}</time></div><p>{message.body}</p></article>)}</div>
         {selected.status !== 'closed' && <form className="pl-support-chat-input" onSubmit={sendReply}><textarea value={reply} onChange={event => setReply(event.target.value)} placeholder="Reply to support…" aria-label="Reply to support" maxLength={5000} rows={1} /><button type="submit" disabled={busy || !reply.trim()} aria-label="Send reply" title="Send reply"><Send size={17} /></button></form>}
       </>}
     </div>

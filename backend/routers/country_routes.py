@@ -541,7 +541,7 @@ async def admin_otp_overview(request: Request):
 
 _LEGAL_DRAFTS = {
     'terms': ('Terms & Conditions', """## Access from outside the United Kingdom
-1. Prize League accepts registrations from users in many countries. You must give your true country of residence when you register, and you must keep it accurate.
+1. Playdham accepts registrations from users in many countries. You must give your true country of residence when you register, and you must keep it accurate.
 2. Prize competitions, paid contests, prize draws, wallet top-ups, prize claims and withdrawals are currently available only to eligible UK residents aged 18 or over who have verified their UK mobile number. Other features (such as browsing and non-prize games) may be available in your country, as shown in your account.
 3. Choosing a country does not by itself make you eligible for any prize. We may ask for proof of age, identity and residency (KYC) before you can enter, claim or withdraw, and we may refuse or cancel entries and prizes where eligibility cannot be confirmed.
 4. You must not give false residence information, use tools to hide your location in order to bypass restrictions, or open more than one account. If you do, we may close the account and void any entries or prizes.

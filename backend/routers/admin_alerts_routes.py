@@ -1,4 +1,4 @@
-"""Prize League Admin Alerts: consent-aware SendGrid campaigns.
+"""Playdham Admin Alerts: consent-aware SendGrid campaigns.
 
 Install by importing `router` and `resume_pending_campaigns` in server.py.
 No third-party dependency beyond the application's existing FastAPI/Motor stack.
@@ -82,18 +82,18 @@ def _sendgrid_sync(to, subject, body, action_url, action_label, unsubscribe_url)
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f5f7;padding:28px 12px;">
 <tr><td align="center">
 <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #e4e8ed;border-radius:14px;overflow:hidden;">
-<tr><td style="padding:22px 28px;background:#101827;color:#ffffff;font-size:13px;font-weight:700;">PRIZE LEAGUE</td></tr>
+<tr><td style="padding:22px 28px;background:#101827;color:#ffffff;font-size:13px;font-weight:700;">PLAYDHAM</td></tr>
 <tr><td style="padding:32px 28px 18px;">
 <h1 style="margin:0 0 18px;font-size:26px;line-height:1.25;color:#101827;">{safe_title}</h1>
 <div style="font-size:16px;line-height:1.7;color:#475569;">{safe_message}</div>
 <div style="padding:26px 0 8px;"><a href="{safe_action_url}" style="display:inline-block;background:#6c2bff;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;padding:14px 24px;border-radius:8px;">{safe_action_label}</a></div>
 </td></tr>
-<tr><td style="padding:18px 28px 24px;border-top:1px solid #edf0f3;font-size:12px;line-height:1.6;color:#7b8794;">You’re receiving this because you opted in to Prize League marketing emails.<br><a href="{safe_unsubscribe_url}" style="color:#64748b;text-decoration:underline;">Unsubscribe</a></td></tr>
+<tr><td style="padding:18px 28px 24px;border-top:1px solid #edf0f3;font-size:12px;line-height:1.6;color:#7b8794;">You’re receiving this because you opted in to Playdham marketing emails.<br><a href="{safe_unsubscribe_url}" style="color:#64748b;text-decoration:underline;">Unsubscribe</a></td></tr>
 </table>
 </td></tr></table></body></html>'''
     payload = {
         'personalizations': [{'to': [{'email': to}]}],
-        'from': {'email': sender, 'name': 'Prize League'},
+        'from': {'email': sender, 'name': 'Playdham'},
         'subject': subject[:200],
         'content': [
             {'type': 'text/plain', 'value': text_body},
@@ -423,7 +423,7 @@ async def unsubscribe(token: str):
         'email_marketing_opt_in': False, 'marketing_email_unsubscribed_at': now(),
     }})
     from fastapi.responses import HTMLResponse
-    return HTMLResponse('<!doctype html><html><body><h2>Unsubscribed</h2><p>You will no longer receive Prize League promotional emails.</p></body></html>')
+    return HTMLResponse('<!doctype html><html><body><h2>Unsubscribed</h2><p>You will no longer receive Playdham promotional emails.</p></body></html>')
 
 
 async def resume_pending_campaigns():

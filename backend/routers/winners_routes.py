@@ -1,5 +1,5 @@
 """
-Prize League — winner selection for random-ticket contests.
+Playdham — winner selection for random-ticket contests.
 Admin-only endpoints with audit trail + lock after publish.
 
 Flow:

@@ -67,7 +67,7 @@ html, body { overflow-x: clip; }
 }
 
 
-/* ---------- Prize League Premium Palette + Utilities ---------- */
+/* ---------- Playdham Premium Palette + Utilities ---------- */
 :root {
   --pl-purple: #6C2BFF;
   --pl-purple-2: #8B5CFF;
@@ -78,7 +78,7 @@ html, body { overflow-x: clip; }
   --pl-success: #2ECC71;
 }
 
-/* Gold-metallic gradient text used for PRIZE LEAGUE */
+/* Gold-metallic gradient text used for PLAYDHAM */
 .pl-gold-text {
   background: linear-gradient(180deg, #FFE68A 0%, #FFD54A 45%, #E9A700 100%);
   -webkit-background-clip: text;

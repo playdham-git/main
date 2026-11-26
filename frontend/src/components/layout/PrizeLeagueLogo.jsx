@@ -1,8 +1,8 @@
 /**
- * Prize League — logo component.
- * Renders the crown emblem PNG and, by default, the "PRIZE LEAGUE" wordmark
- * next to it. Pass `emblemOnly` when you need just the icon (e.g. tight
- * corners, favicons, admin sidebar collapsed state).
+ * Playdham — logo component.
+ * Renders the Playdham "P" controller emblem PNG and, by default, the
+ * "PLAYDHAM" wordmark next to it. Pass `emblemOnly` when you need just the
+ * icon (e.g. tight corners, favicons, admin sidebar collapsed state).
  *
  * `size` = rendered height of the emblem in pixels; wordmark scales with it.
  */
@@ -19,7 +19,7 @@ export default function PrizeLeagueLogo({ size = 48, className = '', emblemOnly 
       width={width}
       height={height}
       style={{ width, height }}
-      className={`object-contain shrink-0 select-none ${className}`}
+      className={`object-contain shrink-0 select-none drop-shadow-[0_2px_6px_rgba(108,43,255,0.45)] ${className}`}
       loading="eager"
       decoding="async"
       data-testid="prizeleague-logo"
@@ -29,19 +29,18 @@ export default function PrizeLeagueLogo({ size = 48, className = '', emblemOnly 
   if (emblemOnly) return img;
 
   // Wordmark font-size ~ 42% of emblem height keeps text visually balanced with
-  // the crown while still legible on small headers. Letter-spacing widens the
-  // wordmark so it reads as a premium sports/prize brand rather than default.
+  // the emblem while still legible on small headers.
   const wordSize = Math.max(12, Math.round(size * 0.42));
   return (
     <span className="inline-flex items-center gap-2" data-testid="prizeleague-logo-wrap">
       {img}
       <span
-        className={`font-display font-black uppercase tracking-[0.14em] leading-none whitespace-nowrap ${wordmarkClassName}`}
+        className={`font-display font-black uppercase tracking-[0.12em] leading-none whitespace-nowrap ${wordmarkClassName}`}
         style={{ fontSize: `${wordSize}px` }}
         data-testid="prizeleague-wordmark"
       >
-        <span style={{ color: BRAND.gold }}>PRIZE</span>
-        <span className="text-white/95 ml-1">LEAGUE</span>
+        <span style={{ color: BRAND.gold }}>PLAY</span>
+        <span className="text-white/95">DHAM</span>
       </span>
     </span>
   );

@@ -30,7 +30,7 @@ _RESPONSE_TARGET_HOURS = max(1, int(os.environ.get('SUPPORT_RESPONSE_TARGET_HOUR
 _GUEST_RETENTION_DAYS = max(0, int(os.environ.get('SUPPORT_GUEST_RETENTION_DAYS', '0')))
 log = logging.getLogger(__name__)
 
-_SYSTEM_PROMPT = """You are the Prize League customer-support assistant. You cannot access accounts or perform actions.
+_SYSTEM_PROMPT = """You are the Playdham customer-support assistant. You cannot access accounts or perform actions.
 Use ONLY the approved knowledge supplied below. Do not guess policies, contest rules, eligibility, prizes, withdrawals, timelines, or account status. Do not claim to have checked a user's account. Never ask for passwords, OTPs, full payment-card details, or authentication tokens. If the supplied knowledge does not answer the question, or the problem is account-specific, set needs_human=true and offer a support ticket.
 Return exactly one JSON object with keys: reply (string), needs_human (boolean), summary (brief string), category (one of account,payment,ticket,game,kyc,free_world,leaderboard,wallet,other). No actions or tool requests.
 """
@@ -59,7 +59,7 @@ def _redact_ai_input(value: str) -> str:
     return text
 
 
-CUSTOMER_FACING_SENDER = 'Prize League Customer Support'
+CUSTOMER_FACING_SENDER = 'Playdham Customer Support'
 
 
 def _public_message(message):
@@ -548,7 +548,7 @@ async def admin_reply(case_id: str, inp: ReplyCase, request: Request):
             db,
             c['user_id'],
             kind='support_reply',
-            title='Prize League Customer Support replied to your ticket',
+            title='Playdham Customer Support replied to your ticket',
             body=f'“{c.get("subject", "your support case")}” — tap to read.',
             ticket_id=case_id,
         )

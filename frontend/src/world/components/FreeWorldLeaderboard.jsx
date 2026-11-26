@@ -10,7 +10,7 @@ import ShareMenu from '../../components/ShareMenu';
 import UserAvatar from '../../components/UserAvatar';
 import '../styles/pl-global-lb.css';
 
-const LOGO_URL = '/logo.png?v=5';
+const LOGO_URL = '/logo.png?v=6';
 const CHAMPIONSHIP_COUNT = 100;
 
 /* Authoritative prize model (mirrors backend _champion_final_prize):
@@ -223,7 +223,7 @@ export default function FreeWorldLeaderboard({ open, onClose, activeGc: activeGc
 
   return (
     <section className="pl-global-lb-shell" role="dialog" aria-modal="true" aria-label="Global leaderboard" data-testid="global-leaderboard">
-      {/* SLIM PRIZE LEAGUE BRAND BAR */}
+      {/* SLIM PLAYDHAM BRAND BAR */}
       <header className="pl-global-lb-topbar" data-testid="lb-topbar">
         <div className="pl-global-lb-brand">
           <img src={LOGO_URL} alt="Leaderboard" className="pl-global-lb-logo" />

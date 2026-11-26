@@ -17,7 +17,7 @@ CONTEST_TITLE = "BUG34 UI Checkout Route 1785608389"
 CONTEST_IMAGE = "https://images.pexels.com/photos/928187/pexels-photo-928187.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
 ADMIN_EMAIL = os.environ.get("TEST_ADMIN_EMAIL", "")
 ADMIN_PASSWORD = os.environ.get("TEST_ADMIN_PASSWORD", "")
-BASE_URL = "https://import-verify-6.preview.emergentagent.com"
+BASE_URL = "https://dham-web--2s0g5oxp.preview.emergentagent.com"
 
 
 def url(path: str) -> str:

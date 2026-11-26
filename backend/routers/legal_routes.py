@@ -1,5 +1,5 @@
 """
-Prize League — Legal Documents CRUD API.
+Playdham — Legal Documents CRUD API.
 
 Public: GET /api/legal/documents          — list published slugs + titles
         GET /api/legal/documents/{slug}   — read the currently-published version

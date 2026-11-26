@@ -127,7 +127,7 @@ export default function WorldAlertPopup() {
         <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl overflow-hidden">
           <div className="flex items-center gap-2 bg-gradient-to-r from-[#6C2BFF] to-[#8b5cff] px-5 py-4 text-white">
             <Bell className="h-5 w-5" />
-            <span className="text-xs font-bold uppercase tracking-wide">Prize League Alert</span>
+            <span className="text-xs font-bold uppercase tracking-wide">Playdham Alert</span>
             <button
               onClick={dismiss}
               data-testid="world-alert-detail-close"

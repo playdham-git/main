@@ -139,7 +139,7 @@ export default function ForgotPassword() {
         <Link
           to="/"
           className="inline-flex mb-6"
-          aria-label="Prize League home"
+          aria-label="Playdham home"
         >
           <PrizeLeagueLogo size={42} />
         </Link>
@@ -177,7 +177,7 @@ export default function ForgotPassword() {
                 </h1>
                 <p className="text-sm text-slate-500 mt-2">
                   Enter the email address or verified UK mobile number on your
-                  Prize League account. We'll send you a reset code.
+                  Playdham account. We'll send you a reset code.
                 </p>
               </div>
 

@@ -1,4 +1,4 @@
-# Prize League — https://www.prizeleague.co.uk
+# Playdham — https://www.prizeleague.co.uk
 User-agent: *
 Allow: /
 Allow: /free-world

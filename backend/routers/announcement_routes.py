@@ -25,7 +25,7 @@ DEFAULT_TICKER_DURATION_SECONDS = 30
 FALLBACKS = [
     {"id": "default:skill", "text": "Play Skill-Based Games", "icon": "🎉"},
     {"id": "default:contests", "text": "Enter Exciting Contests", "icon": "⚡"},
-    {"id": "default:prizes", "text": "Win Amazing Prizes with Prize League", "icon": "🏆"},
+    {"id": "default:prizes", "text": "Win Amazing Prizes with Playdham", "icon": "🏆"},
     {"id": "default:weekly", "text": "New contests every week — brand-new skill games each drop", "icon": "✨"},
 ]
 _TAGS = re.compile(r"[<>]")

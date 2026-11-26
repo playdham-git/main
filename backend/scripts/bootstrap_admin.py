@@ -1,5 +1,5 @@
 """
-Prize League — standalone Super Admin bootstrap.
+Playdham — standalone Super Admin bootstrap.
 
 Purpose: create (or reset) the first Super Admin directly against the
 configured MongoDB. Uses the SAME sanitized DB name the FastAPI app uses
@@ -95,7 +95,7 @@ async def bootstrap(email: str, password: str, name: str) -> None:
 
 
 def _parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description='Bootstrap Prize League super admin')
+    p = argparse.ArgumentParser(description='Bootstrap Playdham super admin')
     p.add_argument('--email', required=True)
     p.add_argument('--password', required=True)
     p.add_argument('--name', default='Super Admin')

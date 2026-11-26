@@ -28,7 +28,7 @@ export default function WebPushPrompt() {
 
   return (
     <div className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-lg" role="dialog" aria-label="Notifications" data-testid="web-push-prompt">
-      <span className="text-sm font-semibold text-slate-900">Get notifications from Prize League</span>
+      <span className="text-sm font-semibold text-slate-900">Get notifications from Playdham</span>
       <button type="button" onClick={enable} disabled={busy} className="rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50" data-testid="web-push-prompt-enable">
         {busy ? 'Enabling…' : 'Enable Notifications'}
       </button>

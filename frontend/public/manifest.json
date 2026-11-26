@@ -1,7 +1,7 @@
 {
-  "name": "Prize League",
-  "short_name": "Prize League",
-  "description": "Prize League skill-based competitions",
+  "name": "Playdham",
+  "short_name": "Playdham",
+  "description": "Playdham — free skill games, win real rewards",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

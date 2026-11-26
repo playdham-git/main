@@ -10,7 +10,7 @@ const MySupportTickets = lazy(() => import('./MySupportTickets'));
 const POSITION_KEY = 'pl_support_assistant_position_v1';
 const WHATSAPP_COMMUNITY_URL = 'https://chat.whatsapp.com/I6L15DZ3r9FD4NEaNPDesL';
 const SUPPORT_EMAIL = 'support@prizeleague.co.uk';
-const SUPPORT_EMAIL_HREF = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Prize League Support Request')}`;
+const SUPPORT_EMAIL_HREF = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Playdham Support Request')}`;
 
 function clampPosition(position, viewport = window) {
   const size = 58;
@@ -188,10 +188,10 @@ export default function GlobalSupportAssistant() {
         onPointerCancel={onPointerUp}
         onKeyDown={onLauncherKeyDown}
         onClick={openPanel}
-        aria-label="Open Prize League Support assistant. Use arrow keys to move, or Shift plus an arrow key for a larger move."
+        aria-label="Open Playdham Support assistant. Use arrow keys to move, or Shift plus an arrow key for a larger move."
         aria-expanded={open}
         aria-controls="pl-support-panel"
-        title="Prize League Support"
+        title="Playdham Support"
         data-testid="support-assistant-launcher"
       >
         <span className="pl-support-orbit" aria-hidden="true" />
@@ -203,14 +203,14 @@ export default function GlobalSupportAssistant() {
         id="pl-support-panel"
         className={`pl-support-panel ${open ? 'is-open' : ''}`}
         style={panelBounds}
-        aria-label="Prize League Support"
+        aria-label="Playdham Support"
         aria-hidden={!open}
         data-testid="support-assistant-panel"
       >
         <header className="pl-support-header">
           <div className="flex min-w-0 items-center gap-3">
             <span className="pl-support-header-bot"><Bot size={22} /></span>
-            <div className="min-w-0"><h2>{view === 'menu' ? 'Hello! 👋 Welcome to Prize League Support' : view === 'ai' ? 'AI Assistant' : 'My Support Tickets'}</h2><p>{view === 'menu' ? 'How can we help you today?' : 'Prize League customer support'}</p></div>
+            <div className="min-w-0"><h2>{view === 'menu' ? 'Hello! 👋 Welcome to Playdham Support' : view === 'ai' ? 'AI Assistant' : 'My Support Tickets'}</h2><p>{view === 'menu' ? 'How can we help you today?' : 'Playdham customer support'}</p></div>
           </div>
           <button type="button" onClick={() => setOpen(false)} aria-label="Minimise support assistant" title="Minimise" className="pl-support-icon-button"><Minimize2 size={17} /></button>
         </header>

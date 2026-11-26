@@ -186,7 +186,7 @@ export default function MyAccount() {
       const needsBrowser = wantsWeb && !(saved.web_push.enabled && saved.web_push.device_count > 0);
       const outcome = needsBrowser ? await subscribeBrowser() : 'subscribed';
       if (outcome === 'permission_denied') toast({ title: 'Preferences saved', description: 'Allow notifications in your browser settings to receive Web Notifications.' });
-      else if (outcome === 'install_required') toast({ title: 'Preferences saved', description: 'Install Prize League to your home screen to receive Web Notifications.' });
+      else if (outcome === 'install_required') toast({ title: 'Preferences saved', description: 'Install Playdham to your home screen to receive Web Notifications.' });
       else if (outcome === 'unavailable' || outcome === 'unsupported' || outcome === 'failed') toast({ title: 'Preferences saved', description: 'Web Notifications are not available in this browser.' });
       else toast({ title: 'Preferences saved' });
       setPromo(await userAPI.promotionsConsent());
@@ -786,7 +786,7 @@ export default function MyAccount() {
             </div>
             <ul className="divide-y divide-slate-100">
               {[
-                { title: 'Terms & Conditions', desc: 'Rules of using Prize League', href: '/legal/terms' },
+                { title: 'Terms & Conditions', desc: 'Rules of using Playdham', href: '/legal/terms' },
                 { title: 'Privacy Policy', desc: 'How we handle your data', href: '/legal/privacy' },
                 { title: 'Cookie Policy', desc: 'Cookies we use and why', href: '/legal/cookies' },
                 { title: 'Responsible Participation', desc: 'Play safely and know your limits', href: '/legal/responsible' },
@@ -1025,7 +1025,7 @@ export default function MyAccount() {
       <AlertDialog open={signOutOpen} onOpenChange={setSignOutOpen}>
         <AlertDialogContent data-testid="signout-confirm">
           <AlertDialogHeader>
-            <AlertDialogTitle>Sign out of Prize League?</AlertDialogTitle>
+            <AlertDialogTitle>Sign out of Playdham?</AlertDialogTitle>
             <AlertDialogDescription>
               You&apos;ll need to sign in again to access your account, wallet and tickets.
             </AlertDialogDescription>

@@ -59,7 +59,7 @@ const LINKS = [
 ];
 
 /**
- * Prize League — premium admin layout.
+ * Playdham — premium admin layout.
  * Palette matches the public site: dark #0B0D1F sidebar, purple hover, gold active accent, gold-gradient logo.
  */
 export default function AdminLayout() {

@@ -89,14 +89,14 @@ function drawShareImage({ context, logo, image, title, subtitle, rows }) {
   context.fillRect(0, 0, width, height);
 
   roundedRect(context, 34, 30, width - 68, 128, 24, 'rgba(9,6,35,0.88)', 'rgba(255,255,255,0.12)');
-  if (logo) context.drawImage(logo, 66, 45, 80, 96);
+  if (logo) context.drawImage(logo, 66, 45, 76, 96);
   context.textAlign = 'left';
   context.textBaseline = 'middle';
   context.font = '900 35px Arial, sans-serif';
   context.fillStyle = BRAND.gold;
-  context.fillText('PRIZE', 164, 83);
+  context.fillText('PLAY', 164, 83);
   context.fillStyle = '#ffffff';
-  context.fillText('LEAGUE', 164 + context.measureText('PRIZE ').width, 83);
+  context.fillText('DHAM', 164 + context.measureText('PLAY').width, 83);
   context.font = '600 19px Arial, sans-serif';
   context.fillStyle = '#c9c4e7';
   context.fillText('OFFICIAL RESULTS', 164, 123);
@@ -106,7 +106,7 @@ function drawShareImage({ context, logo, image, title, subtitle, rows }) {
   context.fillStyle = '#c9c4e7';
   context.fillText('OFFICIAL', width - 66, 94);
 
-  const titleText = String(title || 'Prize League');
+  const titleText = String(title || 'Playdham');
   fitFont(context, titleText, width - 132, 45, 800);
   context.textAlign = 'left';
   context.textBaseline = 'alphabetic';
@@ -178,9 +178,9 @@ function drawShareImage({ context, logo, image, title, subtitle, rows }) {
   context.textBaseline = 'alphabetic';
   context.font = '600 15px Arial, sans-serif';
   context.fillStyle = 'rgba(220,216,240,0.68)';
-  context.fillText('Shared with Prize League', 66, height - 32);
+  context.fillText('Shared with Playdham', 66, height - 32);
   context.textAlign = 'right';
-  context.fillText(`${rows.length ? 'OFFICIAL STANDINGS' : 'PRIZE LEAGUE'}`, width - 66, height - 32);
+  context.fillText(`${rows.length ? 'OFFICIAL STANDINGS' : 'PLAYDHAM'}`, width - 66, height - 32);
 }
 
 export async function fetchShareImage(imageUrl) {

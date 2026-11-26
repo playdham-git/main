@@ -2020,7 +2020,7 @@ function SeasonStart({
         </small>
 
         <strong>
-          PRIZE LEAGUE
+          PLAYDHAM
         </strong>
 
         <span>
@@ -2064,7 +2064,7 @@ function SeasonStart({
 
         <div className="pl2d-gate-arch">
           <div className="pl2d-gate-arch-title">
-            PRIZE LEAGUE
+            PLAYDHAM
           </div>
 
           <div className="pl2d-gate-arch-subtitle">
@@ -3448,8 +3448,8 @@ export default function WorldCanvas({
 
         <div className="pl2d-final-brand">
           <strong>
-            <span>PRIZE</span>
-            <span>LEAGUE</span>
+            <span>PLAY</span>
+            <span>DHAM</span>
           </strong>
 
           <small>
@@ -3611,7 +3611,7 @@ export default function WorldCanvas({
             ? 'is-busy'
             : '',
         ].join(' ')}
-        aria-label="Prize League primary navigation"
+        aria-label="Playdham primary navigation"
       >
         <button
           type="button"

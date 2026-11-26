@@ -7,9 +7,9 @@ import useSeo from '../hooks/useSeo';
 
 export default function Competitions() {
   useSeo({
-    title: 'Skill Prize Competitions UK | Enter & Win | Prize League',
+    title: 'Skill Prize Competitions UK | Enter & Win | Playdham',
     description:
-      'Browse live skill-based prize competitions in the UK on Prize League. Enter online competitions, play skill games and compete to win real prizes. 18+, free postal entry always available.',
+      'Browse live skill-based prize competitions in the UK on Playdham. Enter online competitions, play skill games and compete to win real prizes. 18+, free postal entry always available.',
     keywords:
       'skill-based prize competitions, online competitions UK, prize competitions UK, enter competitions to win, play games to win prizes UK',
     canonical: 'https://www.prizeleague.co.uk/competitions',

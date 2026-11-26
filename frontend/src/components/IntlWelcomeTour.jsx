@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from './ui/dial
 import { Button } from './ui/button';
 
 const STEPS = [
-  { Icon: Globe2, title: 'Welcome to Prize League!', body: 'Great to have you here. While prize competitions are for eligible UK residents, there is plenty you can enjoy for free from your country.' },
+  { Icon: Globe2, title: 'Welcome to Playdham!', body: 'Great to have you here. While prize competitions are for eligible UK residents, there is plenty you can enjoy for free from your country.' },
   { Icon: Gamepad2, title: 'Free World levels', body: 'Travel the Free World map and beat skill games level by level: memory, puzzles, speed and word games. No tokens needed for the early levels.' },
   { Icon: InfinityIcon, title: 'Unlimited Games', body: 'Open Challenges / Unlimited Games for non-stop practice. Play as many rounds as you like and sharpen your skills.' },
   { Icon: Trophy, title: 'Climb the leaderboards', body: 'Your fastest times appear on the leaderboards so you can see how you rank against players everywhere.' },

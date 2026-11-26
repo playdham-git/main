@@ -1,5 +1,5 @@
 import json, sys, requests
-BASE = "https://import-verify-6.preview.emergentagent.com/api"
+BASE = "https://dham-web--2s0g5oxp.preview.emergentagent.com/api"
 for email, pw in [("player1@example.com", "Player@12345"), ("player_broke@example.com", "Player@12345"), ("bachanta8@gmail.com", "Herts@910022")]:
     t = requests.post(f"{BASE}/auth/login", json={"email": email, "password": pw}).json()["token"]
     h = {"Authorization": f"Bearer {t}"}

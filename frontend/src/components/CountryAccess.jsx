@@ -74,7 +74,7 @@ export function blockedPermission(user, pathname, guestPerms) {
   return null;
 }
 
-const LABEL = { allow_browsing: "Prize League isn't", allow_free_games: "Free games aren't", allow_leaderboards: "Leaderboards aren't", allow_paid_browsing: "Paid World isn't" };
+const LABEL = { allow_browsing: "Playdham isn't", allow_free_games: "Free games aren't", allow_leaderboards: "Leaderboards aren't", allow_paid_browsing: "Paid World isn't" };
 
 export function CountryGate({ children }) {
   const { user, loading } = useAuth();
@@ -86,7 +86,7 @@ export function CountryGate({ children }) {
     <div className="mx-auto max-w-lg px-6 py-24 text-center" data-testid="country-blocked">
       <ShieldAlert className="mx-auto mb-4 h-12 w-12 text-amber-500" />
       <h1 className="text-2xl font-extrabold text-slate-900">{LABEL[blocked]} available in your country</h1>
-      <p className="mt-3 text-sm text-slate-600">{user?.country_access?.notice || 'This part of Prize League is not available where you live.'}</p>
+      <p className="mt-3 text-sm text-slate-600">{user?.country_access?.notice || 'This part of Playdham is not available where you live.'}</p>
       {!user && <a href="/login" className="mt-4 inline-block text-sm font-bold text-[#6C2BFF] underline" data-testid="country-blocked-login">Already have an account? Log in</a>}
     </div>
   );

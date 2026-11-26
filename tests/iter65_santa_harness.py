@@ -1,5 +1,5 @@
 # Iteration 65 harness: festive Santa map click-through / replay tests. exec() inside browser_automation.
-BASE = "https://import-verify-6.preview.emergentagent.com"
+BASE = "https://dham-web--2s0g5oxp.preview.emergentagent.com"
 ERRS = []
 
 def hook_logs(page):

@@ -1,5 +1,5 @@
 """
-Prize League — Contest Engines 2 (Random Draw) and 3 (Instant Win).
+Playdham — Contest Engines 2 (Random Draw) and 3 (Instant Win).
 
 Both engines are LOCKED behind Super-Admin feature flags stored in the
 `settings.company` document:

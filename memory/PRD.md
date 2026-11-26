@@ -1,3 +1,10 @@
+## Rebrand to Playdham (2026-11, preview only, NOT deployed)
+- Product: Playdham — free games + skill-based games, users can win money, no deposit required. Launch India first (INR), other countries later per policy. Web app first, mobile app later. User: "don't touch anything" -> branding only, no logic changes.
+- New assets: `public/logo.png` (purple/gold "P" controller emblem, 406x512, transparent, BRAND.logoAspect 406/512, ?v=6), favicon/pwa-192/pwa-512/maskable (gold P + crown on purple), `og-image.png`, `og-free-world.png` patched, world-selector mobile/tablet webp header patched to PLAYDHAM.
+- Wordmark PLAY (gold) + DHAM (white) in PrizeLeagueLogo.jsx, Footer, WorldCanvas, shareContent canvas. All user-facing "Prize League" text -> "Playdham" in frontend src/public + backend user-facing strings (emails, notifications, AI prompts).
+- NOT changed: legal docs (src/pages/legal/*, backend legal_docs_seed.py), company legal entity (PRIZE LEAGUE LTD, UK address), domain prizeleague.co.uk in canonical/OG URLs + CORS, £ amounts/UK wording in app copy & baked images (Paid/Free World cards show £), backend tests.
+- Env: repo import had no .env files -> created backend/.env (MONGO_URL local, DB_NAME=playdham_database, CORS, JWT_SECRET, EMERGENT_LLM_KEY) and frontend/.env (REACT_APP_BACKEND_URL). Fresh empty DB: no admin account yet.
+
 ## Party games: 100 games + sound fix (2026-06, preview only, NOT deployed)
 - 100 party games registered (`components/games/party/index.jsx` PARTY_GAMES/PARTY_HOW_TO; backend `game_routes.py` GAME_TYPES family 'party'; covers in `lib/gameCovers.js`).
 - New 64: 36 turn-based duels (`duels4/5/6.jsx` on `duel.jsx` engine, minimax bots, all playable with friends via ONLINE_GAMES in `lib/partyRoom.js` + `party_rooms_routes.py`) and 28 fully solo puzzles (`solos3/4/5.jsx` on `solo.jsx`, host cheers, no rival). Shared helpers `gkit.jsx`.

@@ -1,4 +1,4 @@
-# Prize League World Assets
+# Playdham World Assets
 
 Season 1 uses real sprite/tile artwork instead of primitive Pixi placeholder geometry.
 

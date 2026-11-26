@@ -1,4 +1,4 @@
-// Draws the shareable Prize League scorecard on a canvas and returns a PNG blob.
+// Draws the shareable Playdham scorecard on a canvas and returns a PNG blob.
 const SIZES = { story: [1080, 1920], square: [1080, 1080] };
 
 const loadImg = (src, cors) => new Promise((resolve) => {
@@ -32,7 +32,7 @@ function paint(ctx, d, w, h, logo, bg) {
   const line = (text, size, color, weight = 900, gap = 1.35) => {
     ctx.font = `${weight} ${size}px "Arial Black", Arial, sans-serif`; ctx.fillStyle = color; y += size; ctx.fillText(text, w / 2, y); y += size * (gap - 1);
   };
-  line('PRIZE LEAGUE', sq ? 44 : 60, '#FFD54A');
+  line('PLAYDHAM', sq ? 44 : 60, '#FFD54A');
   line(d.title.toUpperCase(), sq ? 34 : 46, '#ffffff', 800);
   line(d.prize.toUpperCase(), sq ? 60 : 92, '#FFD54A', 900, 1.5);
   line(`Player: ${d.name}`, sq ? 30 : 40, '#e9e3ff', 700, 1.4);
@@ -55,7 +55,7 @@ function paint(ctx, d, w, h, logo, bg) {
   if (d.partial) line('Partial results - challenge left early', sq ? 24 : 32, '#fda4af', 700);
   line('Think you can beat my time?', sq ? 32 : 46, '#ffffff', 800, sq ? 1.4 : 1.8);
   ctx.font = `900 ${sq ? 30 : 44}px Arial, sans-serif`; ctx.fillStyle = '#FFD54A';
-  ctx.fillText('PRIZE LEAGUE', w / 2, sq ? h - 70 : Math.min(h - 200, y + 90));
+  ctx.fillText('PLAYDHAM', w / 2, sq ? h - 70 : Math.min(h - 200, y + 90));
   if (!sq) {
     ctx.font = '700 30px Arial, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.55)';
     ctx.fillText('Free skill challenge for new players · T&Cs apply', w / 2, h - 110);
@@ -67,7 +67,7 @@ export async function renderScorecard(data, format = 'story') {
   const canvas = document.createElement('canvas');
   canvas.width = w; canvas.height = h;
   const ctx = canvas.getContext('2d');
-  const [logo, bg] = await Promise.all([loadImg('/logo.png?v=5'), loadImg(data.bgUrl, true)]);
+  const [logo, bg] = await Promise.all([loadImg('/logo.png?v=6'), loadImg(data.bgUrl, true)]);
   paint(ctx, data, w, h, logo, bg);
   const toBlob = () => new Promise((res) => canvas.toBlob(res, 'image/png'));
   try {

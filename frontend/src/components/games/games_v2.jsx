@@ -2,7 +2,7 @@ import { PremiumChess, PremiumCountdownNumbers, PremiumHanoi, PremiumLightsOut, 
 import { Premium2048, PremiumAnagram, PremiumCryptogram, PremiumMaze, PremiumNonogram, PremiumSpotPattern } from './premium/batch5';
 /* eslint-disable react-hooks/exhaustive-deps */
 /*
-  Prize League — Skill Games Vol.2 (14 new games)
+  Playdham — Skill Games Vol.2 (14 new games)
   Every game rewards genuine skill (logic, math, memory, deduction, spatial reasoning).
   Contract identical to games/index.jsx:
     props: { config, onComplete }
@@ -526,7 +526,7 @@ export function TwentyFortyEightMini({ onComplete }) {
    Skill: pattern recognition
    ============================================================ */
 const QUOTES = [
-  'SKILL WINS','PLAY AND WIN','GOOD LUCK','MIND OVER LUCK','THINK FAST','PRIZE LEAGUE','SMART WINS'
+  'SKILL WINS','PLAY AND WIN','GOOD LUCK','MIND OVER LUCK','THINK FAST','PLAYDHAM','SMART WINS'
 ];
 function makeCipher() {
   const q = QUOTES[rndInt(0,QUOTES.length-1)];

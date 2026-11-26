@@ -940,7 +940,7 @@
 }
 
 /* =========================================================
-   PRIZE LEAGUE PREMIUM PROMOTION LAYER
+   PLAYDHAM PREMIUM PROMOTION LAYER
    ========================================================= */
 
 .pl-world-season-promo {
@@ -1287,7 +1287,7 @@
 
 
 /* =========================================================
-   PRIZE LEAGUE WORLD — CLEAN MOBILE GAME VIEW
+   PLAYDHAM WORLD — CLEAN MOBILE GAME VIEW
    ========================================================= */
 
 .pl-world-season-promo,
@@ -2842,7 +2842,7 @@
 
 
 /* ------------------------------------------------------------
-   REAL PRIZE LEAGUE LOGO / TITLE
+   REAL PLAYDHAM LOGO / TITLE
    ------------------------------------------------------------ */
 
 .pl-world-page .pl-world-final-brand {
@@ -3499,7 +3499,7 @@ button.is-active small {
 
 
 /* ============================================================
-   PRIZE LEAGUE TITLE
+   PLAYDHAM TITLE
    SAME COMPONENT AS REAL WORLD + LOGIN
    ============================================================ */
 
@@ -3534,7 +3534,7 @@ button.is-active small {
 
 
 /*
- * Prevent the real Prize League title component
+ * Prevent the real Playdham title component
  * from breaking onto multiple lines.
  */
 .pl-world-page
@@ -4031,7 +4031,7 @@ button small {
 
 
 /* ------------------------------------------------------------
-   PRIZE LEAGUE LOGO + TITLE
+   PLAYDHAM LOGO + TITLE
    ------------------------------------------------------------ */
 
 .pl-world-page .pl-world-final-brand {
@@ -4080,7 +4080,7 @@ img {
 
 
 /*
- * Real Prize League title text.
+ * Real Playdham title text.
  * Keep exactly one line.
  */
 .pl-world-page

@@ -55,7 +55,7 @@ def _credit_notice(grant: dict, amount: float) -> tuple[str, str]:
     when = f' Use them before {uk_date(expires_at)}.' if expires_at else ' They do not expire.'
     return (
         f'{r2(amount):g} {label.lower()} tokens added',
-        f'{label}: {r2(amount):g} tokens have been credited to your wallet. Use them for eligible Prize League entries.{when}',
+        f'{label}: {r2(amount):g} tokens have been credited to your wallet. Use them for eligible Playdham entries.{when}',
     )
 
 

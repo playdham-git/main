@@ -48,7 +48,7 @@ export default function AnalyticsConsent() {
   return (
     <aside className="fixed bottom-3 left-3 right-3 z-[12000] mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-4 shadow-2xl" role="dialog" aria-label="Analytics preferences" data-testid="analytics-consent">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-xl text-sm text-slate-700">Allow optional analytics to help us improve Prize League?</p>
+        <p className="max-w-xl text-sm text-slate-700">Allow optional analytics to help us improve Playdham?</p>
         <div className="flex shrink-0 gap-2">
           <button type="button" onClick={() => choose('denied')} className="rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700" data-testid="analytics-decline">Decline</button>
           <button type="button" onClick={() => choose('granted')} className="rounded-md bg-slate-900 px-3 py-2 text-sm font-semibold text-white" data-testid="analytics-accept">Allow analytics</button>

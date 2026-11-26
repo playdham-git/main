@@ -36,7 +36,7 @@ function uniqueWish(name) {
   for (let i = 0; i < 30; i += 1) { k = `${pick(OPENERS)}-${pick(WISHES)}-${pick(CLOSERS)}`; if (!seen.includes(k)) break; }
   localStorage.setItem('pl_santa_wishes', JSON.stringify([k, ...seen].slice(0, 60)));
   const [o, w, c] = k.split('-').map(Number);
-  return { title: `${OPENERS[o]}, ${displayName(name)}!`, body: `Welcome to Prize League! ${WISHES[w].charAt(0).toUpperCase()}${WISHES[w].slice(1)}. ${CLOSERS[c]}`, clips: [`o${o}`, `w${w}`, `c${c}`] };
+  return { title: `${OPENERS[o]}, ${displayName(name)}!`, body: `Welcome to Playdham! ${WISHES[w].charAt(0).toUpperCase()}${WISHES[w].slice(1)}. ${CLOSERS[c]}`, clips: [`o${o}`, `w${w}`, `c${c}`] };
 }
 const threeDances = () => [...DANCES].sort(() => Math.random() - 0.5);
 

@@ -1,5 +1,5 @@
 """
-Prize League Free World / Champion Contest engine.
+Playdham Free World / Champion Contest engine.
 
 IMPORTANT:
 - Independent from paid contests, paid tickets and paid game_scores.
@@ -13475,7 +13475,7 @@ async def _settle_world_champion_contest(
                 "champion_prize",
                 amount,
                 note=(
-                    f"Prize League Champion Contest "
+                    f"Playdham Champion Contest "
                     f"{contest_number} "
                     f"Rank {rank} prize"
                 ),

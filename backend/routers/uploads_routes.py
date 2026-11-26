@@ -1,5 +1,5 @@
 """
-Prize League — image upload endpoint.
+Playdham — image upload endpoint.
 Admin only. Accepts JPG/PNG/WEBP (max 8 MB), stores under /app/backend/uploads,
 returns a public URL served via the /api/uploads static mount.
 

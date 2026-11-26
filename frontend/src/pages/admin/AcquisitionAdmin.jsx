@@ -103,7 +103,7 @@ export default function AcquisitionAdmin({ period: sharedPeriod }) {
             Acquisition
           </h1>
           <p className="text-sm text-slate-500">
-            How visitors reach Prize League — referrer, campaigns, device and landing pages.
+            How visitors reach Playdham — referrer, campaigns, device and landing pages.
           </p>
         </div>
         <div className="flex items-center gap-2">

@@ -82,7 +82,7 @@ export function Scenery() {
       <Bulbs />
       <Crown position={[0, 6.25, -1]} />
       <Text font={FONTS.title} fontSize={0.78} position={[0, 5.65, -1]} anchorX="center" anchorY="middle" letterSpacing={0.04} outlineWidth={0.012} outlineColor="#5a3500">
-        PRIZE LEAGUE<meshStandardMaterial {...GOLD} emissiveIntensity={1.1} />
+        PLAYDHAM<meshStandardMaterial {...GOLD} emissiveIntensity={1.1} />
       </Text>
       <Text font={FONTS.bold} fontSize={0.26} position={[0, 5.1, -1]} anchorX="center" letterSpacing={0.35} color="#ffffff">DRAW STUDIO</Text>
       <mesh position={[0, 0, 0]} rotation-x={-Math.PI / 2}>

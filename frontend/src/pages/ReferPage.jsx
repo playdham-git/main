@@ -25,8 +25,8 @@ export default function ReferPage() {
           </h1>
           <p className="mt-4 text-white/75 max-w-xl mx-auto">
             {terms
-              ? `Invite friends to Prize League and earn ${tokensText(terms.referrer_reward_tokens)} when an eligible referral completes the qualifying requirements.`
-              : 'Invite friends to Prize League. The referral offer is not available at the moment.'}
+              ? `Invite friends to Playdham and earn ${tokensText(terms.referrer_reward_tokens)} when an eligible referral completes the qualifying requirements.`
+              : 'Invite friends to Playdham. The referral offer is not available at the moment.'}
           </p>
         </div>
       </section>

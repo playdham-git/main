@@ -291,13 +291,13 @@ frontend:
             - Logged in with player1@example.com / <redacted>
             - Successfully redirected to /choose-world
             - World Selector page displayed with "PAID LEAGUES" and "FREE WORLD" artwork
-            - URL: https://import-verify-6.preview.emergentagent.com/choose-world
+            - URL: https://dham-web--2s0g5oxp.preview.emergentagent.com/choose-world
             
             TEST 2 - Deep-link preservation: âœ… PASS
             - Logged in with ?next=/competitions parameter
             - Successfully redirected to /competitions (deep link honored)
             - Did NOT redirect to /choose-world
-            - URL: https://import-verify-6.preview.emergentagent.com/competitions
+            - URL: https://dham-web--2s0g5oxp.preview.emergentagent.com/competitions
             
             TEST 3 - Refresh on /choose-world while authenticated: âœ… PASS
             - Refreshed page while on /choose-world
@@ -309,20 +309,20 @@ frontend:
             - Clicked "Free World" button on /choose-world
             - Successfully navigated to /world
             - User stayed logged in (no redirect to /login)
-            - URL: https://import-verify-6.preview.emergentagent.com/world
+            - URL: https://dham-web--2s0g5oxp.preview.emergentagent.com/world
             
             TEST 5 - World Selector "Paid Leagues" button: âœ… PASS
             - Clicked "Paid Leagues" button on /choose-world
             - Successfully navigated to / (home page)
             - User stayed logged in
-            - URL: https://import-verify-6.preview.emergentagent.com/
+            - URL: https://dham-web--2s0g5oxp.preview.emergentagent.com/
             
             TEST 6 - Admin login regression: âœ… PASS
             - Logged in with admin credentials (<admin-email> / <redacted>)
             - Successfully redirected to /admin (admin dashboard)
             - Did NOT redirect to /choose-world (no regression)
             - Admin experience unchanged
-            - URL: https://import-verify-6.preview.emergentagent.com/admin
+            - URL: https://dham-web--2s0g5oxp.preview.emergentagent.com/admin
             
             VERIFIED FEATURES:
             - resolvePostAuthDestination() correctly defaults to /choose-world for normal email login

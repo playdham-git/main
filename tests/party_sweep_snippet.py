@@ -2,7 +2,7 @@
 SWEEP = r'''
 import random, hashlib
 await page.set_viewport_size({"width": 430, "height": 900})
-BASE = "https://import-verify-6.preview.emergentagent.com"
+BASE = "https://dham-web--2s0g5oxp.preview.emergentagent.com"
 results = []
 errs = []
 page.on("pageerror", lambda e: errs.append("PAGEERR " + str(e)[:200]))

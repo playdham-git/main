@@ -56,7 +56,7 @@ INTL_DEFAULT = {k: True for k in PERM_KEYS} | {k: False for k in PRIZE_PERMS} | 
     'require_phone_otp': False, 'sms_daily_limit': 0, 'sms_alert_at': 0}
 
 INTERNATIONAL_NOTICE = ('Prize competitions are currently available only to eligible UK residents aged 18 or over. '
-                        'You can still explore Prize League and enjoy available non-prize games.')
+                        'You can still explore Playdham and enjoy available non-prize games.')
 _STAFF = {'admin', 'super_admin', 'operator', 'support'}
 _cache: dict = {'at': 0.0, 'default': None, 'rows': {}}
 

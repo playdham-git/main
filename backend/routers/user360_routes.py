@@ -1,5 +1,5 @@
 """
-Prize League — Admin User 360° details + delete/suspend workflow.
+Playdham — Admin User 360° details + delete/suspend workflow.
 
 Endpoints:
     GET   /api/admin/users/{user_id}/360             — full profile aggregate
@@ -497,7 +497,7 @@ async def user_360(user_id: str, request: Request):
         {'_id': 0},
     ).sort('created_at', -1).limit(50).to_list(50)
 
-    # Referral through which this user originally joined Prize League.
+    # Referral through which this user originally joined Playdham.
     referred_by_referral = await db.referrals.find_one(
         {'referred_user_id': user_id},
         {'_id': 0},
@@ -1866,7 +1866,7 @@ def _send_sendgrid_campaign_email(
         '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f5f7;padding:28px 12px;">'
         '<tr><td align="center"><table role="presentation" width="600" cellspacing="0" cellpadding="0" '
         'style="width:100%;max-width:600px;background:#ffffff;border:1px solid #e4e8ed;border-radius:14px;overflow:hidden;">'
-        '<tr><td style="padding:22px 28px;background:#101827;color:#ffffff;font-size:14px;font-weight:700;letter-spacing:1px;">PRIZE LEAGUE</td></tr>'
+        '<tr><td style="padding:22px 28px;background:#101827;color:#ffffff;font-size:14px;font-weight:700;letter-spacing:1px;">PLAYDHAM</td></tr>'
         '<tr><td style="padding:32px 28px 18px;">'
         '<h1 style="margin:0 0 18px;font-size:24px;line-height:1.3;color:#101827;">' + escape(title) + '</h1>'
         '<div style="font-size:16px;line-height:1.7;color:#475569;">' + safe_body + '</div>'
@@ -1874,13 +1874,13 @@ def _send_sendgrid_campaign_email(
         '</td></tr>'
         '<tr><td style="padding:18px 28px 24px;border-top:1px solid #edf0f3;font-size:12px;line-height:1.6;color:#7b8794;">'
         + '<div style="margin-bottom:14px;">' + links_html + '</div>' +
-        'You are receiving this because you opted in to Prize League marketing emails. '
+        'You are receiving this because you opted in to Playdham marketing emails. '
         '<a href="' + escape(unsubscribe_url, quote=True) + '" style="color:#64748b;text-decoration:underline;">Unsubscribe</a>'
         '</td></tr></table></td></tr></table></body></html>'
     )
     data = json.dumps({
         'personalizations': [{'to': [{'email': to_email}]}],
-        'from': {'email': sender, 'name': 'Prize League'},
+        'from': {'email': sender, 'name': 'Playdham'},
         'subject': title,
         'headers': {'List-Unsubscribe': f'<{unsubscribe_url}>'},
         'content': [

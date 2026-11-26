@@ -11,9 +11,9 @@ const NOTES = [
 
 export default function HowItWorks() {
   useSeo({
-    title: 'How Prize League Works | Skill-Based Prize Competitions UK',
+    title: 'How Playdham Works | Skill-Based Prize Competitions UK',
     description:
-      'Learn how Prize League works — a UK skill-based prize competition platform. Play skill games, enter competitions and win real prizes in four simple steps. 18+, free postal entry always available.',
+      'Learn how Playdham works — a UK skill-based prize competition platform. Play skill games, enter competitions and win real prizes in four simple steps. 18+, free postal entry always available.',
     keywords:
       'how prize competitions work UK, skill-based prize competitions, play skill games UK, win prizes UK, free postal entry competitions',
     canonical: 'https://www.prizeleague.co.uk/how-it-works',
@@ -44,7 +44,7 @@ export default function HowItWorks() {
             Play. Compete. <span className="pl-gold-text">Win.</span>
           </h1>
           <p className="mt-4 text-white/75 max-w-2xl mx-auto">
-            Prize League is a premium skill-based prize competition platform. Four simple steps between you and your next prize.
+            Playdham is a premium skill-based prize competition platform. Four simple steps between you and your next prize.
           </p>
         </div>
       </section>
