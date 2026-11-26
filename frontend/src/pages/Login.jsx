@@ -79,14 +79,14 @@ function PhoneLoginForm({ onLoggedIn }) {
 }
 
 // After a successful login the ordinary destination is the World
-// Selector (/choose-world). A legitimate explicit deep link passed as
+// home page (/). A legitimate explicit deep link passed as
 // ?next=/some/path is preserved (safe same-origin absolute paths only).
 function resolvePostAuthDestination() {
  const params = new URLSearchParams(window.location.search);
  const requestedNext = String(params.get('next') || '').trim();
  const isSafeNext =
    requestedNext.startsWith('/') && !requestedNext.startsWith('//');
- return isSafeNext ? requestedNext : '/choose-world';
+ return isSafeNext ? requestedNext : '/';
 }
 
 export default function Login() {

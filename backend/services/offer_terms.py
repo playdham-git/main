@@ -47,7 +47,7 @@ def signup_terms(settings: dict) -> dict:
         'kind': 'signup',
         'offer_version': int(settings.get('offer_version') or 1),
         'effective_from': _effective(settings),
-        'enabled': bool(settings.get('signup_offer_enabled', True)),
+        'enabled': False,  # Playdham: no signup token bonus
         'qualifying_topup_gbp': _num(settings.get('signup_qualifying_topup_gbp')),
         'reward_tokens': _num(settings.get('signup_reward_tokens')),
         'expiry_days': _expiry_days(settings, 'signup'),

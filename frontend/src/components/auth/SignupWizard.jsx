@@ -525,7 +525,7 @@ export default function SignupWizard() {
 
       const requestedNext = new URLSearchParams(window.location.search).get('next') || '';
       const safeNext = requestedNext.startsWith('/') && !requestedNext.startsWith('//') && !requestedNext.includes('\\')
-        ? requestedNext : '/choose-world';
+        ? requestedNext : '/';
       const destination = result?.user?.role === 'influencer' ? '/influencer' : safeNext;
       if (sessionStorage.getItem('fw_promo_next')) sessionStorage.setItem('fw_promo_next', destination);
       if (result?.user) setGoogleUser(result.user);

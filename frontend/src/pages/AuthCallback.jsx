@@ -41,7 +41,7 @@ export default function AuthCallback() {
             ? '/influencer'
             : savedNext && savedNext.startsWith('/') && !savedNext.startsWith('//')
               ? savedNext
-              : '/choose-world';
+              : '/';
 
           sessionStorage.removeItem('pl_google_next');
           sessionStorage.removeItem('pl_google_promo');
@@ -59,7 +59,7 @@ export default function AuthCallback() {
     if (finalUser) setGoogleUser(finalUser); else await refresh?.();
     localStorage.setItem('pl_welcome_pending', '1');
 
-    const destination = (finalUser || pendingUser)?.role === 'influencer' ? '/influencer' : '/choose-world';
+    const destination = (finalUser || pendingUser)?.role === 'influencer' ? '/influencer' : '/';
 
     sessionStorage.removeItem('pl_google_next');
     sessionStorage.removeItem('pl_google_promo');

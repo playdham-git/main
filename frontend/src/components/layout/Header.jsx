@@ -229,7 +229,7 @@ const minimalWorldHeader =
  title="Your winnings"
  >
  <WalletIcon className="w-3.5 h-3.5" />
- {walletSummary === null ? '…' : <span>Winnings ₹{tokenCount(walletSummary.winnings)}</span>}
+ {walletSummary === null ? '…' : <span className="whitespace-nowrap">Winnings ₹{tokenCount(walletSummary.winnings)}</span>}
  </Link>
  )}
 

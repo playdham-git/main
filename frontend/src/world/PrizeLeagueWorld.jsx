@@ -477,7 +477,7 @@ export default function PrizeLeagueWorld() {
     const sharedEveryLevel = sharedLeaderboardView === 'level'
       ? sharedLeaderboardLevel === 'champion' ? 'champion' : `L${Number(sharedLeaderboardLevel) || 1}`
       : 'champion';
-    return <EveryLevelWorld gcNumber={futureGcModel.gc_number} initialLeaderboardGC={sharedLeaderboardGc} initialLeaderboardLevel={sharedEveryLevel} onExit={() => navigate('/choose-world')} />;
+    return <EveryLevelWorld gcNumber={futureGcModel.gc_number} initialLeaderboardGC={sharedLeaderboardGc} initialLeaderboardLevel={sharedEveryLevel} onExit={() => navigate('/')} />;
   }
 
   return (

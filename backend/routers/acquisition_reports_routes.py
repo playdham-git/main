@@ -460,11 +460,11 @@ async def _funnel(db, f: dict) -> dict:
 
     steps = [
         ('visited_site', 'Visited the website', 'visitors', await visitors({}), None),
-        ('world_selection', 'Opened World Selection', 'visitors', await visitors({'page_key': 'world_selection'}), 'visited_site'),
-        ('free_world', 'Opened Free World', 'visitors', await visitors({'page_key': 'free_world'}), 'world_selection'),
+        ('home', 'Opened Home', 'visitors', await visitors({'page_key': 'home'}), 'visited_site'),
+        ('free_world', 'Opened Free World', 'visitors', await visitors({'page_key': 'free_world'}), 'home'),
         ('champion', 'Opened Champion', 'visitors', champion_opens, 'free_world'),
-        ('paid_world', 'Opened Paid World', 'visitors', await visitors({'page_key': 'paid_world'}), 'world_selection'),
-        ('challenges', 'Opened Special / Impossible Challenges', 'visitors', await visitors({'page_key': 'special_challenges'}), 'world_selection'),
+        ('paid_world', 'Opened Paid World', 'visitors', await visitors({'page_key': 'paid_world'}), 'home'),
+        ('challenges', 'Opened Special / Impossible Challenges', 'visitors', await visitors({'page_key': 'special_challenges'}), 'home'),
         ('competition', 'Opened a competition', 'visitors', await visitors({'page_key': 'competition_detail'}), 'visited_site'),
         ('signup_click', 'Clicked Sign Up', 'visitors', signup_clicks, 'visited_site'),
         ('registered', 'Completed registration', 'accounts', len(cohort), 'visited_site'),

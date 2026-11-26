@@ -564,7 +564,7 @@ export default function ReferralsBonusesAdmin() {
           <div className="p-5 grid lg:grid-cols-2 xl:grid-cols-3 gap-5">
 
             {/* SIGNUP */}
-            <div className="rounded-2xl border border-green-100 bg-green-50/50 p-4">
+            <div className="hidden rounded-2xl border border-green-100 bg-green-50/50 p-4">
               <div className="font-bold text-green-900">
                 Signup Bonus
               </div>
@@ -576,7 +576,7 @@ export default function ReferralsBonusesAdmin() {
               </label>
 
               <label className="block text-xs font-semibold mt-4 mb-1">
-                Referral cash winning (₹) paid to the inviter when a friend signs up
+                Reward tokens
               </label>
 
               <Input
@@ -642,7 +642,7 @@ export default function ReferralsBonusesAdmin() {
               </select>
 
               <label className="block text-xs font-semibold mt-4 mb-1">
-                Reward tokens
+                Referral cash winning (₹) paid to the inviter when a friend signs up
               </label>
 
               <Input
@@ -659,7 +659,7 @@ export default function ReferralsBonusesAdmin() {
               />
 
               <label className="block text-xs font-semibold mt-3 mb-1">
-                Optional referred-user reward (tokens)
+                Optional welcome cash winning (₹) for the new friend
               </label>
               <Input type="number" min="0" step="0.01" value={rewardSettings.referral_referred_reward_tokens}
                 onChange={(e) => setRewardSettings({ ...rewardSettings, referral_referred_reward_tokens: Number(e.target.value) })} />

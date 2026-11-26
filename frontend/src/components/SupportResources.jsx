@@ -28,13 +28,10 @@ const RESOURCES = [
   },
 ];
 
-import { useLocation } from 'react-router-dom';
 
 export default function SupportResources() {
-  const { pathname } = useLocation();
-  const selectorPage = pathname === '/' || pathname === '/choose-world';
   return (
-    <aside className={`border-t border-slate-200 bg-slate-50 ${selectorPage ? 'world-selector-support' : ''}`} aria-label="Free support services" data-testid="support-resources">
+    <aside className={`border-t border-slate-200 bg-slate-50`} aria-label="Free support services" data-testid="support-resources">
       <div className="mx-auto max-w-7xl px-4 py-5 lg:px-8">
         <div className="mb-3 flex items-center gap-2">
           <LifeBuoy className="h-4 w-4 text-emerald-700" />

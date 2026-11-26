@@ -86,7 +86,7 @@ def resolve_range(range_key: str = '7d', start: Optional[str] = None, end: Optio
 
 # (regex, page_key, label). First match wins; paths are matched without query string.
 _PAGE_RULES = [
-    (r'^/(choose-world)?$', 'world_selection', 'World Selection'),
+    (r'^/$', 'home', 'Home'),
     (r'^/world$', 'free_world', 'Free World'),
     (r'^/free-world$', 'free_world_info', 'Free World (landing)'),
     (r'^/paid-leagues$', 'paid_world', 'Paid World'),

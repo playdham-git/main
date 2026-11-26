@@ -1,0 +1,38 @@
+{
+  "summary": "Retest of iteration_75 fixes. Backend: 9/9 passed (offers/active 200 with ₹ cash referral terms, admin offers config GET/PUT, unauth 401/403, postal-entries 404, kept endpoints 200). Frontend: /refer copy correct (₹10, 'Earn ₹10', no 'not available'/'tokens'); all 9 removed/unknown routes redirect to / with header+QuickNav+slider; logged-in desktop nav labels each on one line; copy cleanups on Login/Home/FAQ/How-it-works verified; regression of /, /games, /world, /challenge, /my-account/wallet OK. One HIGH bug: on /admin/referrals the new label 'Referral cash winning (₹) paid to the inviter when a friend signs up' sits on the SIGNUP BONUS card and is bound to signup_reward_tokens, not referral_reward_tokens. Typing 15 there and saving (PUT 200) leaves the referral at ₹10, and /refer still shows ₹10. The real referral input on the Referral Bonus card is still labelled 'Reward tokens'. Through that field the 15→/refer ₹15→10 round trip works. Referral amount was restored to 10 and signup_reward_tokens checked at 0.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/offers/active", "issue": "signup.text still says 'Top up ₹10 or more ... to receive 0 tokens Bonus Tokens' (leftover token copy). offer_terms.py line ~357 still has the 'Bonus Tokens to the referrer' legal-flag text."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ReferralsBonusesAdmin.jsx Reward Settings", "issue": "The label 'Referral cash winning (₹) paid to the inviter when a friend signs up' (line ~579) is on the Signup Bonus card and controls rewardSettings.signup_reward_tokens. Changing it does not change the referral payout. The actual referral input (line ~650, referral_reward_tokens) is still labelled 'Reward tokens', and 'Optional referred-user reward (tokens)' also uses token wording.", "selector": "text=Referral cash winning (₹) paid to the inviter when a friend signs up", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Header desktop 1920 logged in", "issues": ["Nav labels fit on one line (fixed), but the 'Winnings ₹0' pill wraps onto 2 lines (label and amount stacked). Add whitespace-nowrap if that isn't intended."]},
+      {"screen": "Admin /admin/referrals", "issues": ["Signup Bonus card (Offer enabled, Qualifying top-up ₹, expiry) is still shown even though signup bonuses/top-ups are gone in the free-only build."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_iter76_offers_retest.py", "/app/test_reports/pytest/pytest_iter76.xml"],
+  "action_items": [
+    "HIGH: In ReferralsBonusesAdmin.jsx, move the label 'Referral cash winning (₹) paid to the inviter when a friend signs up' onto the referral_reward_tokens input in the Referral Bonus card, replacing 'Reward tokens'. Restore or remove the signup card label, or hide the Signup Bonus card.",
+    "Minor: Change the 'Optional referred-user reward (tokens)' label to ₹ wording, or hide it.",
+    "Minor: Remove the token wording from offer_terms signup text and legal_flags text.",
+    "Minor: Stop the header Winnings pill from wrapping."
+  ],
+  "critical_code_review_comments": [
+    "ReferralsBonusesAdmin.jsx is >1500 lines and should be split.",
+    "offer_routes.py still exposes /pricing, /preview and /promotion-preview top-up token endpoints even though top-ups were removed (the UI section is hidden). Consider removing them.",
+    "/app/backend/tests/conftest.py forces every test under tests/ onto an isolated local backend (127.0.0.1:8002) and skips them when it isn't running. To test the public URL, run with: pytest <file> -c /dev/null --noconftest"
+  ],
+  "updated_files": ["/app/backend/tests/test_iter76_offers_retest.py"],
+  "success_rate": {"backend": "100%", "frontend": "90%"},
+  "seed_data_creation": "None. Reward settings were changed temporarily (referral 15) and restored to referral_reward_tokens=10 and signup_reward_tokens=0, checked via the API.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run the public-URL tests with: cd /app/backend && REACT_APP_BACKEND_URL=... python -m pytest tests/test_iter76_offers_retest.py -c /dev/null --noconftest. Login form testids: mode-login, login-email, login-password, email-submit. Only the admin referral label binding remains open from this retest.",
+  "rca of the issue": "When the label text was changed, the edit hit the first 'Reward tokens'-style input in the file (Signup Bonus card, signup_reward_tokens) instead of the Referral Bonus card input (referral_reward_tokens). Reproduce: on /admin/referrals, set the labelled field to 15, click Save. GET /api/offers/active still returns referral.referrer_reward_tokens = 10."
+}

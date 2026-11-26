@@ -59,7 +59,6 @@ const InfluencersAdmin = lazy(() => import('./pages/admin/InfluencersAdmin'));
 const InfluencerDashboard = lazy(() => import('./pages/InfluencerDashboard'));
 const FreeWorldAdmin = lazy(() => import('./pages/admin/FreeWorldAdmin'));
 const WorldGCCompetitionAdmin = lazy(() => import('./pages/admin/WorldGCCompetitionAdmin'));
-const WorldSelectionAdmin = lazy(() => import('./pages/admin/WorldSelectionAdmin'));
 const GameplayInvestigationAdmin = lazy(() => import('./pages/admin/GameplayInvestigationAdmin'));
 const AnnouncementsAdmin = lazy(() => import('./pages/admin/AnnouncementsAdmin'));
 const WinningsPayoutsAdmin = lazy(() => import('./pages/admin/WinningsPayoutsAdmin'));
@@ -185,10 +184,6 @@ function AppRouter() {
           element={<Home />}
         />
 
-        <Route
-          path="/choose-world"
-          element={<Navigate to="/world" replace />}
-        />
 
         <Route
           path="/world"
@@ -451,10 +446,6 @@ function AppRouter() {
           element={<RequireSuperAdmin><WorldGCCompetitionAdmin /></RequireSuperAdmin>}
         />
 
-        <Route
-          path="world-selection"
-          element={<RequireSuperAdmin><WorldSelectionAdmin /></RequireSuperAdmin>}
-        />
 
         <Route
           path="gameplay-investigation"
