@@ -7,6 +7,9 @@ import { GamePicker } from '../../components/admin/GamePicker';
 import { DIFFICULTY_LEVELS } from '../../lib/difficulty';
 import { GAME_MAP } from '../../components/games';
 import { GamePreviewDialog } from '../../components/games/GamePreviewDialog';
+import { WorldTabs } from '../../components/admin/prizeworld/WorldTabs';
+import { ProGameFields } from '../../components/admin/prizeworld/ProGameFields';
+import { PRO_GAME_IDS } from '../../components/games/pro/ProGames';
 
 const gcOptions = Array.from({ length: 50 }, (_, index) => index + 4);
 const gameNames = { ...Object.fromEntries(GAME_CATALOG.map((g) => [g.id, g.label])), colour_match: 'Colour Match (Mini World, server-checked)' };
@@ -47,14 +50,15 @@ function GameFields({ row, onChange, disabled, options, onPreview }) {
       <label><span className={labelClass}>Colours</span><input className={fieldClass} disabled={disabled} type="number" min="2" max="11" value={cfg.colours ?? 6} onChange={(e) => setCfg({ colours: Number(e.target.value) })} /></label>
       <label><span className={labelClass}>Rounds</span><input className={fieldClass} disabled={disabled} type="number" min="1" max="100" value={cfg.rounds ?? 10} onChange={(e) => setCfg({ rounds: Number(e.target.value) })} /></label>
     </>}
-    {row.game_id && row.game_id !== 'colour_match' && <label><span className={labelClass}>Difficulty</span><select className={fieldClass} disabled={disabled} value={cfg.difficulty ?? 3} onChange={(e) => setCfg({ difficulty: Number(e.target.value) })} data-testid={`gc-difficulty-${row.level ?? 'champion'}`}>
+    {PRO_GAME_IDS.includes(row.game_id) && <div className="md:col-span-2"><ProGameFields gameId={row.game_id} config={cfg} disabled={disabled} worldId="mini" testPrefix={`gc-${row.level ?? 'champion'}`} onChange={(next) => onChange({ game_config: next })} /></div>}
+    {row.game_id && row.game_id !== 'colour_match' && !PRO_GAME_IDS.includes(row.game_id) && <label><span className={labelClass}>Difficulty</span><select className={fieldClass} disabled={disabled} value={cfg.difficulty ?? 3} onChange={(e) => setCfg({ difficulty: Number(e.target.value) })} data-testid={`gc-difficulty-${row.level ?? 'champion'}`}>
       {DIFFICULTY_LEVELS.map((d) => <option key={d.level} value={d.level}>Level {d.level} · {d.name}</option>)}
     </select></label>}
     {row.game_id && GAME_MAP[row.game_id] && <button type="button" className="self-end rounded-lg bg-slate-900 px-3 py-2 text-xs font-bold text-white" onClick={() => onPreview(row)} data-testid={`gc-preview-game-${row.level ?? 'champion'}`}>Preview game</button>}
   </>;
 }
 
-export default function WorldGCCompetitionAdmin() {
+function MiniGCSettings() {
   const [gcNumber, setGcNumber] = useState(4);
   const [data, setData] = useState(null);
   const [draft, setDraft] = useState(null);
@@ -241,4 +245,8 @@ export default function WorldGCCompetitionAdmin() {
       </>}
     </div>
   );
+}
+
+export default function WorldGCCompetitionAdmin() {
+  return <WorldTabs renderMini={() => <MiniGCSettings />} />;
 }

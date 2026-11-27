@@ -853,6 +853,8 @@ export const prizeWorldsAPI = {
   saveSettings: (worldId, config) => api.put(`/admin/prize-worlds/settings/${encodeURIComponent(worldId)}`, config).then(r => r.data),
   launch: (worldId, payload) => api.post(`/admin/prize-worlds/settings/${encodeURIComponent(worldId)}/launch`, payload).then(r => r.data),
   launchAll: (payload) => api.post('/admin/prize-worlds/launch-all', payload).then(r => r.data),
+  reschedule: (worldId, payload) => api.post(`/admin/prize-worlds/settings/${encodeURIComponent(worldId)}/reschedule`, payload).then(r => r.data),
+  analytics: (worldId, params) => api.get(`/admin/prize-worlds/${encodeURIComponent(worldId)}/analytics`, { params }).then(r => r.data),
   reset: (worldId, name) => api.post(`/admin/prize-worlds/settings/${encodeURIComponent(worldId)}/reset`, {
     confirmation: `RESET ${String(name).toUpperCase()}`,
   }).then(r => r.data),

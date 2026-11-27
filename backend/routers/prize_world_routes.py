@@ -16,6 +16,7 @@ from services.gameplay_integrity import assess_gameplay_integrity
 from services.gameplay_telemetry import client_gameplay_evidence
 from services.prize_worlds import (
     WORLD_DEFINITIONS,
+    apply_championship_override,
     champion_prize_for,
     championship_schedule,
     default_world_config,
@@ -501,7 +502,32 @@ async def monthly_leaderboard(world_id: str, month: str):
 async def list_settings(request: Request):
     await require_admin(request)
     db = get_db()
-    return {"worlds": [await get_config(db, world_id) for world_id in WORLD_DEFINITIONS]}
+    worlds = []
+    for world_id in WORLD_DEFINITIONS:
+        config = await get_config(db, world_id)
+        config.pop("_id", None)
+        worlds.append({**config, "launch": await _launch_status(db, world_id)})
+    return {"worlds": worlds}
+
+
+async def _launch_status(db, world_id: str) -> dict:
+    now = datetime.now(timezone.utc)
+    official = await db.prize_world_championships.find_one(
+        {"world_id": world_id, "preview_mode": {"$ne": True}, "championship_number": {"$gt": 0}},
+        {"_id": 0, "config_snapshot": 0}, sort=[("championship_number", -1)])
+    row = official or await db.prize_world_championships.find_one(
+        {"world_id": world_id, "championship_number": {"$gt": 0}}, {"_id": 0, "config_snapshot": 0},
+        sort=[("championship_number", -1)])
+    if not row:
+        return {"state": "not_launched"}
+    start = _aware(row["start_at"])
+    state = "preview" if row.get("preview_mode") else "scheduled" if start > now else "live" if row["status"] == "active" else "finished"
+    sched = row["schedule"]
+    return {"state": state, "championship_number": row["championship_number"], "start_at": start.isoformat(),
+            "preview_mode": bool(row.get("preview_mode")), "status": row["status"],
+            "levels": [{"level": r["level"], "opens_at": _aware(r["opens_at"]).isoformat()} for r in sched["levels"]],
+            "champion_opens_at": _aware(sched["champion"]["opens_at"]).isoformat(),
+            "champion_closes_at": _aware(sched["champion"]["closes_at"]).isoformat()}
 
 
 @admin_router.put("/settings/{world_id}")
@@ -510,6 +536,7 @@ async def update_settings(world_id: str, payload: dict, request: Request):
     world_id = _world_id(world_id)
     db = get_db()
     existing = await get_config(db, world_id)
+    payload = {k: v for k, v in payload.items() if k not in {"launch", "_id", "updated_at", "created_at", "launch_at", "enabled_at"}}
     try:
         normalized = normalize_world_config(world_id, payload, existing)
     except ValueError as exc:
@@ -521,6 +548,14 @@ async def update_settings(world_id: str, payload: dict, request: Request):
         {"$set": normalized, "$setOnInsert": {"created_at": now, "created_by": admin.get("user_id")}},
         upsert=True,
     )
+    pending = await db.prize_world_championships.find(
+        {"world_id": world_id, "status": "active", "start_at": {"$gt": now}}, {"_id": 0}).to_list(10)
+    for champ in pending:  # upcoming championships pick up edits; running ones stay frozen
+        snap = apply_championship_override(normalized, champ["championship_number"])
+        snap.update({"champion_prize": champ["champion_prize"], "preview_mode": champ.get("preview_mode", False)})
+        await db.prize_world_championships.update_one(
+            {"world_id": world_id, "championship_number": champ["championship_number"]},
+            {"$set": {"config_snapshot": snap, "schedule": championship_schedule(_aware(champ["start_at"]), snap)}})
     return normalized
 
 
@@ -535,18 +570,138 @@ async def launch_world(world_id: str, payload: LaunchInput, request: Request):
     admin = await require_admin(request)
     world_id = _world_id(world_id)
     db = get_db()
+    if await db.prize_world_championships.find_one(
+            {"world_id": world_id, "preview_mode": {"$ne": True}, "championship_number": {"$gt": 0}}):
+        raise HTTPException(409, "This world is already launched. Use Reschedule to move the start date.")
     config = await get_config(db, world_id)
+    config.pop("_id", None)
     now = datetime.now(timezone.utc)
+    await _supersede_previews(db, world_id, now)
     created = await _create_championship(
         db, world_id, config, payload.start_at, 1, now, preview_mode=payload.preview_mode
     )
     await db.prize_world_settings.update_one(
         {"world_id": world_id},
-        {"$set": {"enabled": True, "enabled_at": now, "enabled_by": admin.get("user_id"),
-                  "preview_mode": payload.preview_mode, "updated_at": now}},
+        {"$set": {**{k: v for k, v in config.items() if k not in {"created_at", "created_by"}},
+                  "enabled": True, "enabled_at": now, "enabled_by": admin.get("user_id"),
+                  "preview_mode": payload.preview_mode, "auto_approve_next": True,
+                  "launch_at": _aware(payload.start_at), "updated_at": now}},
         upsert=True,
     )
-    return {"launched": True, "world_id": world_id, "championship": created}
+    created.pop("config_snapshot", None)
+    return {"launched": True, "world_id": world_id, "championship": created,
+            "launch": await _launch_status(db, world_id)}
+
+
+async def _supersede_previews(db, world_id: str, now: datetime):
+    """Archive preview championships (soft) so official Championship 1 can take number 1."""
+    previews = await db.prize_world_championships.find(
+        {"world_id": world_id, "preview_mode": True, "championship_number": {"$gt": 0}},
+        {"_id": 0, "championship_number": 1}).to_list(1000)
+    for index, row in enumerate(previews):
+        archived = -(int(now.timestamp()) * 1000 + index)
+        match = {"world_id": world_id, "championship_number": row["championship_number"]}
+        for name in ("prize_world_sessions", "prize_world_scores", "prize_world_participations", "prize_world_results"):
+            await getattr(db, name).update_many(match, {"$set": {"championship_number": archived, "archived_preview": True}})
+        await db.prize_world_championships.update_one(match, {"$set": {
+            "championship_number": archived, "status": "superseded", "superseded_at": now,
+            "original_championship_number": row["championship_number"]}})
+
+
+class RescheduleInput(BaseModel):
+    start_at: datetime
+
+
+@admin_router.post("/settings/{world_id}/reschedule")
+async def reschedule_world(world_id: str, payload: RescheduleInput, request: Request):
+    await require_admin(request)
+    world_id = _world_id(world_id)
+    db = get_db()
+    now = datetime.now(timezone.utc)
+    champ = await db.prize_world_championships.find_one(
+        {"world_id": world_id, "status": "active", "championship_number": {"$gt": 0}}, {"_id": 0})
+    if not champ:
+        raise HTTPException(404, "No championship to reschedule")
+    if _aware(champ["start_at"]) <= now:
+        raise HTTPException(409, "This championship has already started; its dates are locked")
+    start = _aware(payload.start_at)
+    if start <= now:
+        raise HTTPException(422, "New start must be in the future")
+    await db.prize_world_championships.update_one(
+        {"world_id": world_id, "championship_number": champ["championship_number"]},
+        {"$set": {"start_at": start, "schedule": championship_schedule(start, champ["config_snapshot"])}})
+    await db.prize_world_settings.update_one({"world_id": world_id}, {"$set": {"launch_at": start}})
+    return {"rescheduled": True, "launch": await _launch_status(db, world_id)}
+
+
+@admin_router.get("/{world_id}/analytics")
+async def world_analytics(world_id: str, request: Request, championship_number: int | None = None):
+    await require_admin(request)
+    world_id = _world_id(world_id)
+    db = get_db()
+    numbers = sorted({r["championship_number"] for r in await db.prize_world_championships.find(
+        {"world_id": world_id, "championship_number": {"$gt": 0}}, {"_id": 0, "championship_number": 1}).to_list(1000)})
+    if championship_number is None:
+        championship_number = numbers[-1] if numbers else 1
+    sessions = await db.prize_world_sessions.find(
+        {"world_id": world_id, "championship_number": championship_number},
+        {"_id": 0, "session_id": 1, "user_id": 1, "level_key": 1, "game_id": 1, "status": 1, "passed": 1,
+         "duration_ms": 1, "penalty_ms": 1, "integrity": 1, "created_at": 1, "submitted_at": 1},
+    ).sort("created_at", -1).to_list(50_000)
+    users = {u["user_id"]: u for u in await db.users.find(
+        {"user_id": {"$in": list({s["user_id"] for s in sessions})}},
+        {"_id": 0, "user_id": 1, "name": 1, "email": 1, "phone": 1}).to_list(None)}
+    levels, players = {}, {}
+    for s in sessions:
+        flagged = (s.get("integrity") or {}).get("status") not in (None, "clear")
+        lv = levels.setdefault(s["level_key"], {"level_key": s["level_key"], "attempts": 0, "players": set(),
+                                                "passes": 0, "times": [], "flagged": 0, "abandoned": 0})
+        lv["attempts"] += 1
+        lv["players"].add(s["user_id"])
+        lv["flagged"] += flagged
+        lv["abandoned"] += s.get("status") != "submitted"
+        if s.get("passed"):
+            lv["passes"] += 1
+            lv["times"].append(int(s.get("duration_ms") or 0) + int(s.get("penalty_ms") or 0))
+        u = users.get(s["user_id"], {})
+        p = players.setdefault(s["user_id"], {"user_id": s["user_id"], "name": u.get("name") or "Player",
+                                              "email": u.get("email") or "", "attempts": 0, "passed": set(),
+                                              "flagged": 0, "per_level": {}, "last_attempt_at": None})
+        p["attempts"] += 1
+        p["flagged"] += flagged
+        pl = p["per_level"].setdefault(s["level_key"], {"attempts": 0, "passed": False, "best_ms": None})
+        pl["attempts"] += 1
+        if s.get("passed"):
+            p["passed"].add(s["level_key"])
+            pl["passed"] = True
+            t = int(s.get("duration_ms") or 0) + int(s.get("penalty_ms") or 0)
+            pl["best_ms"] = t if pl["best_ms"] is None else min(pl["best_ms"], t)
+        ts = s.get("submitted_at") or s.get("created_at")
+        if ts and (p["last_attempt_at"] is None or _aware(ts) > p["last_attempt_at"]):
+            p["last_attempt_at"] = _aware(ts)
+
+    def order(key):
+        return 10_000 if key == "champion" else int(key[1:])
+    level_rows = [{"level_key": k, "attempts": v["attempts"], "players": len(v["players"]), "passes": v["passes"],
+                   "pass_rate": round(100 * v["passes"] / v["attempts"], 1) if v["attempts"] else 0,
+                   "best_ms": min(v["times"]) if v["times"] else None,
+                   "avg_ms": int(sum(v["times"]) / len(v["times"])) if v["times"] else None,
+                   "flagged": v["flagged"], "abandoned": v["abandoned"]}
+                  for k, v in sorted(levels.items(), key=lambda kv: order(kv[0]))]
+    player_rows = sorted(({**p, "passed": sorted(p["passed"], key=order), "passed_count": len(p["passed"]),
+                           "last_attempt_at": p["last_attempt_at"].isoformat() if p["last_attempt_at"] else None}
+                          for p in players.values()), key=lambda r: (-r["passed_count"], -r["attempts"]))
+    attempts = [{**{k: s.get(k) for k in ("session_id", "user_id", "level_key", "game_id", "status", "passed",
+                                            "duration_ms", "penalty_ms")},
+                 "name": users.get(s["user_id"], {}).get("name") or "Player",
+                 "integrity_status": (s.get("integrity") or {}).get("status"),
+                 "created_at": _aware(s["created_at"]).isoformat() if s.get("created_at") else None}
+                for s in sessions[:500]]
+    return {"world_id": world_id, "championship_number": championship_number, "championships": numbers,
+            "totals": {"attempts": len(sessions), "players": len(players),
+                       "passes": sum(1 for s in sessions if s.get("passed")),
+                       "flagged": sum(r["flagged"] for r in level_rows)},
+            "levels": level_rows, "users": player_rows, "attempts": attempts}
 
 
 class LaunchAllInput(BaseModel):
@@ -613,7 +768,7 @@ async def _create_championship(db, world_id: str, config: dict, start_at: dateti
     )
     if not preview_mode and int(config.get("prize_funding_balance") or 0) < commitment:
         raise HTTPException(409, "Insufficient prize funding for this championship")
-    snapshot = deepcopy(config)
+    snapshot = apply_championship_override(config, number)
     snapshot["champion_prize"] = prize
     snapshot["preview_mode"] = preview_mode
     start_at = start_at.replace(tzinfo=timezone.utc) if start_at.tzinfo is None else start_at.astimezone(timezone.utc)
@@ -668,7 +823,8 @@ async def tick_prize_worlds(db, now: datetime | None = None) -> dict:
             continue
         try:
             await _create_championship(
-                db, world_id, config, _aware(active["schedule"]["champion"]["closes_at"]), current_number + 1, now
+                db, world_id, config, _aware(active["schedule"]["champion"]["closes_at"]), current_number + 1, now,
+                preview_mode=bool(active.get("preview_mode")),
             )
             created += 1
         except HTTPException as exc:

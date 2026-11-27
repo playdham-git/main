@@ -36,15 +36,24 @@ def test_prize_world_defaults_are_independent_and_coming_soon(world_id, levels, 
     assert all(row["rank_prizes"] == [] for row in config["levels"])
 
 
-def test_championship_has_no_phase_gaps():
+def test_levels_unlock_at_ist_midnight_like_mini_world():
     config = default_world_config("ultra")
-    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    start = datetime(2026, 1, 1, 18, 30, tzinfo=timezone.utc)  # 00:00 IST on 2 Jan
     schedule = championship_schedule(start, config)
-
     for previous, following in zip(schedule["levels"], schedule["levels"][1:]):
-        assert previous["closes_at"] == following["opens_at"]
-    assert schedule["levels"][-1]["closes_at"] == schedule["champion"]["opens_at"]
+        assert following["opens_at"] - previous["opens_at"] == timedelta(hours=24)
+        assert previous["closes_at"] == schedule["champion"]["closes_at"]
+    assert schedule["levels"][0]["opens_at"] == start
+    assert schedule["champion"]["opens_at"] == start + timedelta(days=10)
     assert schedule["champion"]["closes_at"] - schedule["champion"]["opens_at"] == timedelta(hours=48)
+
+
+def test_championship_override_changes_only_that_championship():
+    from services.prize_worlds import apply_championship_override, normalize_world_config
+    config = normalize_world_config("ultra", {"championship_overrides": {"2": {"levels": [
+        {"level": 3, "game_id": "pro_hanoi", "game_config": {"difficulty": "expert"}}]}}})
+    assert apply_championship_override(config, 2)["levels"][2]["game_id"] == "pro_hanoi"
+    assert apply_championship_override(config, 1)["levels"][2]["game_id"] == "memory_match"
 
 
 def test_admin_can_configure_each_normal_level_without_mutating_defaults():

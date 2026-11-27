@@ -4,6 +4,7 @@ from __future__ import annotations
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from services.world_gc_competition import SUPPORTED_GAMES
 
@@ -121,6 +122,25 @@ def normalize_world_config(world_id: str, payload: dict, existing: dict | None =
     monthly["enabled"] = bool(monthly.get("enabled", False))
     monthly["prize_pool"] = _number(monthly.get("prize_pool"), "Monthly prize_pool")
 
+    overrides = merged.get("championship_overrides") or {}
+    if not isinstance(overrides, dict):
+        raise ValueError("championship_overrides must be an object")
+    clean_overrides = {}
+    for key, value in overrides.items():
+        number = _number(key, "Championship number", minimum=1, maximum=merged["maximum_championships"])
+        rows = []
+        for row in (value or {}).get("levels") or []:
+            level = _number(row.get("level"), "level", minimum=1, maximum=expected_count)
+            rows.append({**_normalize_game_row(row, f"Championship {number} Level {level}"), "level": level})
+        entry = {"levels": sorted(rows, key=lambda r: r["level"])}
+        if (value or {}).get("champion"):
+            champ = _normalize_game_row(value["champion"], f"Championship {number} Champion")
+            champ.pop("level", None)
+            champ["winner_count"] = merged["champion_winner_count"]
+            entry["champion"] = champ
+        if entry["levels"] or entry.get("champion"):
+            clean_overrides[str(number)] = entry
+    merged["championship_overrides"] = clean_overrides
     merged["enabled"] = bool(merged.get("enabled", False))
     merged["expansion_milestone_reached"] = bool(merged.get("expansion_milestone_reached", False))
     merged["auto_approve_next"] = bool(merged.get("auto_approve_next", False))
@@ -172,21 +192,34 @@ def _normalize_weights(values: Any, count: int, label: str) -> list[float]:
     return [round(value / total, 8) for value in weights]
 
 
+IST = ZoneInfo("Asia/Kolkata")
+
+
 def championship_schedule(start_at: datetime, config: dict) -> dict:
+    """Mini World rules: level N opens at 00:00 IST on day N; opened levels stay playable until the Champion closes."""
     if start_at.tzinfo is None:
         start_at = start_at.replace(tzinfo=timezone.utc)
-    cursor = start_at.astimezone(timezone.utc)
-    levels = []
-    normal_duration = timedelta(hours=int(config["normal_level_duration_hours"]))
-    for number in range(1, int(config["normal_level_count"]) + 1):
-        closes_at = cursor + normal_duration
-        levels.append({"level": number, "opens_at": cursor, "closes_at": closes_at})
-        cursor = closes_at
-    champion = {
-        "opens_at": cursor,
-        "closes_at": cursor + timedelta(hours=int(config["champion_level_duration_hours"])),
-    }
-    return {"levels": levels, "champion": champion, "ends_at": champion["closes_at"]}
+    start_at = start_at.astimezone(timezone.utc)
+    local = start_at.astimezone(IST)
+    anchor = local.replace(hour=0, minute=0, second=0, microsecond=0)
+    step = timedelta(hours=int(config["normal_level_duration_hours"]))
+    count = int(config["normal_level_count"])
+    champion_open = (anchor + step * count).astimezone(timezone.utc)
+    champion_close = champion_open + timedelta(hours=int(config["champion_level_duration_hours"]))
+    levels = [{"level": n, "opens_at": max(start_at, (anchor + step * (n - 1)).astimezone(timezone.utc)),
+               "closes_at": champion_close} for n in range(1, count + 1)]
+    return {"levels": levels, "champion": {"opens_at": champion_open, "closes_at": champion_close},
+            "ends_at": champion_close}
+
+
+def apply_championship_override(config: dict, number: int) -> dict:
+    out = deepcopy(config)
+    override = (config.get("championship_overrides") or {}).get(str(number)) or {}
+    by_level = {int(r["level"]): r for r in override.get("levels") or []}
+    out["levels"] = [{**row, **by_level.get(int(row["level"]), {})} for row in out["levels"]]
+    if override.get("champion"):
+        out["champion"] = {**out["champion"], **override["champion"]}
+    return out
 
 
 def champion_prize_for(config: dict, championship_number: int) -> int:
