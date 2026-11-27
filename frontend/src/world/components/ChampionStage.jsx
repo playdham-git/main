@@ -25,7 +25,7 @@ function fanfare(kind) {
 
 const Rays = () => <div className="pointer-events-none absolute inset-0 animate-[spin_24s_linear_infinite] opacity-40" style={{ background: 'repeating-conic-gradient(from 0deg, rgba(255,213,74,0.25) 0deg 8deg, transparent 8deg 20deg)' }} />;
 
-function Intro({ meta, onEnter }) {
+function Intro({ meta, onEnter, levelCount = 10 }) {
   useEffect(() => { fanfare('intro'); }, []);
   return (
     <div className="fixed inset-0 z-[2147482500] flex items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,#3b1d00,#0a0418_70%)] p-6 text-center" data-testid="champion-intro">
@@ -35,7 +35,7 @@ function Intro({ meta, onEnter }) {
         <p className="mt-4 text-xs font-black uppercase tracking-[0.5em] text-amber-200/80">Grand Championship</p>
         <h1 className="mt-2 bg-gradient-to-b from-amber-100 to-amber-500 bg-clip-text text-5xl font-black text-transparent sm:text-6xl">CHAMPION LEVEL</h1>
         {meta?.name && <p className="mt-3 text-lg font-bold text-white">{meta.name}</p>}
-        <p className="mx-auto mt-4 max-w-sm text-sm text-amber-50/80">You qualified through Levels 1–10. One arena, the best players, one champion. Every rule, attempt and timer works exactly as on the next screen.</p>
+        <p className="mx-auto mt-4 max-w-sm text-sm text-amber-50/80">You qualified through Levels 1–{levelCount}. One arena, the best players, one champion. Every rule, attempt and timer works exactly as on the next screen.</p>
         <button type="button" onClick={onEnter} className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 px-8 py-4 text-base font-black text-[#2a1600] shadow-[0_0_40px_rgba(255,213,74,0.5)] transition-transform hover:-translate-y-1" data-testid="champion-intro-enter"><Sparkles className="h-5 w-5" />Enter the Arena</button>
       </div>
     </div>
@@ -70,12 +70,12 @@ function Finale({ onClose }) {
 }
 
 // Champion-Only presentation layer: wraps the existing game flow without changing attempts, timers, scoring or retries.
-export function ChampionStage({ active, meta, stage }) {
+export function ChampionStage({ active, meta, stage, levelCount = 10 }) {
   const [introDone, setIntroDone] = useState(false);
   const [finaleShown, setFinaleShown] = useState(false);
   useEffect(() => { if (stage !== 'result') setFinaleShown(false); }, [stage]);
   if (!active) return null;
-  if (!introDone && stage === 'instructions') return <Intro meta={meta} onEnter={() => setIntroDone(true)} />;
+  if (!introDone && stage === 'instructions') return <Intro meta={meta} levelCount={levelCount} onEnter={() => setIntroDone(true)} />;
   if (stage === 'countdown') return <CountdownFrame />;
   if (stage === 'result' && !finaleShown) return <Finale onClose={() => setFinaleShown(true)} />;
   return null;

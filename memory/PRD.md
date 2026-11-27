@@ -893,3 +893,8 @@ Root causes fixed:
 
 ## 2026-11 — Auth pages visual polish
 - Login/signup (/login), /admin/login, /forgot-password restyled via scoped styles/auth.css (.pd-auth): patterned hero panel, ₹ coins, glass feature cards, card form, pill tabs, green focus rings, mobile brand strip. Same fields, steps, flow and test ids.
+
+## 2026-11 — Prize Worlds overhaul
+- Mini prize world removed; Free World renamed "Mini World" everywhere (₹500 +₹100). Prize Worlds: Mega (30 lv, flat ₹10,000), Ultra (10 lv, ₹500 +₹500), Legends (15 lv, ₹1,000 +₹1,000).
+- Sections scale with level count (frontend/src/world/prizeWorldLayout.js): same 280px node spacing, continuous road; per-world champion names; per-world 10 India 4K maps (assets/prize/{mega,ultra,legends}-N.jpg, stacked per section).
+- Fixed: every championship card showed the current championship prize. Tested iteration_79 (100%).

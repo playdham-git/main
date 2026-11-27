@@ -17,7 +17,6 @@ from services.prize_worlds import (
 @pytest.mark.parametrize(
     ("world_id", "levels", "prize", "increment"),
     [
-        ("mini", 10, 500, 100),
         ("mega", 30, 10_000, 0),
         ("ultra", 10, 500, 500),
         ("legends", 15, 1_000, 1_000),
@@ -38,7 +37,7 @@ def test_prize_world_defaults_are_independent_and_coming_soon(world_id, levels, 
 
 
 def test_championship_has_no_phase_gaps():
-    config = default_world_config("mini")
+    config = default_world_config("ultra")
     start = datetime(2026, 1, 1, tzinfo=timezone.utc)
     schedule = championship_schedule(start, config)
 
@@ -49,7 +48,7 @@ def test_championship_has_no_phase_gaps():
 
 
 def test_admin_can_configure_each_normal_level_without_mutating_defaults():
-    original = default_world_config("mini")
+    original = default_world_config("ultra")
     payload = deepcopy(original)
     payload["levels"][0].update({
         "winner_count": 3,
@@ -57,7 +56,7 @@ def test_admin_can_configure_each_normal_level_without_mutating_defaults():
         "game_id": "number_sequence",
         "game_config": {"target_number": 30, "difficulty": 7},
     })
-    config = normalize_world_config("mini", payload, original)
+    config = normalize_world_config("ultra", payload, original)
 
     assert config["levels"][0]["winner_count"] == 3
     assert config["levels"][0]["rank_prizes"] == [100, 50, 25]
@@ -67,10 +66,10 @@ def test_admin_can_configure_each_normal_level_without_mutating_defaults():
 
 @pytest.mark.parametrize("field", ["level_gap_seconds", "championship_gap_seconds"])
 def test_prize_worlds_reject_phase_gaps(field):
-    payload = default_world_config("mini")
+    payload = default_world_config("ultra")
     payload[field] = 7200
     with pytest.raises(ValueError, match="must be zero"):
-        normalize_world_config("mini", payload)
+        normalize_world_config("ultra", payload)
 
 
 def test_every_world_can_enable_for_admin_preview():
@@ -82,24 +81,22 @@ def test_every_world_can_enable_for_admin_preview():
 
 
 def test_historical_snapshot_is_not_changed_by_current_settings():
-    config = default_world_config("mini")
+    config = default_world_config("ultra")
     snapshot = deepcopy(config)
     updated = deepcopy(config)
     updated["starting_champion_prize"] = 9000
-    normalized = normalize_world_config("mini", updated, config)
+    normalized = normalize_world_config("ultra", updated, config)
 
     assert snapshot["starting_champion_prize"] == 500
     assert normalized["starting_champion_prize"] == 9000
 
 
 def test_champion_increment_applies_once_per_championship_number():
-    mini = default_world_config("mini")
     ultra = default_world_config("ultra")
     mega = default_world_config("mega")
 
-    assert champion_prize_for(mini, 1) == 500
-    assert champion_prize_for(mini, 2) == 600
-    assert champion_prize_for(mini, 10) == 1400
+    assert champion_prize_for(ultra, 1) == 500
+    assert champion_prize_for(ultra, 2) == 1000
     assert champion_prize_for(ultra, 3) == 1500
     assert champion_prize_for(mega, 99) == 10_000
     legends = default_world_config("legends")
@@ -114,28 +111,28 @@ def test_rank_prizes_distribute_exact_configured_pool():
 
 
 def test_config_rejects_prize_distribution_mismatch_and_unsupported_game():
-    payload = default_world_config("mini")
+    payload = default_world_config("ultra")
     payload["levels"][0]["winner_count"] = 2
     payload["levels"][0]["rank_prizes"] = [10]
     with pytest.raises(ValueError, match="rank_prizes"):
-        normalize_world_config("mini", payload)
+        normalize_world_config("ultra", payload)
 
-    payload = default_world_config("mini")
+    payload = default_world_config("ultra")
     payload["levels"][0]["game_id"] = "unknown"
     with pytest.raises(ValueError, match="not supported"):
-        normalize_world_config("mini", payload)
+        normalize_world_config("ultra", payload)
 
 
 def test_world_collections_are_addressed_by_independent_world_ids():
     configs = {world_id: default_world_config(world_id) for world_id in WORLD_DEFINITIONS}
     championship_ids = [f"{world_id}:{number}" for world_id in configs for number in (1, 2)]
 
-    assert len(championship_ids) == len(set(championship_ids)) == 8
-    assert configs["mini"]["levels"] is not configs["mega"]["levels"]
+    assert len(championship_ids) == len(set(championship_ids)) == 6
+    assert configs["ultra"]["levels"] is not configs["mega"]["levels"]
 
 
 def test_public_config_hides_operational_funding_balance():
-    config = default_world_config("mini")
+    config = default_world_config("ultra")
     config["prize_funding_balance"] = 25_000
 
     assert "prize_funding_balance" not in public_config(config)

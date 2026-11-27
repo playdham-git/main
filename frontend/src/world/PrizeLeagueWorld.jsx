@@ -504,6 +504,7 @@ export default function PrizeLeagueWorld({ worldId = null }) {
           zIndex: 61,
           top: 'calc(var(--pl-topbar-h, 113px) + 12px)',
           left: 16,
+          maxWidth: 'calc(100vw - 32px - 116px)',
           padding: '10px 14px',
           borderRadius: 14,
           background: '#071A10',
@@ -871,7 +872,7 @@ export default function PrizeLeagueWorld({ worldId = null }) {
         )}
       </AnimatePresence>
 
-      {gameFlowOpen && selectedLevel && levelData && <ChampionStage active={championMode} meta={selectedLevel} stage={flowStage} />}
+      {gameFlowOpen && selectedLevel && levelData && <ChampionStage active={championMode} meta={selectedLevel} stage={flowStage} levelCount={worldLabel?.levels || 10} />}
       {gameFlowOpen &&
         selectedLevel &&
         levelData && (

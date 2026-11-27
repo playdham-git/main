@@ -1,0 +1,35 @@
+{
+  "summary": "Tested the Prize Worlds changes from both sides, logged in as the super admin on a 430x900 mobile viewport. Every feature in the request works. Backend: GET /api/prize-worlds returns only mega/ultra/legends with the right level counts (30/10/15) and prizes (10000+0, 500+500, 1000+1000). /api/prize-worlds/mini and /mini/state return 404. /state shows level 1 available and champion.prize matches the formula. Frontend: the home page shows 4 cards in order mini/mega/ultra/legends with the right hrefs and prize text. /prize-worlds/mini redirects to /world. No 'Free World' text on the home page, /world, the 3 prize worlds, /faq or /help, and the source grep was clean too. Section heights are Mega 9100, Legends 4900, Ultra and Mini 3500. Championships 1-3 of each world have all 30/15/10 nodes in order (Mega 1-30, 31-60, 61-90; Legends 1-15, 16-30, ...), no nodes overlap, and nodes are 280px apart, the same spacing as 10-level worlds. Screenshots show the road joins up across levels 10-11, 20-21, 29-30 and 15-to-Champion. Maps are per world: Mega C1 uses mega-1/2/3, C2 mega-4/5/6, C3 mega-7/8/9; Legends uses 2 maps per section (legends-1/2, 3/4, 5/6); Ultra uses 1 (ultra-1, 2, 3); Mini World still uses champ-1/2/3. Champion names: Mega 'Maharaja Durbar', 'Mughal Durbar', 'Imperial Durbar'; Ultra 'Monsoon Rush', 'Himalayan Rush', 'Coral Rush'; Legends 'Arjuna Legend', 'Ashoka Legend', 'Shivaji Legend'; Mini 'Emerald Arena', 'River Arena', 'Golden Arena'. Champion prizes per section: Ultra 500/1,000/1,500; Legends 1,000/2,000/3,000; Mega 10,000 every time; Mini 500/600/700. The season intro reads 3,000 Levels (Mega), 1,500 Levels (Legends) and 1,000 Levels (Ultra and Mini). The Mega banner reads '₹10,000 every championship'. The avatar sits at level 1 (is-current is-playable with a PLAY label), and tapping it opens the Memory Match game intro. No page errors. The only console error is a 404 on a Google favicon (telemanas.mohfw.gov.in), which has nothing to do with this change.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "tests/test_prize_worlds.py (unit)", "issue": "Old unit test still uses world_id 'mini' (default_world_config('mini'), and expects 8 championship ids). 10 tests now fail with KeyError 'mini' because mini was removed from WORLD_DEFINITIONS. The test needs updating to the 3-world set; the app itself works."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Prize world top banner (mobile 430px)", "issues": ["Mega and Ultra: the banner text ('Mega World · 30 levels → Champion · ₹10,000 every championship') runs under the floating AVATAR button and gets cut off. Legends wraps to 2 lines and the AVATAR pill overlaps the banner's right edge. Add right padding equal to the avatar button width, or move the avatar button below the banner."]},
+      {"screen": "ChampionStage intro (world/components/ChampionStage.jsx:38)", "issues": ["The text 'You qualified through Levels 1–10' is hardcoded. It is wrong for Mega (30 levels) and Legends (15 levels) if this screen is shown for prize worlds. It should use normalLevelCount."]},
+      {"screen": "Performance", "issues": ["frontend/src/world/assets/prize holds 30 JPGs at 3392x5056, about 63.5MB total (about 2MB each), and they go through the webpack bundle. A Mega section loads 3 of them. Consider shrinking them to about 1080-1440px wide or WebP (about 200-400KB each) for mobile data and memory."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_prize_worlds_iter79.py", "/app/test_reports/pytest/pytest_results_iter79.xml"],
+  "action_items": [
+    "Update backend/tests/test_prize_worlds.py to drop the 'mini' world (10 failing unit tests)",
+    "Stop the AVATAR button covering the prize-world top banner on mobile",
+    "Make the 'Levels 1–10' copy in ChampionStage.jsx follow the world's level count",
+    "Optional: compress the 4K prize map JPGs (63.5MB) for mobile"
+  ],
+  "critical_code_review_comments": [
+    "WorldCanvas.jsx is 3,752 lines; split ChampionshipSection and the virtualization code into their own modules",
+    "championPrize uses worldState.champion.prize only for the current championship and the formula for the others. That is correct, but the Mini World fallback formatChampionPrize is a separate source of truth; consider getting the starting prize and increment for Mini from the API too"
+  ],
+  "updated_files": ["/app/backend/tests/test_prize_worlds_iter79.py"],
+  "success_rate": {"backend": "100% (9/9 API tests; the old unit test file has 10 stale failures)", "frontend": "100% of requested checks"},
+  "seed_data_creation": "None. Only read-only GETs and opening the level 1 game intro; nothing was submitted.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "The API test suite must run with: cd /tmp && REACT_APP_BACKEND_URL=... python -m pytest /app/backend/tests/test_prize_worlds_iter79.py -c /dev/null --noconftest. The repo conftest otherwise skips live tests ('Isolated local API+Mongo unavailable'). World sections: .pl1000-section[data-championship=N]:not(.pl1000-section-placeholder); level nodes .pl1000-level with .pl1000-node-num; champion [data-special-slot] with .pl1000-champion-name and .pl1000-champion-prize. Scroll section 2 into view to render C1-C3."
+}
