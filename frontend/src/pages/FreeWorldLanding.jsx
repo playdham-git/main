@@ -12,15 +12,15 @@ const OG_IMAGE = `${SITE}/og-free-world.png`;
 
 const FAQS = [
   {
-    q: 'What is Playdham Free World?',
-    a: 'Free World is Playdham\u2019s free-to-play skill-game experience. You progress through a map of Championships, each made up of ten skill-based levels plus a Champion challenge, competing for prizes through skill \u2014 no purchase needed to play.',
+    q: 'What is Playdham Mini World?',
+    a: 'Mini World is Playdham\u2019s free-to-play skill-game experience. You progress through a map of Championships, each made up of ten skill-based levels plus a Champion challenge, competing for prizes through skill \u2014 no purchase needed to play.',
   },
   {
-    q: 'Is Free World free to play?',
-    a: 'Yes. Free World is free to play and you can progress through the levels for free. Optional token retries are available if you want extra attempts, but they are never required to advance.',
+    q: 'Is Mini World free to play?',
+    a: 'Yes. Mini World is free to play and you can progress through the levels for free. Optional token retries are available if you want extra attempts, but they are never required to advance.',
   },
   {
-    q: 'How do Free World levels work?',
+    q: 'How do Mini World levels work?',
     a: 'Each Championship has ten skill levels built around the Number Sequence game \u2014 tap the numbers in order as quickly and accurately as you can. Level 1 is open immediately and the remaining levels unlock one per day at midnight India time (IST) as you progress.',
   },
   {
@@ -29,11 +29,11 @@ const FAQS = [
   },
   {
     q: 'How can I win a prize?',
-    a: 'Prizes in Free World are earned through skill. The top-ranked finishers on the Champion leaderboard win prizes according to Playdham\u2019s published competition rules. Your placement depends only on your score and speed, not on spending.',
+    a: 'Prizes in Mini World are earned through skill. The top-ranked finishers on the Champion leaderboard win prizes according to Playdham\u2019s published competition rules. Your placement depends only on your score and speed, not on spending.',
   },
   {
     q: 'Who can participate?',
-    a: 'Free World is open to eligible Playdham players. Full eligibility, prize and participation details follow Playdham\u2019s published Terms & Conditions \u2014 please review them before playing.',
+    a: 'Mini World is open to eligible Playdham players. Full eligibility, prize and participation details follow Playdham\u2019s published Terms & Conditions \u2014 please review them before playing.',
   },
 ];
 
@@ -45,21 +45,21 @@ const STEPS = [
 ];
 
 export default function FreeWorldLanding() {
-  // Warm the heavy Free World map chunk while the user reads the landing page
+  // Warm the heavy Mini World map chunk while the user reads the landing page
   // so tapping "Play" opens the map instantly.
   useEffect(() => {
     import('../world/PrizeLeagueWorld');
   }, []);
 
   useSeo({
-    title: 'Free Skill Games & Prize Competitions India | Free World \u2013 Playdham',
+    title: 'Free Skill Games & Prize Competitions India | Mini World \u2013 Playdham',
     description:
-      'Join Free World on Playdham \u2014 free skill games in India. Progress through skill-based levels, reach Champion challenges and compete for prizes. Free to play, no purchase to progress.',
+      'Join Mini World on Playdham \u2014 free skill games in India. Progress through skill-based levels, reach Champion challenges and compete for prizes. Free to play, no purchase to progress.',
     keywords:
       'free skill games India, free skill competitions India, online skill games with prizes, skill-based prize competitions, free online competitions India, play games to win prizes India',
     canonical: URL,
     robots: 'index, follow, max-image-preview:large, max-snippet:-1',
-    ogTitle: 'Free World \u2013 Play Skill Games & Compete for Prizes | Playdham',
+    ogTitle: 'Mini World \u2013 Play Skill Games & Compete for Prizes | Playdham',
     ogUrl: URL,
     ogImage: OG_IMAGE,
     jsonLd: [
@@ -68,7 +68,7 @@ export default function FreeWorldLanding() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-          { '@type': 'ListItem', position: 2, name: 'Free World', item: URL },
+          { '@type': 'ListItem', position: 2, name: 'Mini World', item: URL },
         ],
       },
       {
@@ -91,7 +91,7 @@ export default function FreeWorldLanding() {
         <ol className="flex items-center gap-2">
           <li><Link to="/" className="hover:text-[#1BD961]">Home</Link></li>
           <li aria-hidden="true">/</li>
-          <li className="text-slate-800 font-semibold" aria-current="page">Free World</li>
+          <li className="text-slate-800 font-semibold" aria-current="page">Mini World</li>
         </ol>
       </nav>
 
@@ -103,10 +103,10 @@ export default function FreeWorldLanding() {
               <Sparkles className="w-3.5 h-3.5" /> Free to play
             </span>
             <h1 className="mt-4 font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-tight">
-              Free World <span className="text-[#1BD961]">–</span> Play Skill Games &amp; Compete for Prizes
+              Mini World <span className="text-[#1BD961]">–</span> Play Skill Games &amp; Compete for Prizes
             </h1>
             <p className="mt-4 text-base md:text-lg text-slate-600 max-w-xl">
-              Free World is Playdham’s free skill-gaming world for Indian players. Progress through
+              Mini World is Playdham’s free skill-gaming world for Indian players. Progress through
               skill-based levels, reach Champion challenges and compete for prizes — all through skill,
               with no purchase needed to play.
             </p>
@@ -116,7 +116,7 @@ export default function FreeWorldLanding() {
                 data-testid="free-world-landing-play"
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#36E677] to-[#1BD961] text-white font-bold px-7 py-3.5 shadow-lg hover:translate-y-[-1px] transition-transform"
               >
-                Play Free World <ArrowRight className="w-4 h-4" />
+                Play Mini World <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/how-it-works"
@@ -134,7 +134,7 @@ export default function FreeWorldLanding() {
           <div>
             <img
               src="/og-free-world.png"
-              alt="Free World skill-game map with numbered levels leading to a Champion trophy – Playdham"
+              alt="Mini World skill-game map with numbered levels leading to a Champion trophy – Playdham"
               width="1200"
               height="630"
               loading="eager"
@@ -144,11 +144,11 @@ export default function FreeWorldLanding() {
         </div>
       </header>
 
-      {/* What is Free World */}
+      {/* What is Mini World */}
       <section className="max-w-6xl mx-auto px-5 py-10 md:py-14">
-        <h2 className="font-display font-bold text-2xl md:text-3xl">What is Free World?</h2>
+        <h2 className="font-display font-bold text-2xl md:text-3xl">What is Mini World?</h2>
         <p className="mt-4 text-slate-600 max-w-3xl">
-          Free World is the free, skill-based side of Playdham. Instead of paying to enter, you play
+          Mini World is the free, skill-based side of Playdham. Instead of paying to enter, you play
           free skill games in India and climb a map of 100 Championships. Every Championship is built from
           ten skill levels and finishes with a Champion challenge, so there is always a clear next goal and a
           genuine way to compete for prizes with online skill games.
@@ -158,7 +158,7 @@ export default function FreeWorldLanding() {
       {/* How it works */}
       <section className="bg-slate-50 py-10 md:py-14">
         <div className="max-w-6xl mx-auto px-5">
-          <h2 className="font-display font-bold text-2xl md:text-3xl">How Free World works</h2>
+          <h2 className="font-display font-bold text-2xl md:text-3xl">How Mini World works</h2>
           <p className="mt-3 text-slate-600 max-w-3xl">
             A simple, repeatable loop makes these skill-based prize competitions easy to pick up and hard to
             put down.
@@ -210,7 +210,7 @@ export default function FreeWorldLanding() {
           <div>
             <h2 className="font-display font-bold text-2xl">How to start</h2>
             <ol className="mt-4 space-y-3 text-sm text-slate-600 list-decimal list-inside">
-              <li>Open Free World — no payment required to play.</li>
+              <li>Open Mini World — no payment required to play.</li>
               <li>Play Championship 1, Level 1 right away.</li>
               <li>Return each day as a new skill level unlocks.</li>
               <li>Reach the Champion challenge and compete for prizes.</li>
@@ -219,13 +219,13 @@ export default function FreeWorldLanding() {
               to="/world"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#FFD54A] text-[#193b25] font-bold px-7 py-3.5 hover:translate-y-[-1px] transition-transform"
             >
-              Start playing Free World <ArrowRight className="w-4 h-4" />
+              Start playing Mini World <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
           <div>
             <h2 className="font-display font-bold text-2xl">Eligibility</h2>
             <p className="mt-4 text-sm text-slate-600">
-              Free World is free to play and open to eligible Playdham players. Full eligibility, prize
+              Mini World is free to play and open to eligible Playdham players. Full eligibility, prize
               and participation details follow Playdham’s published rules. Please read the{' '}
               <Link to="/terms" className="text-[#1BD961] font-semibold hover:underline">Terms &amp; Conditions</Link>{' '}
               and <Link to="/how-it-works" className="text-[#1BD961] font-semibold hover:underline">How It Works</Link>{' '}
@@ -237,7 +237,7 @@ export default function FreeWorldLanding() {
 
       {/* FAQ */}
       <section className="max-w-3xl mx-auto px-5 py-12 md:py-16">
-        <h2 className="font-display font-bold text-2xl md:text-3xl text-center">Free World FAQs</h2>
+        <h2 className="font-display font-bold text-2xl md:text-3xl text-center">Mini World FAQs</h2>
         <div className="mt-8 divide-y divide-slate-200">
           {FAQS.map((f, i) => (
             <div key={i} className="py-5" data-testid={`free-world-faq-${i}`}>
@@ -251,7 +251,7 @@ export default function FreeWorldLanding() {
             to="/world"
             className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#36E677] to-[#1BD961] text-white font-bold px-8 py-4 shadow-lg hover:translate-y-[-1px] transition-transform"
           >
-            Enter Free World <ArrowRight className="w-4 h-4" />
+            Enter Mini World <ArrowRight className="w-4 h-4" />
           </Link>
           <p className="mt-4 text-sm text-slate-500">
             Explore more: <Link to="/" className="text-[#1BD961] hover:underline">Free Games</Link>{' '}

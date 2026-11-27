@@ -44,7 +44,7 @@ const StatCard = ({ label, value, tone = 'slate' }) => (
 
 const newWalletAdjustmentId = () => globalThis.crypto?.randomUUID?.()
   || `admin-adjust-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-const FAIR_PLAY_SOURCES = { paid_game: 'Paid World', free_world: 'Free World level', champion: 'Champion', every_level: 'Every-Level Championship', special_challenge: 'Special Challenge', signup_challenge: 'Signup Challenge' };
+const FAIR_PLAY_SOURCES = { paid_game: 'Paid World', free_world: 'Mini World level', champion: 'Champion', every_level: 'Every-Level Championship', special_challenge: 'Special Challenge', signup_challenge: 'Signup Challenge' };
 
 function UserRewardOverridesCard({ userId, overrides, disabled, onDone }) {
   const { toast } = useToast();
@@ -688,7 +688,7 @@ export default function UserDetailsPage() {
   const sections = [
     ['profile', 'Profile'],
     ['activity', 'Activity'],
-    ['free-world', 'Free World'],
+    ['free-world', 'Mini World'],
     ['paid-world', 'Paid World'],
     ['fair-play', 'Fair Play Inspection'],
     ['challenges', 'Impossible Challenges'],
@@ -969,7 +969,7 @@ export default function UserDetailsPage() {
         <StatCard label="Token spend" value={`${Number(totalSpend || 0).toLocaleString()} tokens`} tone="rose" />
         <StatCard label="Tickets" value={stats.tickets_count} tone="indigo" />
         <StatCard label="Paid scores" value={stats.scores_count} tone="amber" />
-        <StatCard label="Free World" value={world?.stats?.level_attempts_count || 0} tone="fuchsia" />
+        <StatCard label="Mini World" value={world?.stats?.level_attempts_count || 0} tone="fuchsia" />
       </div>
 
       <div className="sticky top-0 z-20 -mx-2 overflow-x-auto border-y border-slate-200 bg-white/95 px-2 py-2 backdrop-blur" data-testid="user-control-tabs">
@@ -1052,7 +1052,7 @@ export default function UserDetailsPage() {
 
         <Section title="Fair Play Inspection" icon={ShieldCheck} hidden={activeSection !== 'fair-play'}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div><div className="text-sm font-bold text-slate-900">All gameplay evidence</div><div className="text-xs text-slate-500">Paid World, Free World, Champion, Special Challenge, and Signup Challenge. These are review indicators, not proof of cheating.</div></div>
+            <div><div className="text-sm font-bold text-slate-900">All gameplay evidence</div><div className="text-xs text-slate-500">Paid World, Mini World, Champion, Special Challenge, and Signup Challenge. These are review indicators, not proof of cheating.</div></div>
             {isSuperAdmin && <Button variant="outline" className={identity.gameplay_quarantined ? 'border-emerald-300 text-emerald-700' : 'border-amber-300 text-amber-800'} onClick={() => setConfirmQuarantine(true)}>{identity.gameplay_quarantined ? <><RotateCcw className="mr-1 h-4 w-4" />Release gameplay</> : <><Ban className="mr-1 h-4 w-4" />Quarantine gameplay</>}</Button>}
           </div>
           <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -1111,7 +1111,7 @@ export default function UserDetailsPage() {
           </div>
         </Section>
 
-        <Section title="Free World" icon={Trophy} hidden={activeSection !== 'free-world'}>
+        <Section title="Mini World" icon={Trophy} hidden={activeSection !== 'free-world'}>
           <div className="text-xs text-slate-500">Attempts: {world?.stats?.level_attempts_count || 0} · Wins: {world?.stats?.winnings_count || 0} · Token events: {world?.stats?.token_events_count || 0}</div>
           <div className="mt-2 max-h-52 overflow-y-auto text-xs space-y-1">
             {(world?.token_history || []).slice(0, 12).map((event, i) => (
@@ -1185,7 +1185,7 @@ export default function UserDetailsPage() {
       </Section>
 
       <Section title="Winnings history" icon={Trophy} hidden={activeSection !== 'winnings'}>
-        <div className="mb-3 text-xs text-slate-500">Lifetime Free World winnings: {inr(world?.winnings_total || 0)}</div>
+        <div className="mb-3 text-xs text-slate-500">Lifetime Mini World winnings: {inr(world?.winnings_total || 0)}</div>
         <div className="max-h-96 overflow-y-auto text-xs">
           {(world?.winnings || []).map((winning, index) => <div key={winning.award_id || winning.winning_id || index} className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 py-2"><span>Championship {winning.global_contest_number ?? '—'} · Rank {winning.rank ?? '—'}</span><span>{winning.status || 'pending'} · {inr(winning.winning_amount || 0)}</span><span className="text-slate-500">{(winning.paid_at || winning.frozen_at || winning.created_at) ? new Date(winning.paid_at || winning.frozen_at || winning.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : '—'}</span></div>)}
           {!world?.winnings?.length && <p className="py-3 text-slate-400">No winnings recorded.</p>}
@@ -1500,12 +1500,12 @@ export default function UserDetailsPage() {
         </div>
       </Section>
 
-      {/* Free World history — read-only */}
+      {/* Mini World history — read-only */}
       {world && (
         <section hidden={activeSection !== 'free-world'} className={`bg-white rounded-2xl border border-slate-200 p-5 ${activeSection !== 'free-world' ? 'hidden' : ''}`} data-testid="user-360-world-history">
           <div className="flex items-center gap-2 mb-4">
             <Trophy className="w-4 h-4 text-emerald-600" />
-            <h2 className="font-display font-bold text-base">Free World history</h2>
+            <h2 className="font-display font-bold text-base">Mini World history</h2>
           </div>
 
           {/* Progression summary */}
@@ -1523,7 +1523,7 @@ export default function UserDetailsPage() {
                 <MapIcon className="w-4 h-4 text-green-600" /> Championship progression
               </div>
               {!world.progress ? (
-                <div className="text-xs text-slate-400">No Free World progress yet.</div>
+                <div className="text-xs text-slate-400">No Mini World progress yet.</div>
               ) : (
                 <dl className="text-xs space-y-1.5">
                   <div className="flex justify-between"><dt className="text-slate-500">Championship stage</dt><dd className="font-semibold">{world.progress.champion_stage ?? 1}</dd></div>

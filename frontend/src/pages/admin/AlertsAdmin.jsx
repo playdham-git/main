@@ -2489,7 +2489,7 @@ function AlertsAdminContent() {
               Winner source
               <select value={winnerSource} onChange={e => { setWinnerSource(e.target.value); setWinnerRef('all'); setWinnerPreview(null); }}
                 data-testid="winner-source" className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
-                <option value="free_world">Free World Champions</option>
+                <option value="free_world">Mini World Champions</option>
                 <option value="paid_contest">Paid Contest Winners</option>
                 <option value="promotion_draw">Promotion Draw Winners</option>
               </select>

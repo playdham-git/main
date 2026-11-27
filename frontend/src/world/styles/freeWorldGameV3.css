@@ -2170,7 +2170,7 @@
 }
 
 
-/* FREE WORLD V3 MOBILE STABILITY PATCH */
+/* MINI WORLD V3 MOBILE STABILITY PATCH */
 
 html:has(.fwv3-overlay),
 body:has(.fwv3-overlay) {
@@ -2298,7 +2298,7 @@ body:has(.fwv3-overlay) {
 }
 
 
-/* FREE WORLD V3 MOBILE HARD NO-SCROLL */
+/* MINI WORLD V3 MOBILE HARD NO-SCROLL */
 
 @media (max-width: 639px) {
 

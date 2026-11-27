@@ -36,7 +36,7 @@ _TRIED = {
 
 _STEPS = {
     'free_world': [
-        ('refresh', 'refresh the page and reopen Free World so your latest progress reloads'),
+        ('refresh', 'refresh the page and reopen Mini World so your latest progress reloads'),
         ('relogin', 'log out and back in to refresh your session'),
         ('cache', 'clear your browser cache for the site and try again'),
     ],
@@ -57,7 +57,7 @@ _STEPS = {
 }
 
 _ACK = {
-    'free_world': 'Thank you for telling us that a Free World level is still locked for you.',
+    'free_world': 'Thank you for telling us that a Mini World level is still locked for you.',
     'missing_prize': 'I understand you are concerned about a prize you expected to receive.',
     'wallet': 'I understand the balance or a transaction in your wallet does not look right to you.',
     'game_loading': 'I am sorry the game is not loading properly for you.',
@@ -225,7 +225,7 @@ async def gather_facts(db, case, issue, text=''):
             if prog:
                 unlocked = int(prog.get('highest_unlocked_level') or 1)
                 done = sorted({int(x) for x in (prog.get('completed_levels') or [])})
-                facts.append(f'your Free World progress shows level {unlocked} as the highest unlocked and {len(done)} level(s) completed')
+                facts.append(f'your Mini World progress shows level {unlocked} as the highest unlocked and {len(done)} level(s) completed')
                 nums = [int(x) for x in re.findall(r'level\s*(\d{1,2})', text or '', re.I)]
                 if nums:
                     n = max(nums)
@@ -241,7 +241,7 @@ async def gather_facts(db, case, issue, text=''):
                             f'the saved progress lists level {n - 1} as completed, but does not '
                             f'establish why level {n} is locked'
                         )
-                labels.append('Free World progress')
+                labels.append('Mini World progress')
         elif issue == 'missing_prize':
             rows = await db.winners.find(
                 {'user_id': uid}, {'_id': 0, 'prize_title': 1, 'prize_amount': 1, 'drawn_at': 1, 'paid_out': 1},

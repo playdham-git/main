@@ -626,7 +626,7 @@ async def user_360(user_id: str, request: Request):
     })
 
     # ------------------------------------------------------------------
-    # Free World history (read-only): progression, per-level attempts,
+    # Mini World history (read-only): progression, per-level attempts,
     # catch-up skips, Championship winnings, and token spends — all with
     # timings. Aggregated from existing collections; nothing is mutated.
     # ------------------------------------------------------------------
@@ -1692,7 +1692,7 @@ async def alert_winner_sources(request: Request):
     stages = await db.world_winner_awards.distinct(
         'champion_stage', {'status': 'paid'}
     )
-    fw = [{'ref': 'all', 'label': 'All Free World Champions'}]
+    fw = [{'ref': 'all', 'label': 'All Mini World Champions'}]
     for s in sorted(x for x in stages if x is not None):
         fw.append({'ref': str(s), 'label': f'Championship {s} Champions'})
 

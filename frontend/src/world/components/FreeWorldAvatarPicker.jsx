@@ -30,7 +30,7 @@ export default function FreeWorldAvatarPicker({ avatarId, offers = [], ownedAvat
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="fixed right-3 top-[116px] z-[10001] flex h-12 items-center gap-1.5 rounded-full border border-amber-300/70 bg-slate-950/90 px-2 text-[10px] font-black uppercase text-white shadow-lg" aria-label="Choose your Free World avatar" title="Choose avatar" data-testid="free-world-avatar-picker-open">
+      <button type="button" onClick={() => setOpen(true)} className="fixed right-3 top-[116px] z-[10001] flex h-12 items-center gap-1.5 rounded-full border border-amber-300/70 bg-slate-950/90 px-2 text-[10px] font-black uppercase text-white shadow-lg" aria-label="Choose your Mini World avatar" title="Choose avatar" data-testid="free-world-avatar-picker-open">
         {UNITY_3D_AVATARS_ENABLED && isUnityFreeWorldAvatar(avatarId)
           ? <RiggedFreeWorldAvatar avatarId={avatarId} className="h-10 w-8 shrink-0" testId="avatar-picker-button-3d" />
           : <FreeWorldAvatar avatarId={getRenderableFreeWorldAvatarId(avatarId)} className="h-10 w-8 shrink-0" />}

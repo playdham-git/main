@@ -1,5 +1,5 @@
 """
-Automatic Free World Championship rollover.
+Automatic Mini World Championship rollover.
 
 Runs from the existing application scheduler.
 

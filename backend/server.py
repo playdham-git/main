@@ -252,6 +252,12 @@ from routers.contact_verification_routes import (
 from routers.winnings_routes import router as winnings_router, admin_router as winnings_admin_router
 from routers.cashout_routes import router as cashout_router, admin_router as cashout_admin_router
 from routers.signup_challenge_routes import router as signup_challenge_router, admin_router as signup_challenge_admin_router, ensure_signup_challenge_indexes
+from routers.prize_world_routes import (
+    router as prize_world_router,
+    public_router as prize_world_public_router,
+    admin_router as prize_world_admin_router,
+    ensure_prize_world_indexes,
+)
 
 app.include_router(country_public_router)
 app.include_router(country_admin_router)
@@ -326,6 +332,19 @@ app.include_router(contact_verification_admin_router)
 app.include_router(contact_verification_public_router)
 app.include_router(signup_challenge_router)
 app.include_router(signup_challenge_admin_router)
+app.include_router(prize_world_public_router)
+app.include_router(prize_world_router)
+app.include_router(prize_world_admin_router)
+
+
+@app.on_event('startup')
+async def _ensure_prize_world_indexes():
+    async def _bg():
+        try:
+            await ensure_prize_world_indexes()
+        except Exception as e:
+            logging.warning('[startup] prize world index setup failed: %s', str(e)[:160])
+    _spawn(_bg())
 
 
 @app.on_event('startup')

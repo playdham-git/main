@@ -29,7 +29,7 @@ function isIos() {
 /*
  * Playdham install popup.
  *
- * Sits just above the Free World bottom nav Home button. Uses the native
+ * Sits just above the Mini World bottom nav Home button. Uses the native
  * `beforeinstallprompt` on Chromium browsers, and shows a lightweight
  * "Add to Home Screen" tip on iOS Safari (which has no install event).
  * Auto-disappears once the app is installed (appinstalled event or when the

@@ -3,7 +3,7 @@ import { seededShuffle } from '../../../lib/difficulty';
 import { Anchor, Bell, Bolt, Camera, Cherry, Crown, Diamond, Feather, Flame, Gem, Gift, Heart, Key, Moon, Music, Rocket, Star, Sun, Trophy, Zap } from 'lucide-react';
 import { Board3D } from './kit';
 
-// Presentational premium boards shared by Free World (server-validated) and the client games.
+// Presentational premium boards shared by Mini World (server-validated) and the client games.
 const tile3d = 'rounded-xl border-b-[6px] shadow-lg transition-transform hover:-translate-y-0.5 active:translate-y-0.5';
 const ICONS = [Crown, Star, Heart, Diamond, Rocket, Trophy, Gem, Flame, Bolt, Moon, Sun, Music, Gift, Key, Anchor, Feather, Cherry, Camera, Bell, Zap];
 const COLORS = ['#f472b6', '#facc15', '#60a5fa', '#34d399', '#fb923c', '#a78bfa', '#f87171', '#2dd4bf', '#e879f9', '#a3e635'];

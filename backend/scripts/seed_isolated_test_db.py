@@ -34,7 +34,7 @@ register(creds['TEST_PLAYER_EMAIL'], 'Player One', 0)
 register(creds['TEST_BROKE_EMAIL'], 'Player Broke', 1)
 
 
-# Free World: seed the 100 holders and launch Season 1 from today's UK midnight (the only start the API accepts).
+# Mini World: seed the 100 holders and launch Season 1 from today's UK midnight (the only start the API accepts).
 login = requests.post(f'{API}/auth/login', timeout=15, json={'email': creds['TEST_ADMIN_EMAIL'], 'password': creds['TEST_ADMIN_PASSWORD']})
 admin = {'Authorization': f"Bearer {login.json()['token']}"}
 london_midnight = datetime.now(ZoneInfo('Europe/London')).replace(hour=0, minute=0, second=0, microsecond=0)

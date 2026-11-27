@@ -126,7 +126,7 @@ export default function FreeWorldAdmin() {
   const [launchConfirm, setLaunchConfirm] = useState('');
   const [launching, setLaunching] = useState(false);
 
-  // Free World Users
+  // Mini World Users
   const [users, setUsers] = useState([]);
   const [usersMeta, setUsersMeta] = useState({ page: 1, total: 0, total_pages: 1 });
   const [usersLoading, setUsersLoading] = useState(false);
@@ -196,7 +196,7 @@ export default function FreeWorldAdmin() {
       setSchedule(scheduleRes);
     } catch (e) {
       toast({
-        title: 'Failed to load Free World',
+        title: 'Failed to load Mini World',
         description: e?.response?.data?.detail || 'Please retry.',
         variant: 'destructive',
       });
@@ -525,7 +525,7 @@ export default function FreeWorldAdmin() {
         <div>
           <div className="flex items-center gap-2 text-[#1BD961] font-extrabold uppercase tracking-widest text-xs">
             <Globe2 className="w-4 h-4" />
-            Free World
+            Mini World
           </div>
           <h1 className="font-display font-extrabold text-3xl text-slate-900 mt-1">
             Season Control
@@ -579,7 +579,7 @@ export default function FreeWorldAdmin() {
               className="bg-[#1BD961] hover:bg-[#2c9f56] text-white font-extrabold"
             >
               <Rocket className="w-4 h-4 mr-2" />
-              LAUNCH / SCHEDULE FREE WORLD SEASON
+              LAUNCH / SCHEDULE MINI WORLD SEASON
             </Button>
           ) : (
             <div className="space-y-3">
@@ -817,11 +817,11 @@ export default function FreeWorldAdmin() {
         </div>
       </section>
 
-      {/* PART 2 — FREE WORLD USERS (read-only) */}
+      {/* PART 2 — MINI WORLD USERS (read-only) */}
       <section className="rounded-2xl border border-slate-200 bg-white p-5"
         data-testid="section-free-world-users">
         <h2 className="font-extrabold text-lg text-slate-900 flex items-center gap-2 mb-4">
-          <Users className="w-5 h-5 text-[#1BD961]" /> Free World Users
+          <Users className="w-5 h-5 text-[#1BD961]" /> Mini World Users
           <span className="text-xs font-normal text-slate-400">(click a row to view & edit)</span>
         </h2>
 

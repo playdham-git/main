@@ -59,7 +59,7 @@ function parseUtcMs(s) {
   return Number.isNaN(t) ? null : t;
 }
 
-export default function FreeWorldLeaderboard({ open, onClose, activeGc: activeGcProp, initialView, initialGc, initialLevel }) {
+export default function FreeWorldLeaderboard({ open, onClose, activeGc: activeGcProp, initialView, initialGc, initialLevel, api = worldAPI, worldId = null }) {
   const auth = useAuth();
   const myId = auth?.user?.user_id || auth?.user?.id || null;
   const myName = auth?.user?.name || auth?.user?.user_name || null;
@@ -69,7 +69,7 @@ export default function FreeWorldLeaderboard({ open, onClose, activeGc: activeGc
   const [model, setModel] = useState(null);
   const modelLoaded = useRef(false);
   useEffect(() => {
-    if (!open || modelLoaded.current) return;
+    if (!open || modelLoaded.current || worldId) return;
     modelLoaded.current = true;
     worldGcCompetitionAPI.activeModel().then(async (r) => {
       setModel(r || {});
@@ -77,7 +77,7 @@ export default function FreeWorldLeaderboard({ open, onClose, activeGc: activeGc
       const first = gc ? await worldGcCompetitionAPI.levelBoard(gc, 1).catch(() => null) : null;
       if (first?.enabled && !initialView) setView('level');
     }).catch(() => setModel({}));
-  }, [open, activeGcProp, initialView]);
+  }, [open, activeGcProp, initialView, worldId]);
   const activeGc = activeGcProp || model?.gc_number;
   const [levelRefresh, setLevelRefresh] = useState(0);
   const levelGc = champN === 'all' ? Number(activeGc) || null : Number(champN);
@@ -89,18 +89,21 @@ export default function FreeWorldLeaderboard({ open, onClose, activeGc: activeGc
   const [showMult, setShowMult] = useState(false);
   const [exStage, setExStage] = useState(2);
   const endHandledRef = useRef(false);
+  const displayPrizes = worldId && data?.rank_prizes?.length
+    ? Object.fromEntries(data.rank_prizes.map((amount, index) => [index + 1, amount]))
+    : BASE_PRIZES;
 
   const load = useCallback(async (which) => {
     setLoading(true); setError('');
     try {
       const n = which === 'all' ? undefined : Number(which);
-      const res = await worldAPI.championLeaderboard(n);
+      const res = await api.championLeaderboard(n);
       setData(res || { contest: null, leaderboard: [] });
     } catch (e) {
       setError('Leaderboard is temporarily unavailable.');
       setData(null);
     } finally { setLoading(false); }
-  }, []);
+  }, [api]);
 
   useEffect(() => { if (open) load(champN); }, [open, champN, load]);
 
@@ -189,7 +192,7 @@ export default function FreeWorldLeaderboard({ open, onClose, activeGc: activeGc
       <div className="pl-global-lb-state" data-testid="lb-empty">
         <div className="pl-global-lb-emptytr"><Trophy size={28} strokeWidth={1.6} /></div>
         <h4>No rankings yet</h4>
-        <p>Be the first to set a score in {champN === 'all' ? 'Free World' : `Championship ${champN}`}.</p>
+        <p>Be the first to set a score in {champN === 'all' ? 'Mini World' : `Championship ${champN}`}.</p>
       </div>
     );
     return (
@@ -248,7 +251,7 @@ export default function FreeWorldLeaderboard({ open, onClose, activeGc: activeGc
           <div className="pl-global-lb-card pl-global-lb-pool">
             <span className="pl-global-lb-poolicon"><Coins size={26} /></span>
             <div>
-              <div className="pl-global-lb-poolamt" data-testid="lb-prize-pool">{gbp0(TOTAL_PRIZE_POOL)}</div>
+              <div className="pl-global-lb-poolamt" data-testid="lb-prize-pool">{gbp0(worldId ? data?.champion_prize : TOTAL_PRIZE_POOL)}</div>
               <div className="pl-global-lb-poollbl">Total Prize Pool</div>
             </div>
           </div>
@@ -266,15 +269,15 @@ export default function FreeWorldLeaderboard({ open, onClose, activeGc: activeGc
           <div className="pl-global-lb-pc-left">
             <div className="pl-global-lb-sectlbl">PRIZE CALCULATION</div>
             <div className="pl-global-lb-prizes">
-              <span className="pl-global-lb-prz"><i className="m1"><Crown size={11} /></i><span className="ord">1st</span> <b>{gbp0(BASE_PRIZES[1])}</b></span>
+              <span className="pl-global-lb-prz"><i className="m1"><Crown size={11} /></i><span className="ord">1st</span> <b>{gbp0(displayPrizes[1])}</b></span>
               <span className="pl-global-lb-dot" />
-              <span className="pl-global-lb-prz"><i className="m2">2</i><span className="ord">2nd</span> <b>{gbp0(BASE_PRIZES[2])}</b></span>
+              <span className="pl-global-lb-prz"><i className="m2">2</i><span className="ord">2nd</span> <b>{gbp0(displayPrizes[2])}</b></span>
               <span className="pl-global-lb-dot" />
-              <span className="pl-global-lb-prz"><i className="m3">3</i><span className="ord">3rd</span> <b>{gbp0(BASE_PRIZES[3])}</b></span>
+              <span className="pl-global-lb-prz"><i className="m3">3</i><span className="ord">3rd</span> <b>{gbp0(displayPrizes[3])}</b></span>
               <span className="pl-global-lb-dot" />
-              <span className="pl-global-lb-prz"><i className="m4">4</i><span className="ord">4th</span> <b>{gbp0(BASE_PRIZES[4])}</b></span>
+              <span className="pl-global-lb-prz"><i className="m4">4</i><span className="ord">4th</span> <b>{gbp0(displayPrizes[4])}</b></span>
               <span className="pl-global-lb-dot" />
-              <span className="pl-global-lb-prz"><i className="m5">5</i><span className="ord">5th</span> <b>{gbp0(BASE_PRIZES[5])}</b></span>
+              <span className="pl-global-lb-prz"><i className="m5">5</i><span className="ord">5th</span> <b>{gbp0(displayPrizes[5])}</b></span>
             </div>
             <p className="pl-global-lb-pc-note">Base prizes × championship multiplier = final prize</p>
           </div>
@@ -321,7 +324,7 @@ export default function FreeWorldLeaderboard({ open, onClose, activeGc: activeGc
         ) : (
           <div className="pl-global-lb-card pl-global-lb-you empty" data-testid="lb-your-rank-empty">
             <div className="pl-global-lb-sectlbl purple">YOUR POSITION</div>
-            <p className="pl-global-lb-youempty"><User size={15} /> Set a score in Free World to claim your spot on the board.</p>
+            <p className="pl-global-lb-youempty"><User size={15} /> Set a score in Mini World to claim your spot on the board.</p>
           </div>
         )}
 
@@ -330,7 +333,7 @@ export default function FreeWorldLeaderboard({ open, onClose, activeGc: activeGc
           <div className="pl-global-lb-rankhead">
             <h2>{titleLbl}</h2>
             <div className="flex items-center gap-2">
-              <ShareMenu path={`/world?leaderboard=1&view=championship&champ=${champN}`} title={`Free World ${champN === 'all' ? 'Global' : `Championship ${champN}`} leaderboard`} subtitle="Top 5 official standings" rows={rows.slice(0, 5).map((row) => ({ rank: row.rank, name: nameOf(row), detail: champOf(row), result: `${fmtTime(row.duration_ms)}${winningsOf(row) ? ` · ${winningsOf(row)}` : ''}` }))} maxRows={5} label="Share Championship leaderboard" />
+              <ShareMenu path={`/world?leaderboard=1&view=championship&champ=${champN}`} title={`Mini World ${champN === 'all' ? 'Global' : `Championship ${champN}`} leaderboard`} subtitle="Top 5 official standings" rows={rows.slice(0, 5).map((row) => ({ rank: row.rank, name: nameOf(row), detail: champOf(row), result: `${fmtTime(row.duration_ms)}${winningsOf(row) ? ` · ${winningsOf(row)}` : ''}` }))} maxRows={5} label="Share Championship leaderboard" />
               {isLive && <span className="pl-global-lb-updates" data-testid="lb-updates"><i /> UPDATES LIVE</span>}
               {settled && <span className="pl-global-lb-updates final" data-testid="lb-final"><Crown size={12} /> FINAL RESULTS</span>}
             </div>

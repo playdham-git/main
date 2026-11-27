@@ -10,7 +10,7 @@ const SOURCES = [
 ];
 const DEVICES = [['', 'All devices'], ['desktop', 'Desktop'], ['mobile', 'Mobile'], ['tablet', 'Tablet']];
 const PAGES = [
-  ['', 'All pages'], ['home', 'Home'], ['free_world', 'Free World'], ['paid_world', 'Paid World'],
+  ['', 'All pages'], ['home', 'Home'], ['free_world', 'Mini World'], ['paid_world', 'Paid World'],
   ['competitions', 'Competitions'], ['competition_detail', 'Competition detail'], ['special_challenges', 'Special / Impossible Challenges'],
   ['leaderboards', 'Leaderboards'], ['registration', 'Registration'], ['login', 'Login'], ['wallet', 'Wallet'],
   ['my_account', 'My Account'], ['cart', 'Cart'], ['results', 'Winners & draws'], ['info_pages', 'Info pages'], ['other', 'Other'],

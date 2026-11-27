@@ -1,5 +1,5 @@
 """
-LOCAL-ONLY Free World Season scheduler integration test.
+LOCAL-ONLY Mini World Season scheduler integration test.
 
 Safety:
 - Requires localhost MongoDB.
@@ -178,7 +178,7 @@ async def migrate_level_offsets(
     )
 
     print(
-        "Free World holders found:",
+        "Mini World holders found:",
         len(rows),
     )
 

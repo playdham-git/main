@@ -1,4 +1,4 @@
-"""Live GC settings application, Free World pause/resume and an isolated preview sandbox."""
+"""Live GC settings application, Mini World pause/resume and an isolated preview sandbox."""
 from __future__ import annotations
 
 import hashlib
@@ -31,7 +31,7 @@ LEGACY_GAMES = set(SUPPORTED_GAMES)
 APPLY_SAFETY_SECONDS = 120
 PAUSE_ID = "free_world_pause"
 PAUSED_DETAIL = {"code": "FREE_WORLD_PAUSED",
-                 "message": "Free World is temporarily paused. Your progress, scores and rewards are safe."}
+                 "message": "Mini World is temporarily paused. Your progress, scores and rewards are safe."}
 
 admin_router = APIRouter(prefix="/api/admin/world-gc", tags=["world-gc-live-admin"])
 public_router = APIRouter(prefix="/api/world", tags=["world-gc-live-public"])
@@ -55,7 +55,7 @@ def config_engine(config: dict | None) -> str | None:
 
 @request_memo
 async def live_schedule(db, gc_number: int) -> dict | None:
-    """Read the existing Free World scheduler's window for a GC; never writes."""
+    """Read the existing Mini World scheduler's window for a GC; never writes."""
     settings = await db.world_settings.find_one(
         {"_id": "active_global_contest", "season_id": SEASON_ID},
         {"_id": 0, "season_start_at": 1, "championship_extensions": 1},
@@ -188,7 +188,7 @@ async def resume_free_world(payload: ResumeInput, request: Request):
     if events and not (payload.acknowledge_schedule_passed and payload.confirmation == "RESUME ON EXISTING SCHEDULE"):
         raise HTTPException(status_code=409, detail={
             "code": "SCHEDULE_PASSED_DURING_PAUSE", "events": events,
-            "message": ("Scheduled times passed while Free World was paused. Resuming keeps the existing schedule "
+            "message": ("Scheduled times passed while Mini World was paused. Resuming keeps the existing schedule "
                         "unchanged (expired levels are not reopened). Use the existing +24h Champion extension first "
                         "if more time is needed, then confirm 'RESUME ON EXISTING SCHEDULE'."),
         })
@@ -580,7 +580,7 @@ async def settle_hybrid_level_bonuses(db, gc_number: int, now: datetime) -> bool
 
 @public_router.get("/gc/level-board/{gc_number}/{level}")
 async def hybrid_level_board(gc_number: int, level: int, request: Request):
-    """Player view of one Every-Level level running on the existing Free World engine (read-only)."""
+    """Player view of one Every-Level level running on the existing Mini World engine (read-only)."""
     from auth import get_current_user
     from routers.world_gc_competition_routes import future_gc_leaderboard_rows
 

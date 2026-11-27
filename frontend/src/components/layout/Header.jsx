@@ -18,7 +18,7 @@ import { tokenCount } from '../../lib/format';
 const NAV = [
  { label: 'Home', href: '/' },
  { label: 'Free Games', href: '/games' },
- { label: 'Free World', href: '/world' },
+ { label: 'Mini World', href: '/world' },
  { label: 'Challenges', href: '/challenge' },
  { label: 'Leaderboard', href: '/games/leaderboard' },
  { label: 'How It Works', href: '/how-it-works' },
@@ -134,7 +134,7 @@ const minimalWorldHeader =
           className="inline-flex items-center justify-center rounded-full border border-[#36E677]/50 bg-[#36E677]/10 px-3 sm:px-4 py-2 text-white text-[11px] sm:text-sm font-extrabold tracking-wide hover:bg-[#36E677]/20 transition"
           data-testid="login-header-free-world"
          >
-          FREE WORLD
+          MINI WORLD
          </Link>
 
          <div
@@ -328,7 +328,7 @@ const minimalWorldHeader =
  )}
 
 
- {/* Free World auth control */}
+ {/* Mini World auth control */}
  {isFreeWorldHeader && user && (
    <Link
      to="/my-account/wallet"
@@ -343,7 +343,7 @@ const minimalWorldHeader =
    </Link>
  )}
 
- {/* Free World auth control */}
+ {/* Mini World auth control */}
  {isFreeWorldHeader && (
    <div
      ref={freeProfileRef}
@@ -445,7 +445,7 @@ const minimalWorldHeader =
  <AnnouncementTicker mode="winners" />
  </header>
 
- {/* Spacer: the Free World header is position:fixed, so reserve its height
+ {/* Spacer: the Mini World header is position:fixed, so reserve its height
      (nav + announcement ticker) in normal flow to prevent it overlapping
      notifications, leaderboards, nav buttons and page content. Non-fixed
      (sticky) headers on other pages need no spacer. */}

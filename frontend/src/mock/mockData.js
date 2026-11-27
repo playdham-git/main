@@ -33,8 +33,8 @@ export const HOW_IT_WORKS = [
 
 export const FAQ_ITEMS = [
   { q: 'Is Playdham gambling?', a: 'No. Playdham is a free skill games platform. There are no deposits, tickets or draws — results depend only on your skill.' },
-  { q: 'Do I have to pay to play?', a: 'No. Every game, Free World level and Challenge is free, with unlimited levels and retries.' },
-  { q: 'How do I win cash?', a: 'Finish in the top 5 of a Free World Championship, win a Challenge, or refer friends. Winnings go to your wallet.' },
+  { q: 'Do I have to pay to play?', a: 'No. Every game, Mini World level and Challenge is free, with unlimited levels and retries.' },
+  { q: 'How do I win cash?', a: 'Finish in the top 5 of a Mini World Championship, win a Challenge, or refer friends. Winnings go to your wallet.' },
   { q: 'How do winners get paid?', a: 'Withdraw your winnings from My Account → Wallet to your Indian bank account after verification.' },
   { q: 'Who can win prizes?', a: 'You must be 18+ and an Indian resident. Verification may be required before payout.' },
   { q: 'How do I contact support?', a: 'Email support@playdham.com — we typically reply within one business day.' },

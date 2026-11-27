@@ -33,6 +33,7 @@ import FreeWorldAvatarPicker from './FreeWorldAvatarPicker';
 import MapAvatar from './MapAvatar';
 import '../styles/world2d.css';
 import '../styles/festiveMaps.css';
+import { sectionLayout, worldChampionName, worldMapStyle } from '../prizeWorldLayout';
 import '../styles/indiaMaps.css';
 import FreeWorldIntroVideo from './FreeWorldIntroVideo';
 import TokenIcon from '../../components/TokenIcon';
@@ -393,43 +394,6 @@ const FORMATTED_TOTAL_PRIZE_POOL =
   ).format(
     TOTAL_PRIZE_POOL,
   );
-const PL1000_SLOT_POSITIONS = [
-  { x: 57, bottom: 4  },  // Level 1  (road ~43 → beside, right)
-  { x: 22, bottom: 12 },  // Level 2  (road ~36 → beside, left)
-  { x: 45, bottom: 20 },  // Level 3  (road ~31 → beside, right)
-  { x: 23, bottom: 28 },  // Level 4  (road ~37 → beside, left)
-  { x: 59, bottom: 36 },  // Level 5  (road ~45 → beside, right)
-  { x: 43, bottom: 44 },  // Level 6  (road ~57 → beside, left)
-  { x: 78, bottom: 52 },  // Level 7  (road ~64 → beside, right)
-  { x: 52, bottom: 60 },  // Level 8  (road ~66 → beside, left)
-  { x: 74, bottom: 68 },  // Level 9  (road ~60 → beside, right)
-  { x: 36, bottom: 76 },  // Level 10 (road ~50 → beside, left)
-
-  // Dedicated Champion Arena position.
-  // This is NOT a numbered level.
-  { x: 50, bottom: 90 },  // Champion Arena
-];
-
-/*
- * Centre of the black winding road at each level's height. The
- * progression avatar walks strictly along these points (the circles
- * above are attached to the SIDE of the road, leaving the centre
- * clear for the avatar to walk on the path).
- */
-const PL1000_ROAD_X = [
-  43, // Level 1
-  36, // Level 2
-  31, // Level 3
-  37, // Level 4
-  45, // Level 5
-  57, // Level 6
-  64, // Level 7
-  66, // Level 8
-  60, // Level 9
-  50, // Level 10
-  50, // Champion
-];
-
 function formatUnlockCountdown(seconds) {
   const safeSeconds = Math.max(
     0,
@@ -462,16 +426,17 @@ function formatUnlockCountdown(seconds) {
 function globalLevelFor(
   championshipNumber,
   localLevel,
+  normalLevelCount = 10,
 ) {
   return (
-    ((championshipNumber - 1) * 10) +
+    ((championshipNumber - 1) * normalLevelCount) +
     localLevel
   );
 }
 
-function localLevelForGlobal(globalLevel) {
+function localLevelForGlobal(globalLevel, normalLevelCount = 10) {
   return (
-    ((globalLevel - 1) % 10) + 1
+    ((globalLevel - 1) % normalLevelCount) + 1
   );
 }
 
@@ -749,6 +714,8 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
   canUseTokens,
   championshipHistory,
   dataBgLoaded = 'true',
+  normalLevelCount = 10,
+  worldId = null,
 }) {
   const championshipNumber =
     championship.championshipNumber ??
@@ -773,10 +740,17 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
     }, [championshipHistoryEntry]);
 
   const startLevel =
-    ((championshipNumber - 1) * 10) + 1;
+    ((championshipNumber - 1) * normalLevelCount) + 1;
 
   const endLevel =
-    championshipNumber * 10;
+    championshipNumber * normalLevelCount;
+
+  const layout = useMemo(() => sectionLayout(normalLevelCount, CHAMPIONSHIP_HEIGHT), [normalLevelCount]);
+  const slotPositions = layout.slots;
+  const mapStyle = useMemo(
+    () => worldMapStyle(worldId, championshipNumber, layout, CHAMPIONSHIP_HEIGHT),
+    [worldId, championshipNumber, layout],
+  );
 
   const biome =
     BIOMES[
@@ -813,7 +787,7 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
         );
 
       // Preserve the original map behaviour: the Champion countdown is
-      // hidden until this personal Championship's Level 10 has actually
+      // hidden until the configured final normal level has actually
       // unlocked.  Do not advertise the whole future L1->Champion gap.
       const level10State =
         (worldState?.levels ?? []).find(
@@ -822,7 +796,7 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
               item?.level ??
               item?.level_number ??
               index + 1,
-            ) === 10,
+            ) === normalLevelCount,
         ) ?? null;
 
       const level10Unlocked =
@@ -942,7 +916,7 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
     useMemo(
       () => [
         ...Array.from(
-          { length: 10 },
+          { length: normalLevelCount },
           (_, index) => ({
             type: 'level',
             localLevel:
@@ -960,6 +934,7 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
       [
         startLevel,
         championshipNumber,
+        normalLevelCount,
       ],
     );
 
@@ -981,16 +956,16 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
         return null;
       }
 
-      const serverLevel = localLevelForGlobal(currentGlobalLevel);
+      const serverLevel = localLevelForGlobal(currentGlobalLevel, normalLevelCount);
       // Every-Level: the avatar stands on the globally open level node while the
       // player has reached it; it moves only when the next level opens globally.
-      const openLevel = Array.from({ length: 10 }, (_, i) => i + 1)
+      const openLevel = Array.from({ length: normalLevelCount }, (_, i) => i + 1)
         .find((n) => backendLevelMap.get(n)?.replayable === true);
       const finishedCurrent = backendLevelMap.get(serverLevel)?.completed === true;
       const nextLevelState = backendLevelMap.get(serverLevel + 1);
       const localLevel = openLevel
         ? Math.min(openLevel, Math.max(1, serverLevel))
-        : finishedCurrent && serverLevel < 10 && nextLevelState?.available === true
+        : finishedCurrent && serverLevel < normalLevelCount && nextLevelState?.available === true
           ? serverLevel + 1 : serverLevel;
 
       const champion =
@@ -1020,17 +995,16 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
               );
 
             return (
-              completedLevel === endLevel ||
-                completedLevel === 10
+              completedLevel === normalLevelCount
             );
           },
         );
 
       const championSlot =
-        PL1000_SLOT_POSITIONS[10];
+        slotPositions[normalLevelCount];
 
       const levelTenSlot =
-        PL1000_SLOT_POSITIONS[9];
+        slotPositions[normalLevelCount - 1];
 
       const championOpensMs =
         Date.parse(
@@ -1078,7 +1052,7 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
         championReached &&
         championSlot &&
         levelTenSlot &&
-        openLevel !== 10
+        openLevel !== normalLevelCount
       ) {
         if (
           (
@@ -1089,7 +1063,7 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
         ) {
           return {
             left:
-              PL1000_ROAD_X[10] ??
+              championSlot.roadX ??
               championSlot.x,
 
             bottom:
@@ -1126,7 +1100,7 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
         ) {
           return {
             left:
-              PL1000_ROAD_X[9] ??
+              levelTenSlot.roadX ??
               championSlot.x,
 
             bottom:
@@ -1186,7 +1160,7 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
         ) {
           return {
             left:
-              PL1000_ROAD_X[10] ??
+              championSlot.roadX ??
               championSlot.x,
 
             bottom:
@@ -1212,7 +1186,7 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
         localLevel - 1;
 
       const slot =
-        PL1000_SLOT_POSITIONS[
+        slotPositions[
           slotIndex
         ];
 
@@ -1243,6 +1217,8 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
       backendLevelMap,
       worldState,
       serverClockAnchorRef,
+      normalLevelCount,
+      slotPositions,
     ]);
 
   const avatarPositionKey = progressAvatar ? `${progressAvatar.left}:${progressAvatar.bottom}` : '';
@@ -1263,6 +1239,7 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
         'pl1000-section',
         `pl2d-biome-${biome}`,
         'is-bg-loaded',
+        mapStyle ? 'pd-prize-map' : '',
       ].join(' ')}
       data-championship={
         championshipNumber
@@ -1270,10 +1247,12 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
       data-bg-loaded={dataBgLoaded}
       id={`pl2d-championship-${championshipNumber}`}
       style={{
+        ...(mapStyle || {}),
+        '--pl-section-h': `${layout.height}px`,
         minHeight:
-          `${CHAMPIONSHIP_HEIGHT}px`,
+          `${layout.height}px`,
         height:
-          `${CHAMPIONSHIP_HEIGHT}px`,
+          `${layout.height}px`,
       }}
     >
       <Mountains />
@@ -1293,149 +1272,23 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
 
       <svg
         className="pl1000-road-svg"
-        viewBox="0 0 100 1000"
+        viewBox={`0 0 100 ${layout.viewBoxHeight}`}
         preserveAspectRatio="none"
         aria-hidden="true"
       >
         <path
           className="pl1000-road-shadow"
-          d="
-            M 50 1020
-
-            C 50 975,
-              43 950,
-              39 920
-
-            C 34 890,
-              30 850,
-              31 800
-
-            C 32 750,
-              37 715,
-              40 670
-
-            C 47 625,
-              55 590,
-              58 550
-
-            C 64 510,
-              68 470,
-              68 430
-
-            C 67 390,
-              63 350,
-              59 310
-
-            C 54 270,
-              48 225,
-              43 185
-
-            C 38 145,
-              34 120,
-              34 100
-
-            C 34 78,
-              40 62,
-              46 52
-
-            C 48 40,
-              49 26,
-              50 -20
-          "
+          d={layout.road}
         />
 
         <path
           className="pl1000-road-surface"
-          d="
-            M 50 1020
-
-            C 50 975,
-              43 950,
-              39 920
-
-            C 34 890,
-              30 850,
-              31 800
-
-            C 32 750,
-              37 715,
-              40 670
-
-            C 47 625,
-              55 590,
-              58 550
-
-            C 64 510,
-              68 470,
-              68 430
-
-            C 67 390,
-              63 350,
-              59 310
-
-            C 54 270,
-              48 225,
-              43 185
-
-            C 38 145,
-              34 120,
-              34 100
-
-            C 34 78,
-              40 62,
-              46 52
-
-            C 48 40,
-              49 26,
-              50 -20
-          "
+          d={layout.road}
         />
 
         <path
           className="pl1000-road-centre"
-          d="
-            M 50 1020
-
-            C 50 975,
-              43 950,
-              39 920
-
-            C 34 890,
-              30 850,
-              31 800
-
-            C 32 750,
-              37 715,
-              40 670
-
-            C 47 625,
-              55 590,
-              58 550
-
-            C 64 510,
-              68 470,
-              68 430
-
-            C 67 390,
-              63 350,
-              59 310
-
-            C 54 270,
-              48 225,
-              43 185
-
-            C 38 145,
-              34 120,
-              34 100
-
-            C 34 78,
-              40 62,
-              46 52
-
-            C 48 40,
-              49 26,
-              50 -20
-          "
+          d={layout.road}
         />
       </svg>
 
@@ -1450,7 +1303,7 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
              * Special slot is highest.
              */
             const slotPosition =
-              PL1000_SLOT_POSITIONS[
+              slotPositions[
                 index
               ];
 
@@ -1463,14 +1316,20 @@ const ChampionshipSection = React.memo(function ChampionshipSection({
               'special'
             ) {
               const championName =
-                championLevelName(
+                worldChampionName(worldId, championshipNumber)
+                || championLevelName(
                   championshipNumber,
                 );
 
               const championPrize =
-                formatChampionPrize(
-                  championshipNumber,
-                );
+                isCurrentChampionship && worldState?.champion?.prize
+                  ? `₹${Number(worldState.champion.prize).toLocaleString('en-IN')}`
+                  : Number.isFinite(Number(worldState?.starting_champion_prize))
+                    ? `₹${(
+                        Number(worldState.starting_champion_prize)
+                        + (championshipNumber - 1) * Number(worldState.champion_prize_increment || 0)
+                      ).toLocaleString('en-IN')}`
+                    : formatChampionPrize(championshipNumber);
 
               const championOpensAtMs = Date.parse(
                 worldState?.champion?.champion_opens_at ?? '',
@@ -1990,6 +1849,7 @@ function SeasonStart({
   avatarId,
   journeyWalking,
   onStartJourney,
+  normalLevelCount = 10,
 }) {
   return (
     <div
@@ -2029,7 +1889,7 @@ function SeasonStart({
         </span>
 
         <p>
-          1,000 Levels • 100 Championships • One Journey
+          {(normalLevelCount * 100).toLocaleString('en-IN')} Levels • 100 Championships • One Journey
         </p>
       </div>
 
@@ -2166,7 +2026,7 @@ function SeasonStart({
     </div>
   );
 }
-function SeasonFinish() {
+function SeasonFinish({ normalLevelCount = 10 }) {
   return (
     <div className="pl2d-season-finish">
       <div className="pl2d-finish-crown">
@@ -2178,7 +2038,7 @@ function SeasonFinish() {
       </div>
 
       <div className="pl2d-finish-subtitle">
-        LEVEL 1000 • GRAND CHAMPION
+        LEVEL {normalLevelCount * 100} • GRAND CHAMPION
       </div>
 
     </div>
@@ -2187,6 +2047,8 @@ function SeasonFinish() {
 
 export default function WorldCanvas({
   previewState = null,
+  api = worldAPI,
+  worldId = null,
 }) {
 
   const { user, refresh: refreshUser } = useAuth();
@@ -2205,18 +2067,18 @@ export default function WorldCanvas({
   const [introVideoDismissed, setIntroVideoDismissed] = useState(false);
   useEffect(() => {
     let active = true;
-    worldAPI.mapTheme().then((t) => {
+    api.mapTheme().then((t) => {
       if (!active) return;
       setMapTheme(t);
       localStorage.setItem('pl_map_theme', JSON.stringify(t));
     }).catch(() => { if (active) setMapTheme((current) => ({ ...current, intro_video_url: null })); }).finally(() => { if (active) setMapThemeLoaded(true); });
     return () => { active = false; };
-  }, []);
+  }, [api]);
   useEffect(() => {
     let active = true;
-    worldAPI.avatarCatalog().then((result) => { if (active) setAvatarOffers(result.offers || []); }).catch(() => {});
+    api.avatarCatalog().then((result) => { if (active) setAvatarOffers(result.offers || []); }).catch(() => {});
     return () => { active = false; };
-  }, []);
+  }, [api]);
 
   const [walletBalance, setWalletBalance] =
     useState(null);
@@ -2264,6 +2126,8 @@ export default function WorldCanvas({
 
   const [worldState, setWorldState] =
     useState(previewState);
+  const normalLevelCount = Number(worldState?.normal_level_count || 10);
+  const sectionHeight = useMemo(() => sectionLayout(normalLevelCount, CHAMPIONSHIP_HEIGHT).height, [normalLevelCount]);
 
   const [stateLoading, setStateLoading] =
     useState(!previewState);
@@ -2366,7 +2230,7 @@ export default function WorldCanvas({
         Math.max(
           0,
           Math.floor(
-            scrollTop / CHAMPIONSHIP_HEIGHT,
+            scrollTop / sectionHeight,
           ) - VIRTUAL_SECTION_OVERSCAN,
         );
 
@@ -2375,7 +2239,7 @@ export default function WorldCanvas({
           orderedChampionships.length - 1,
           Math.ceil(
             (scrollTop + viewportHeight) /
-              CHAMPIONSHIP_HEIGHT,
+              sectionHeight,
           ) + VIRTUAL_SECTION_OVERSCAN,
         );
 
@@ -2453,7 +2317,7 @@ export default function WorldCanvas({
         resizeObserver.disconnect();
       }
     };
-  }, [orderedChampionships]);
+  }, [orderedChampionships, sectionHeight]);
 
   const ensureSectionVisible =
     (championshipNumber) => {
@@ -2515,7 +2379,7 @@ export default function WorldCanvas({
     Math.max(
       1,
       Math.min(
-        10,
+        normalLevelCount,
         Number(
           worldState?.progress
             ?.current_level ??
@@ -2525,10 +2389,7 @@ export default function WorldCanvas({
     );
 
   const currentGlobalLevel =
-    globalLevelFor(
-      currentChampionship,
-      currentLocalLevel,
-    );
+    (currentChampionship - 1) * normalLevelCount + currentLocalLevel;
 
   const completedLevels =
     worldState?.progress
@@ -2617,7 +2478,7 @@ export default function WorldCanvas({
     });
     localStorage.setItem('pl_free_world_avatar', nextAvatarId);
     if (user?.user_id) {
-      worldAPI.setAvatar(nextAvatarId).then(() => refreshUser()).catch(() => {
+      api.setAvatar(nextAvatarId).then(() => refreshUser()).catch(() => {
         toast.error('Avatar saved on this device, but could not sync to your account.');
       });
     }
@@ -2625,7 +2486,7 @@ export default function WorldCanvas({
 
   const purchaseAvatar = async (nextAvatarId) => {
     try {
-      const result = await worldAPI.purchaseAvatar(nextAvatarId);
+      const result = await api.purchaseAvatar(nextAvatarId);
       setOwnedAvatarIds(result.owned_avatar_ids || []);
       window.dispatchEvent(new CustomEvent('pl:wallet-updated'));
       toast.success('Avatar unlocked. You can now select it for the map.');
@@ -2666,7 +2527,7 @@ export default function WorldCanvas({
   useEffect(() => {
     const onProgressRefresh = () => {
       if (!previewState) {
-        worldAPI
+        api
           .state()
           .then(setStateAndCountdowns)
           .catch(() => {});
@@ -2701,7 +2562,7 @@ export default function WorldCanvas({
 
     try {
       const response =
-        await worldAPI.reserveTokenUnlock(level);
+        await api.reserveTokenUnlock(level);
 
       const cost = Number(
         response?.token_cost ??
@@ -2718,7 +2579,7 @@ export default function WorldCanvas({
       // Pull fresh authoritative state so the timer lock clears.
       if (!previewState) {
         try {
-          const fresh = await worldAPI.state();
+          const fresh = await api.state();
           setStateAndCountdowns(fresh);
         } catch (error) {
           /* Best effort; server stays authoritative. */
@@ -2799,7 +2660,7 @@ export default function WorldCanvas({
         setStateError('');
 
         const response =
-          await worldAPI.state();
+          await api.state();
 
         if (cancelled) {
           return;
@@ -2865,7 +2726,7 @@ export default function WorldCanvas({
           lastGcBoundaryRefreshRef.current !== nextGcOpenMs
         ) {
           lastGcBoundaryRefreshRef.current = nextGcOpenMs;
-          worldAPI
+          api
             .state()
             .then(setStateAndCountdowns)
             .catch(() => {});
@@ -2876,7 +2737,7 @@ export default function WorldCanvas({
         // the server must confirm that the next level is available.
         if (!previewState && document.visibilityState === 'visible' && Math.floor(currentServerMs / 30000) !==
             Math.floor((currentServerMs - 1000) / 30000)) {
-          worldAPI.state().then(setStateAndCountdowns).catch(() => {});
+          api.state().then(setStateAndCountdowns).catch(() => {});
         }
 
         const levels = worldState?.levels ?? [];
@@ -2899,7 +2760,7 @@ export default function WorldCanvas({
 
         if (anyUnlocked && !previewState) {
           lastUnlockRefreshRef.current = pendingUnlockMs;
-          worldAPI
+          api
             .state()
             .then(setStateAndCountdowns)
             .catch(() => {});
@@ -3024,7 +2885,7 @@ export default function WorldCanvas({
           (item) => Number(item?.championshipNumber ?? item?.number) === targetChampion,
         );
         if (targetIndex >= 0) {
-          viewport.scrollTop = targetIndex * CHAMPIONSHIP_HEIGHT;
+          viewport.scrollTop = targetIndex * sectionHeight;
           ensureSectionVisible(targetChampion);
         }
       }
@@ -3040,6 +2901,7 @@ export default function WorldCanvas({
     currentGlobalLevel,
     isAtJourneyStart,
     virtualSectionRange,
+    sectionHeight,
   ]);
 
   /*
@@ -3454,14 +3316,23 @@ export default function WorldCanvas({
           </strong>
 
           <small>
-            <span>1,000 LEVELS</span>
+            <span>{worldId ? `${normalLevelCount * 100} LEVELS` : '1,000 LEVELS'}</span>
             <span>100 CHAMPIONSHIPS</span>
           </small>
         </div>
 
         <div className="pl2d-total-prize">
           <small>TOTAL PRIZE POOL</small>
-          <strong>{FORMATTED_TOTAL_PRIZE_POOL}</strong>
+          <strong>{worldId
+            ? new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                maximumFractionDigits: 0,
+              }).format(
+                Number(worldState?.starting_champion_prize || 0) * 100
+                + Number(worldState?.champion_prize_increment || 0) * 4950
+              )
+            : FORMATTED_TOTAL_PRIZE_POOL}</strong>
         </div>
 
       </div>
@@ -3521,12 +3392,13 @@ export default function WorldCanvas({
       <div
         className="pl2d-world"
         data-map-theme={mapTheme.theme}
+        data-world-id={worldId || undefined}
         data-map-effects={mapTheme.effects ? 'on' : 'off'}
         style={{
           '--world-zoom': zoom,
         }}
       >
-        <SeasonFinish />
+        <SeasonFinish normalLevelCount={normalLevelCount} />
 
         {virtualizedChampionships.map(
           ({
@@ -3550,8 +3422,9 @@ export default function WorldCanvas({
                   data-championship={championshipNumber}
                   aria-hidden="true"
                   style={{
-                    height: `${CHAMPIONSHIP_HEIGHT}px`,
-                    minHeight: `${CHAMPIONSHIP_HEIGHT}px`,
+                    '--pl-section-h': `${sectionHeight}px`,
+                    height: `${sectionHeight}px`,
+                    minHeight: `${sectionHeight}px`,
                   }}
                 />
               );
@@ -3565,6 +3438,8 @@ export default function WorldCanvas({
                   index
                 }
                 championship={championship}
+                normalLevelCount={normalLevelCount}
+                worldId={worldId}
                 sectionIndex={sectionIndex}
                 worldState={worldState}
                 avatarId={avatarId}
@@ -3583,6 +3458,7 @@ export default function WorldCanvas({
         )}
 
         <SeasonStart
+          normalLevelCount={normalLevelCount}
           avatarId={avatarId}
           showAvatar={
             isAtJourneyStart &&

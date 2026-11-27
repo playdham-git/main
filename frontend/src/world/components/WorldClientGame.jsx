@@ -9,7 +9,7 @@ import '../styles/freeWorldGameV3.css';
 const SERVER_BOARD_GAMES = new Set(['number_sequence', 'colour_match']);
 export const isWorldClientGame = (gameId) => Boolean(gameId && !SERVER_BOARD_GAMES.has(gameId) && GAME_MAP[gameId]);
 
-// Same play card for real Free World (overlay) and Super Admin Preview (inline).
+// Same play card for real Mini World (overlay) and Super Admin Preview (inline).
 export function WorldClientGame({ gameId, config = {}, label, onComplete, onSkip, busy, timerText, timerCaption, practice = false, inline = false, children }) {
   const name = GAME_CATALOG.find((g) => g.id === gameId)?.label || (gameId === 'colour_match' ? 'Colour Match' : gameId);
   const guide = gameExperienceFor(gameId);

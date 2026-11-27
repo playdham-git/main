@@ -11,7 +11,7 @@ export const WelcomeBanner = () => {
       <h3 className="font-display text-xl font-extrabold">Welcome to Playdham!</h3>
       <p className="mt-1 text-sm text-white/70">Pick a world to start playing:</p>
       <div className="mt-3 space-y-2 text-sm">
-        <div className="flex gap-3"><Gift className="h-5 w-5 shrink-0 text-emerald-300" /><span><b>Free World</b> — play map levels for free and climb the leaderboards for prizes.</span></div>
+        <div className="flex gap-3"><Gift className="h-5 w-5 shrink-0 text-emerald-300" /><span><b>Mini World</b> — play map levels for free and climb the leaderboards for prizes.</span></div>
         <div className="flex gap-3"><Trophy className="h-5 w-5 shrink-0 text-[#FFD54A]" /><span><b>Paid World</b> — enter paid leagues with tickets for bigger prize pools.</span></div>
       </div>
       <button type="button" onClick={() => setShow(false)} className="mt-4 w-full rounded-xl bg-[#FFD54A] py-2.5 font-extrabold text-slate-900 hover:brightness-105" data-testid="welcome-banner-got-it">Got it</button>

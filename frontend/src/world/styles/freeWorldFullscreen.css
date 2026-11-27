@@ -1,4 +1,4 @@
-/* Shared full-screen Free World game experience (all GAME_MAP games). */
+/* Shared full-screen Mini World game experience (all GAME_MAP games). */
 .fwv3-overlay,
 .fwv3-fullscreen-game {
   position: fixed !important;

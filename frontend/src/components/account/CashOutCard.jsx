@@ -115,7 +115,7 @@ export default function CashOutCard() {
           </Button>
         )}
         {available <= 0 && config?.enabled && (
-          <p className="text-[11px] text-slate-400 mt-2 text-center">Win Free World championships or refer friends to earn winnings.</p>
+          <p className="text-[11px] text-slate-400 mt-2 text-center">Win Mini World championships or refer friends to earn winnings.</p>
         )}
       </div>
 

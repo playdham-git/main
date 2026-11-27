@@ -225,3 +225,12 @@
 .pl-santa, .pl-santa * { pointer-events: none !important; }
 .pl-santa .pl-santa-mute, .pl-santa .pl-santa-mute * { pointer-events: auto !important; }
 .pl-festive-fx .pl-firework { filter: none; }
+
+/* Prize Worlds: each world has its own stacked India maps (set per section via CSS vars). */
+.pl2d-world[data-world-id] .pl1000-section.pd-prize-map[data-championship]:not(.pl1000-section-placeholder) {
+  background-image: var(--pd-map-bg) !important;
+  background-size: var(--pd-map-size) !important;
+  background-position: var(--pd-map-pos) !important;
+  background-repeat: no-repeat !important;
+  background-color: #0d2a1a;
+}

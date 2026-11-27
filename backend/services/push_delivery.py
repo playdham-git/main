@@ -285,7 +285,7 @@ async def announce_new_contest(db, contest: dict) -> int:
     )
 
 async def process_contest_lifecycle_alerts(db, current_time=None) -> int:
-    """Queue participant start/end alerts and Free World challenge transitions."""
+    """Queue participant start/end alerts and Mini World challenge transitions."""
     if not _vapid_config():
         return 0
     current_time = _as_utc(current_time) or datetime.now(timezone.utc)
@@ -362,7 +362,7 @@ async def process_contest_lifecycle_alerts(db, current_time=None) -> int:
             if row.get('user_id'):
                 await queue_notification_event(
                     db, user_id=row['user_id'], kind=event_kind,
-                    title='Free World challenge is open' if start_due else 'Free World challenge has closed',
+                    title='Mini World challenge is open' if start_due else 'Mini World challenge has closed',
                     body=f'Championship {contest_number} is now available.' if start_due else f'Championship {contest_number} is ending within an hour.',
                     event_id=f'{event_kind}:{contest_number}',
                     target_url='/choose-world',

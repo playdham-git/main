@@ -1,8 +1,8 @@
 """
-Deterministic test scenario for Free World token retry + early unlock.
+Deterministic test scenario for Mini World token retry + early unlock.
 
 Sets up:
-- Active Free World contest #1 (open now; Level 1 available, Level 2 time-locked).
+- Active Mini World contest #1 (open now; Level 1 available, Level 2 time-locked).
 - player1@example.com : Level 1 completed, 350 tokens (success flows).
 - player_broke@example.com : Level 1 completed, 0 tokens (insufficient flows).
 

@@ -42,7 +42,7 @@ DEFINITIONS = {
     'pages_per_session': 'Page views divided by sessions.',
     'registrations': 'Accounts created in the period (server records). Staff and test accounts excluded.',
     'attributed_registrations': 'Registrations linked to a tracked visit within 24h of account creation (first-touch).',
-    'game_start': 'First recorded attempt/session in Free World, Champion, Special Challenge or a paid game score.',
+    'game_start': 'First recorded attempt/session in Mini World, Champion, Special Challenge or a paid game score.',
     'timezone': REPORT_TZ_NAME,
 }
 
@@ -461,7 +461,7 @@ async def _funnel(db, f: dict) -> dict:
     steps = [
         ('visited_site', 'Visited the website', 'visitors', await visitors({}), None),
         ('home', 'Opened Home', 'visitors', await visitors({'page_key': 'home'}), 'visited_site'),
-        ('free_world', 'Opened Free World', 'visitors', await visitors({'page_key': 'free_world'}), 'home'),
+        ('free_world', 'Opened Mini World', 'visitors', await visitors({'page_key': 'free_world'}), 'home'),
         ('champion', 'Opened Champion', 'visitors', champion_opens, 'free_world'),
         ('paid_world', 'Opened Paid World', 'visitors', await visitors({'page_key': 'paid_world'}), 'home'),
         ('challenges', 'Opened Special / Impossible Challenges', 'visitors', await visitors({'page_key': 'special_challenges'}), 'home'),

@@ -1,5 +1,5 @@
 ﻿/**
- * Playdham Free World - Season 1.
+ * Playdham Mini World - Season 1.
  *
  * Data/progression contract only.
  * Existing UI is intentionally untouched.

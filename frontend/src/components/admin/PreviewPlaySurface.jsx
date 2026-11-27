@@ -38,7 +38,7 @@ function ServerMemory({ memory, revealed, known, onClick, level }) {
 
 const Card = ({ children, testId }) => <section className="fwv3-card fwv3-play-card" style={{ maxWidth: 760, width: '100%', margin: '0 auto' }} data-testid={testId}>{children}</section>;
 
-// Super Admin Preview gameplay surface: the same Free World play cards and premium boards players see.
+// Super Admin Preview gameplay surface: the same Mini World play cards and premium boards players see.
 export function PreviewPlaySurface({ gcNumber, levelKey, row, stage, setStage, play, memory, revealed, known, onMemoryClick, onComplete, countdown, quote, demoKey, setDemoKey }) {
   const guide = gameExperienceFor(row.game_id);
   const name = gameLabel(row.game_id);

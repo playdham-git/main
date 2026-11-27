@@ -1,5 +1,5 @@
 """
-Free World Season 1 calendar scheduler.
+Mini World Season 1 calendar scheduler.
 
 Authoritative timing rules:
 
@@ -27,7 +27,7 @@ from datetime import (
 from zoneinfo import ZoneInfo
 
 
-# India launch: the whole Free World calendar runs on Indian Standard Time.
+# India launch: the whole Mini World calendar runs on Indian Standard Time.
 # (Name kept for compatibility with existing imports.)
 LONDON_TZ = ZoneInfo("Asia/Kolkata")
 

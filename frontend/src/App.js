@@ -81,6 +81,8 @@ const MobileTermsPage = lazy(() => import('./pages/legal/MobileTermsPage'));
 const PrizeLeagueWorld = lazy(() => import('./world/PrizeLeagueWorld'));
 const WorldPreview = lazy(() => import('./world/WorldPreview'));
 const FreeWorldLanding = lazy(() => import('./pages/FreeWorldLanding'));
+const PrizeWorld = lazy(() => import('./pages/PrizeWorld'));
+const PrizeWorldAdmin = lazy(() => import('./pages/admin/PrizeWorldAdmin'));
 
 
 
@@ -189,6 +191,9 @@ function AppRouter() {
           path="/world"
           element={<PrizeLeagueWorld />}
         />
+
+        <Route path="/prize-worlds/mini" element={<Navigate to="/world" replace />} />
+        <Route path="/prize-worlds/:worldId" element={<PrizeWorld />} />
 
         <Route
           path="/challenge"
@@ -445,6 +450,8 @@ function AppRouter() {
           path="world-gc-settings"
           element={<RequireSuperAdmin><WorldGCCompetitionAdmin /></RequireSuperAdmin>}
         />
+
+        <Route path="prize-worlds" element={<PrizeWorldAdmin />} />
 
 
         <Route

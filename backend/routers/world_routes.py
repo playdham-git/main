@@ -1,5 +1,5 @@
 """
-Playdham Free World / Champion Contest engine.
+Playdham Mini World / Champion Contest engine.
 
 IMPORTANT:
 - Independent from paid contests, paid tickets and paid game_scores.
@@ -86,7 +86,7 @@ CHAMPION_WINNER_COUNT = 5
 # Token cost to purchase one additional Champion attempt after the
 # free Champion attempt(s) for the contest are used.
 CHAMPION_TOKEN_RETRY_COST = 1
-# Playdham: tokens removed. Every open Free World level and Champion round
+# Playdham: tokens removed. Every open Mini World level and Champion round
 # can be retried without limit, for free.
 FREE_WORLD_UNLIMITED_RETRIES = True
 
@@ -115,7 +115,7 @@ def _serialize_datetime(value):
 
 
 # ---------------------------------------------------------------------------
-# Phase 5 · Server-authoritative Free World activity tracking.
+# Phase 5 · Server-authoritative Mini World activity tracking.
 # Stores last login / visit / gameplay timestamps on the user document.
 # Fire-and-forget: never blocks the caller and never raises on failure.
 # ---------------------------------------------------------------------------
@@ -1413,7 +1413,7 @@ async def update_admin_world_contest(
         raise HTTPException(
             status_code=404,
             detail=(
-                "Seed the Free World holders first."
+                "Seed the Mini World holders first."
             ),
         )
 
@@ -1479,19 +1479,19 @@ async def update_admin_world_contest(
                 if (row.get("time_limit_seconds") != old.get("time_limit_seconds")
                         or new_game.get("timer_mode") != old_game.get("timer_mode")
                         or new_game.get("time_limit_seconds") != old_game.get("time_limit_seconds")):
-                    raise HTTPException(status_code=403, detail="Only Super Admin can manage Free World timing.")
+                    raise HTTPException(status_code=403, detail="Only Super Admin can manage Mini World timing.")
         if "champion_config" in patch:
             old = existing.get("champion_config") or _default_world_champion_config()
             new = patch["champion_config"]
             if (new.get("time_limit_seconds") != old.get("time_limit_seconds")
                     or (new.get("game_config") or {}).get("timer_mode") != (old.get("game_config") or {}).get("timer_mode")
                     or (new.get("game_config") or {}).get("time_limit_seconds") != (old.get("game_config") or {}).get("time_limit_seconds")):
-                raise HTTPException(status_code=403, detail="Only Super Admin can manage Free World timing.")
+                raise HTTPException(status_code=403, detail="Only Super Admin can manage Mini World timing.")
         if "game_config" in patch:
             old_game = existing.get("game_config") or {}
             new_game = patch["game_config"] or {}
             if any(new_game.get(key) != old_game.get(key) for key in ("timer_mode", "time_limit_seconds")):
-                raise HTTPException(status_code=403, detail="Only Super Admin can manage Free World timing.")
+                raise HTTPException(status_code=403, detail="Only Super Admin can manage Mini World timing.")
 
     if (
         "winner_count" in patch
@@ -1501,7 +1501,7 @@ async def update_admin_world_contest(
         raise HTTPException(
             status_code=400,
             detail=(
-                "Free World Champion contests "
+                "Mini World Champion contests "
                 "currently use exactly 5 winners."
             ),
         )
@@ -1624,7 +1624,7 @@ async def activate_admin_world_contest(
         raise HTTPException(
             status_code=404,
             detail=(
-                "Seed the Free World holders first."
+                "Seed the Mini World holders first."
             ),
         )
 
@@ -1670,14 +1670,14 @@ async def activate_admin_world_contest(
         raise HTTPException(
             status_code=409,
             detail=(
-                "Free World Champion contests "
+                "Mini World Champion contests "
                 "must have exactly 5 winners."
             ),
         )
 
     now = _utcnow()
 
-    # --- Free World Season Launch safety guard ---
+    # --- Mini World Season Launch safety guard ---
     # Reuse of this activation endpoint as the authoritative Season
     # Launch requires two protections:
     #   1. Idempotency: a duplicated submit (double-click / retry /
@@ -1954,7 +1954,7 @@ async def update_admin_champion_prize(
         raise HTTPException(
             status_code=404,
             detail=(
-                "Seed the Free World holders first."
+                "Seed the Mini World holders first."
             ),
         )
 
@@ -2650,7 +2650,7 @@ async def admin_world_users(
     champion: Optional[bool] = None,
     qualified: Optional[bool] = None,
 ):
-    """Read-only, server-side paginated Free World user progress for admin
+    """Read-only, server-side paginated Mini World user progress for admin
     monitoring. Reuses world_progress + users. Exposes only safe fields ÃŽâ€œÃƒâ€¡ÃƒÂ¶
     never passwords, tokens, or KYC. Performs NO mutation.
     """
@@ -2830,7 +2830,7 @@ async def admin_world_users(
 # ===========================================================================
 # ADMIN · USER PROGRESS MANAGER (Phase 1)
 # ===========================================================================
-# Manually inspect and edit a single Free World user's progression with
+# Manually inspect and edit a single Mini World user's progression with
 # strict guardrails, atomic writes and a full audit trail.
 #
 # Rules (NON-NEGOTIABLE):
@@ -3094,7 +3094,7 @@ async def admin_edit_user_progress(
     if actor.get("role") not in ("admin", "super_admin"):
         raise HTTPException(
             status_code=403,
-            detail="Only admin or super admin can edit Free World progress.",
+            detail="Only admin or super admin can edit Mini World progress.",
         )
     db = get_db()
 
@@ -3291,7 +3291,7 @@ async def admin_edit_user_progress(
     ):
         raise HTTPException(
             status_code=500,
-            detail="Progress was saved but Free World did not apply it. No success was recorded.",
+            detail="Progress was saved but Mini World did not apply it. No success was recorded.",
         )
 
     audit_entry = {
@@ -3321,11 +3321,11 @@ async def admin_edit_user_progress(
 
 
 # ===========================================================================
-# FREE WORLD PROGRESSION LEVELS Ã¢â‚¬â€ ROYAL VILLAGE
+# MINI WORLD PROGRESSION LEVELS Ã¢â‚¬â€ ROYAL VILLAGE
 # ===========================================================================
 #
 # IMPORTANT:
-# This is the FREE WORLD gameplay configuration.
+# This is the MINI WORLD gameplay configuration.
 #
 # It is NOT related to:
 # - paid contests
@@ -3840,7 +3840,7 @@ def _validate_world_level_config(
                 "initial_free_attempts":
                     free_attempts,
 
-                # Free World V2:
+                # Mini World V2:
                 # after the initial attempts are exhausted,
                 # one free attempt refreshes every 24 hours.
                 "refresh_attempts":
@@ -4779,13 +4779,13 @@ async def _assert_world_level_available(
 
         "contest_not_started":
             (
-                "The current Free World contest "
+                "The current Mini World contest "
                 "has not started yet."
             ),
 
         "contest_closed":
             (
-                "The current Free World contest "
+                "The current Mini World contest "
                 "has already closed."
             ),
     }
@@ -4975,7 +4975,7 @@ async def _effective_level_config_core(
     scheduled_level = next((row for row in (scheduled_gc_config or {}).get("levels", [])
                             if int(row.get("level", 0)) == int(level)), None)
 
-    # Free World V2 locked normal-level game rules.
+    # Mini World V2 locked normal-level game rules.
     #
     # Existing contest/admin configuration may still control the
     # non-game metadata for a level, but old Season 1 game settings
@@ -5025,7 +5025,7 @@ async def _effective_level_config_core(
         elif selected_game == "number_sequence":
             merged["game_id"] = "number_sequence"
 
-    # Normal Free World levels 1-10 default to 3 initial free attempts, but
+    # Normal Mini World levels 1-10 default to 3 initial free attempts, but
     # Admin may override per level via levels_config. Default stays 3.
     _ifa = override.get(
         "initial_free_attempts",
@@ -5048,7 +5048,7 @@ WORLD_COLOUR_PALETTE = [
     {"name": "PALE YELLOW", "hex": "#fff3a3"},
 ]
 
-# Global contests whose Free World game is Colour Match: colours per level 1-10 and for the Champion level.
+# Global contests whose Mini World game is Colour Match: colours per level 1-10 and for the Champion level.
 WORLD_COLOUR_MATCH_CONTESTS = {
     3: {
         "levels": {1: 2, 2: 2, 3: 3, 4: 3, 5: 4, 6: 5, 7: 6, 8: 7, 9: 8, 10: 9},
@@ -5920,7 +5920,7 @@ async def _free_attempt_status(
     level: int,
 ):
     """
-    Free World attempt policy.
+    Mini World attempt policy.
 
     Levels 1-5:
       initial batch defaults to 3 attempts.
@@ -6781,7 +6781,7 @@ async def _consume_world_attempt(
 
 
 # ===========================================================================
-# FREE WORLD STATE
+# MINI WORLD STATE
 # ===========================================================================
 
 FREE_WORLD_AVATAR_IDS = [
@@ -6844,7 +6844,7 @@ async def admin_set_free_world_avatar_catalog(payload: FreeWorldAvatarCatalogInp
     admin = await require_super_admin(request)
     offers = [offer.model_dump() for offer in payload.offers]
     if {offer["avatar_id"] for offer in offers} != set(FREE_WORLD_AVATAR_IDS):
-        raise HTTPException(status_code=422, detail="Include each Free World avatar exactly once")
+        raise HTTPException(status_code=422, detail="Include each Mini World avatar exactly once")
     if any((offer["price_type"] == "free" and offer["price"] != 0)
            or (offer["price_type"] != "free" and offer["price"] <= 0) for offer in offers):
         raise HTTPException(status_code=422, detail="Free avatars must cost 0; paid avatars need a positive price")
@@ -6881,7 +6881,7 @@ async def purchase_free_world_avatar(avatar_id: str, request: Request):
 
         await _apply_tx_idempotent(
             db, user["user_id"], "spend", -price,
-            note=f"Free World avatar purchase: {avatar_id}",
+            note=f"Mini World avatar purchase: {avatar_id}",
             ref_order_id=f"free-world-avatar:{avatar_id}",
             bonus_only=offer.get("price_type") == "bonus_tokens",
             bonus_limit=price if offer.get("price_type") == "bonus_tokens" else 0,
@@ -8399,7 +8399,7 @@ async def free_world_session_submit(
 
 
 # ===========================================================================
-# FREE WORLD Ã¢â‚¬â€ CHAMPION CONTEST GAMEPLAY
+# MINI WORLD Ã¢â‚¬â€ CHAMPION CONTEST GAMEPLAY
 # ===========================================================================
 #
 # GLOBAL CONTEST NUMBER:
@@ -8654,7 +8654,7 @@ async def _champion_attempt_status(
       3 official Champion attempts per GLOBAL contest.
 
     We can make this fully admin-configurable in the
-    Free World admin panel later.
+    Mini World admin panel later.
     """
     if FREE_WORLD_UNLIMITED_RETRIES:
         return {
@@ -10624,7 +10624,7 @@ async def champion_my_history(
 
 
 class WorldTokenRetryInput(BaseModel):
-    # Levels 1-11 = normal Free World levels.
+    # Levels 1-11 = normal Mini World levels.
     # Level 0 = Champion retry sentinel used by the frontend
     # and handled explicitly by reserve_world_token_retry().
     level: int = Field(
@@ -11173,9 +11173,9 @@ async def reserve_world_token_retry(
         "spend",
         -float(token_cost),
         note=(
-            "Free World Champion token retry"
+            "Mini World Champion token retry"
             if level == 0
-            else f"Free World Level {level} token retry"
+            else f"Mini World Level {level} token retry"
         ),
         ref_order_id=
             reservation_id,
@@ -11685,7 +11685,7 @@ async def reserve_world_level_unlock(
         "spend",
         -float(token_cost),
         note=(
-            f"Free World Level {level} "
+            f"Mini World Level {level} "
             f"early unlock"
         ),
         ref_order_id=
@@ -11898,7 +11898,7 @@ async def free_world_level_attempt_summary(
 #   6. order total is greater than zero
 #   7. matching paid contest exists
 #   8. paid entry occurred inside the applicable
-#      Free World GLOBAL contest window
+#      Mini World GLOBAL contest window
 #
 # This is deliberately fail-closed. Missing/legacy evidence does
 # not silently qualify the player.
@@ -13908,7 +13908,7 @@ async def continue_after_champion(
 
 
 # ===========================================================================
-# FREE WORLD - LEVEL ACCESS / TIMING
+# MINI WORLD - LEVEL ACCESS / TIMING
 # ===========================================================================
 
 

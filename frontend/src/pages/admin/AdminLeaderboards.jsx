@@ -134,7 +134,7 @@ export default function AdminLeaderboards() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900">All Leaderboards</h1>
-          <p className="mt-1 text-sm text-slate-500">Free World championship scores.</p>
+          <p className="mt-1 text-sm text-slate-500">Mini World championship scores.</p>
         </div>
         <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
           <ShieldCheck className="h-4 w-4 text-emerald-700" />
@@ -147,7 +147,7 @@ export default function AdminLeaderboards() {
           Championship
           <select value={contestId} onChange={(event) => setContestId(event.target.value)} disabled={loadingSources} className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium normal-case tracking-normal text-slate-800">
             <option value="">{loadingSources ? 'Loading contests…' : 'Select a contest'}</option>
-            {contestOptions.map((contest) => <option key={contest.contest_number} value={contest.contest_number}>Free World contest {contest.contest_number} · {contest.status || 'unknown'}</option>)}
+            {contestOptions.map((contest) => <option key={contest.contest_number} value={contest.contest_number}>Mini World contest {contest.contest_number} · {contest.status || 'unknown'}</option>)}
           </select>
         </label>
         {Boolean(contestId) && <label className="min-w-52 flex-1 text-xs font-bold uppercase tracking-wide text-slate-500">

@@ -5,7 +5,7 @@ import { Gamepad2, Globe2, Home, Trophy } from 'lucide-react';
 const ITEMS = [
   { to: '/', label: 'Home', Icon: Home, testid: 'quick-nav-home' },
   { to: '/games', label: 'Free Games', Icon: Gamepad2, testid: 'quick-nav-free-games' },
-  { to: '/world', label: 'Free World', Icon: Globe2, testid: 'quick-nav-free-world' },
+  { to: '/world', label: 'Mini World', Icon: Globe2, testid: 'quick-nav-free-world' },
   { to: '/challenge', label: 'Challenges', Icon: Trophy, testid: 'quick-nav-challenges' },
 ];
 

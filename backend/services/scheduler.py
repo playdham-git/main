@@ -17,7 +17,7 @@ async def _tick(db):
     now = datetime.now(timezone.utc)
     # Paid World contests are never auto-drawn; draws run only from Production Panel > Draw Studio.
 
-    # Free World Season 1 uses the same 60-second scheduler.
+    # Mini World Season 1 uses the same 60-second scheduler.
     # This does not create a second background task.
     try:
         from routers.world_gc_live_routes import is_world_paused
@@ -28,7 +28,7 @@ async def _tick(db):
             )
     except Exception as e:  # noqa: BLE001
         log.exception(
-            "[scheduler] Free World tick failed: %s",
+            "[scheduler] Mini World tick failed: %s",
             e,
         )
 
@@ -40,6 +40,14 @@ async def _tick(db):
             log.info('[scheduler] future GC level finalizations: %s', result)
     except Exception as e:  # noqa: BLE001
         log.exception('[scheduler] future GC finalization failed: %s', e)
+
+    try:
+        from services.prize_world_scheduler import tick_prize_worlds
+        result = await tick_prize_worlds(db, now=now)
+        if result["completed"] or result["created"]:
+            log.info("[scheduler] Prize World championships: %s", result)
+    except Exception as e:  # noqa: BLE001
+        log.exception("[scheduler] Prize World tick failed: %s", e)
 
     # Bonus-token expiry: idempotent, also enforced lazily on wallet reads and spends.
     try:

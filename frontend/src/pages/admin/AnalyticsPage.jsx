@@ -86,7 +86,7 @@ export default function AnalyticsPage() {
       {tab === 'worlds' && <>
         <div className="flex flex-wrap gap-2 rounded-lg border border-slate-200 bg-white p-3">
           <select aria-label="World" value={worldFilter} onChange={(event) => setWorldFilter(event.target.value)} className="h-9 rounded-md border border-slate-200 px-3 text-sm">
-            <option value="all">All worlds</option><option value="free_world">Free World</option>
+            <option value="all">All worlds</option><option value="free_world">Mini World</option>
             <option value="paid_world">Paid World</option><option value="impossible_challenges">Impossible Challenges</option>
           </select>
           <input aria-label="Contest filter" value={contestFilter} onChange={(event) => setContestFilter(event.target.value)} placeholder="Contest ID" className="h-9 rounded-md border border-slate-200 px-3 text-sm" />

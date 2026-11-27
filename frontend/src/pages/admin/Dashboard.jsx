@@ -75,7 +75,7 @@ export default function Dashboard() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-black text-slate-900">Operations dashboard</h1>
-          <p className="text-sm text-slate-500">Paid World, Free World, Impossible Challenges, acquisition, and revenue performance.</p>
+          <p className="text-sm text-slate-500">Paid World, Mini World, Impossible Challenges, acquisition, and revenue performance.</p>
         </div>
         <PeriodFilter period={period} onChange={setPeriod} />
       </div>
@@ -138,7 +138,7 @@ export default function Dashboard() {
 
         <div className="bg-white rounded-2xl border border-slate-100 p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-display font-bold text-slate-900">Free World</h3>
+            <h3 className="font-display font-bold text-slate-900">Mini World</h3>
             <span className="rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">Free</span>
           </div>
           <div className="grid sm:grid-cols-2 gap-3">

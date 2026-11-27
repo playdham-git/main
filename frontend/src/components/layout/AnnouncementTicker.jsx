@@ -9,7 +9,7 @@ import { api, contestsAPI } from '../../lib/api';
  * ONE component, ONE set of styles — reused everywhere so every ticker is
  * visually identical. Only the CONTENT differs, controlled by `mode`:
  *   - mode="promo"   (default): the existing promo announcements (Paid World).
- *   - mode="winners" (Free World): the latest FINALIZED Championship winners
+ *   - mode="winners" (Mini World): the latest FINALIZED Championship winners
  *     from the existing paid-winners endpoint. Uses the winner's CURRENT public
  *     display name (never internal/admin names) and the stored prize amount as
  *     the source of truth. Falls back to the same promo messages when no
@@ -17,7 +17,7 @@ import { api, contestsAPI } from '../../lib/api';
  */
 const PROMO_ITEMS = [
   { icon: '🎉', text: '100+ Free Games — No Deposit Needed' },
-  { icon: '⚡', text: 'Climb the Free World and Win Real Cash' },
+  { icon: '⚡', text: 'Climb the Mini World and Win Real Cash' },
   { icon: '🏆', text: 'Refer Friends, Earn Winnings' },
   { icon: '✨', text: 'Unlimited levels in every game — play free, every day' },
 ];

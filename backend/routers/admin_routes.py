@@ -109,14 +109,14 @@ async def admin_free_world_leaderboard(contest_number: int, request: Request, li
     from auth import require_super_admin
     await require_super_admin(request)
     if not 1 <= contest_number <= 100:
-        raise HTTPException(status_code=400, detail='Invalid Free World contest number')
+        raise HTTPException(status_code=400, detail='Invalid Mini World contest number')
     from deps import get_db
     db = get_db()
     contest = await db.world_global_contests.find_one(
         {'season_id': 'season-1', 'contest_number': contest_number}, {'_id': 0},
     )
     if not contest:
-        raise HTTPException(status_code=404, detail='Free World contest not found')
+        raise HTTPException(status_code=404, detail='Mini World contest not found')
     pipeline = [
         {'$match': {'season_id': 'season-1', 'global_contest_number': contest_number, 'eligible': True}},
         {'$set': {'effective_duration_ms': {'$ifNull': ['$duration_ms_override', '$duration_ms']}}},
@@ -265,9 +265,9 @@ async def override_free_world_leaderboard_time(score_id: str, payload: dict, req
 async def admin_free_world_level_leaderboard(contest_number: int, level: int, request: Request, limit: int = 1000):
     await _require_role(request, ['super_admin'])
     if not 1 <= contest_number <= 100:
-        raise HTTPException(status_code=400, detail='Invalid Free World Championship')
+        raise HTTPException(status_code=400, detail='Invalid Mini World Championship')
     if not 1 <= level <= 10:
-        raise HTTPException(status_code=400, detail='Invalid Free World level')
+        raise HTTPException(status_code=400, detail='Invalid Mini World level')
     from deps import get_db
     db = get_db()
     rows = await db.world_gc_level_bests.aggregate([
@@ -295,7 +295,7 @@ async def admin_free_world_level_leaderboard(contest_number: int, level: int, re
 async def override_free_world_level_time(contest_number: int, level: int, user_id: str, payload: dict, request: Request):
     admin = await _require_role(request, ['super_admin'])
     if not 1 <= contest_number <= 100 or not 1 <= level <= 10:
-        raise HTTPException(status_code=400, detail='Invalid Free World Championship or level')
+        raise HTTPException(status_code=400, detail='Invalid Mini World Championship or level')
     duration_ms = payload.get('duration_ms')
     reason = str(payload.get('reason') or '').strip()
     if isinstance(duration_ms, bool) or not isinstance(duration_ms, int) or not 100 <= duration_ms <= 1200000:
@@ -553,8 +553,8 @@ async def dashboard_recent_activity(request: Request, period: str = '30d', limit
                   query={'kind': 'wallet_topup', 'payment_status': 'paid', 'currency': 'gbp'},
                   amount_field='amount_received_pence', amount_unit='pence', reference_field='session_id', title_by_row=True)
     await collect('game_scores', 'paid_world_play', 'Paid World game played', reference_field='contest_id')
-    await collect('world_level_attempts', 'free_world_play', 'Free World level played', reference_field='attempt_id')
-    await collect('world_champion_scores', 'free_world_champion', 'Free World champion played',
+    await collect('world_level_attempts', 'free_world_play', 'Mini World level played', reference_field='attempt_id')
+    await collect('world_champion_scores', 'free_world_champion', 'Mini World champion played',
                   field='submitted_at', reference_field='global_contest_number')
     await collect('special_challenge_attempts', 'challenge_play', 'Impossible Challenge played',
                   field='started_at', reference_field='attempt_id')
@@ -562,7 +562,7 @@ async def dashboard_recent_activity(request: Request, period: str = '30d', limit
     transaction_titles = {
         'topup': 'Top-up',
         'paid_prize_cash': 'Paid World cash prize credited', 'paid_prize_bonus': 'Winning Bonus Tokens credited',
-        'champion_prize': 'Free World prize credited', 'championship_prize': 'Free World prize credited',
+        'champion_prize': 'Mini World prize credited', 'championship_prize': 'Mini World prize credited',
         'winnings': 'Winning Tokens credited', 'signup_bonus': 'Signup bonus credited',
         'referral_bonus': 'Referral bonus credited', 'referral': 'Referral bonus credited',
         'bonus_grant': 'Bonus tokens credited', 'influencer_bonus': 'Influencer bonus credited',

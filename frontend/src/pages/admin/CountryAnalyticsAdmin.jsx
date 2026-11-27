@@ -11,7 +11,7 @@ const GROUPS = [
     ['registration_attempts', 'Reg. attempts'], ['users_new', 'Registrations'], ['signup_conversion_pct', 'Conversion %']]],
   ['Users', [['users_total', 'Total'], ['users_active', 'Active'], ['users_new', 'New'], ['users_returning', 'Returning'],
     ['email_verified', 'Email verified'], ['phone_verified', 'Phone verified']]],
-  ['Games & Contests', [['free_world_plays', 'Free World plays'], ['game_completions', 'Completions'], ['contest_entries', 'FW contest entries'], ['tickets_purchased', 'Tickets']]],
+  ['Games & Contests', [['free_world_plays', 'Mini World plays'], ['game_completions', 'Completions'], ['contest_entries', 'FW contest entries'], ['tickets_purchased', 'Tickets']]],
   ['Wallet & Revenue', [['token_topups', 'Top-ups'], ['bonus_tokens', 'Bonus tokens'], ['ticket_spending', 'Spending'], ['winnings', 'Winnings'], ['withdrawals', 'Withdrawals']]],
   ['OTP', [['sms_otp_sent', 'SMS OTP sent']]],
 ];
@@ -42,7 +42,7 @@ function ExportPanel() {
         <Input type="date" value={f.end} onChange={(e) => set('end', e.target.value)} data-testid="export-end" />
         <select className={sel} value={f.activity_days} onChange={(e) => set('activity_days', e.target.value)} data-testid="export-activity"><option value="">Any activity</option><option value="7">Active last 7 days</option><option value="30">Active last 30 days</option></select>
         <select className={sel} value={f.permission} onChange={(e) => set('permission', e.target.value)} data-testid="export-permission"><option value="">Any access</option>
-          <option value="allow_paid_contests">Can enter paid contests</option><option value="allow_free_world_prizes">Can win Free World prizes</option>
+          <option value="allow_paid_contests">Can enter paid contests</option><option value="allow_free_world_prizes">Can win Mini World prizes</option>
           <option value="allow_promo_draws">Can enter promo draws</option><option value="allow_wallet_topups">Can top up</option><option value="allow_prize_claims">Can claim prizes</option></select>
       </div>
       <Button onClick={download} className="mt-3 bg-[#1BD961] text-white" data-testid="export-download"><Download className="mr-1 h-4 w-4" />Download CSV</Button>

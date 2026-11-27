@@ -8175,13 +8175,13 @@
   position: relative !important;
   width: 100% !important;
 
-  min-height: 3500px !important;
-  height: 3500px !important;
+  min-height: var(--pl-section-h, 3500px) !important;
+  height: var(--pl-section-h, 3500px) !important;
 
   overflow: hidden !important;
 
   content-visibility: auto;
-  contain-intrinsic-size: 1px 3500px;
+  contain-intrinsic-size: 1px var(--pl-section-h, 3500px);
 }
 
 
@@ -8471,13 +8471,13 @@
 
   .pl1000-section {
     min-height:
-      3500px !important;
+      var(--pl-section-h, 3500px) !important;
 
     height:
-      3500px !important;
+      var(--pl-section-h, 3500px) !important;
 
     contain-intrinsic-size:
-      1px 3500px !important;
+      1px var(--pl-section-h, 3500px) !important;
   }
 
   .pl1000-road-shadow {
@@ -12182,7 +12182,7 @@
 
 
 /* =========================================================
-   FREE WORLD TOKEN HUD (header balance chip)
+   MINI WORLD TOKEN HUD (header balance chip)
    ========================================================= */
 
 .pl2d-token-hud {
@@ -12837,7 +12837,7 @@
 
 
 /* =========================================================
-   FREE WORLD PROGRESSION AVATAR - VISIBILITY FIX
+   MINI WORLD PROGRESSION AVATAR - VISIBILITY FIX
    ========================================================= */
 
 .pl1000-progress-avatar {
@@ -12857,7 +12857,7 @@
 
 
 /* =========================================================
-   FREE WORLD AVATAR - ALWAYS ABOVE MAP / CHAMPION CARD
+   MINI WORLD AVATAR - ALWAYS ABOVE MAP / CHAMPION CARD
    ========================================================= */
 
 .pl1000-progress-avatar {
@@ -12903,7 +12903,7 @@
 
 
 /* =========================================================
-   FREE WORLD GLOBAL LEADERBOARD - FINAL CLEAN LIGHT UI
+   MINI WORLD GLOBAL LEADERBOARD - FINAL CLEAN LIGHT UI
    ========================================================= */
 
 .pl-world-lb-shell.pl-world-lb-global {
@@ -13887,6 +13887,6 @@
 }
 
 
-/* ===== END FREE WORLD GLOBAL LEADERBOARD - FINAL CLEAN LIGHT UI ===== */
+/* ===== END MINI WORLD GLOBAL LEADERBOARD - FINAL CLEAN LIGHT UI ===== */
 
 

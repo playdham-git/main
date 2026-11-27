@@ -36,7 +36,7 @@ export default function FreeWorldAvatarCatalog() {
     <section className="rounded-2xl border border-slate-200 bg-white p-5" data-testid="free-world-avatar-catalog-admin">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-extrabold text-slate-900">Free World Avatars</h2>
+          <h2 className="text-lg font-extrabold text-slate-900">Mini World Avatars</h2>
           <p className="mt-1 text-xs text-slate-500">Release characters and set each offer to free, Bonus Tokens, or wallet tokens.</p>
         </div>
         <span className="rounded-lg bg-slate-100 px-3 py-2 text-sm font-bold text-slate-700" data-testid="free-world-avatar-release-count">{releasedCount} / {FREE_WORLD_AVATARS.length} available</span>

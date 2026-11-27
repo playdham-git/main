@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Bot, Send, LoaderCircle, UserRound, TicketPlus } from 'lucide-react';
 import { supportAPI } from '../../lib/api';
 
-const WELCOME = "Hi! 👋 I'm your Playdham AI Assistant. I can help with games, contests, Free World, leaderboards, wallets, prizes and account questions. What do you need help with?";
+const WELCOME = "Hi! 👋 I'm your Playdham AI Assistant. I can help with games, contests, Mini World, leaderboards, wallets, prizes and account questions. What do you need help with?";
 const CATEGORIES = [
   ['account', 'Account'], ['payment', 'Payment'], ['ticket', 'Tickets / Draws'],
-  ['game', 'Games'], ['kyc', 'Verification'], ['free_world', 'Free World'],
+  ['game', 'Games'], ['kyc', 'Verification'], ['free_world', 'Mini World'],
   ['leaderboard', 'Leaderboards'], ['wallet', 'Wallet'], ['other', 'Other'],
 ];
 const stamp = value => new Date(value).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });

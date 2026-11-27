@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Users, Trophy, BarChart3, LogOut, Shield, Settings as SettingsIcon, ShieldCheck, Wallet as WalletIcon, Gamepad2, Menu, X, ClipboardList, FileText, Building2, Gift, Banknote, Bell, Medal, LifeBuoy, Handshake, CalendarCog, Megaphone, Globe2 } from 'lucide-react';
+import { LayoutDashboard, Users, Trophy, Crown, BarChart3, LogOut, Shield, Settings as SettingsIcon, ShieldCheck, Wallet as WalletIcon, Gamepad2, Menu, X, ClipboardList, FileText, Building2, Gift, Banknote, Bell, Medal, LifeBuoy, Handshake, CalendarCog, Megaphone, Globe2 } from 'lucide-react';
 import Package from 'lucide-react/dist/esm/icons/package';
 import ShoppingBag from 'lucide-react/dist/esm/icons/shopping-bag';
 import CreditCard from 'lucide-react/dist/esm/icons/credit-card';
@@ -28,8 +28,9 @@ const LINKS = [
    { to: '/admin/leaderboards', label: 'All Leaderboards', icon: Medal },
    { to: '/admin/cash-out', label: 'Cash Out', icon: Banknote },
  ] },
- { group: 'Free World', items: [
-   { to: '/admin/free-world', label: 'Free World', icon: Trophy },
+ { group: 'Mini World', items: [
+   { to: '/admin/free-world', label: 'Mini World', icon: Trophy },
+   { to: '/admin/prize-worlds', label: 'Prize Worlds', icon: Crown },
    { to: '/admin/world-gc-settings', label: 'GC Competition Settings', icon: CalendarCog, superOnly: true },
   { to: '/admin/leaderboards', label: 'Leaderboard', icon: Medal, superOnly: true },
    { to: '/admin/special-challenge', label: 'Special Challenge', icon: Trophy },

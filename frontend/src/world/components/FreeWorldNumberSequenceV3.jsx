@@ -192,6 +192,8 @@ export default function FreeWorldNumberSequenceV3({
   onStageChange,
   onClose,
   onFinished,
+  api = worldAPI,
+  contestApi = worldContestAPI,
 }) {
   const level =
     levelData?.level || {};
@@ -441,7 +443,7 @@ export default function FreeWorldNumberSequenceV3({
       async () => {
         try {
           const response =
-            await worldAPI
+            await api
               .attemptSummary(
                 Number(
                   selectedLevel?.level,
@@ -486,7 +488,7 @@ export default function FreeWorldNumberSequenceV3({
       async () => {
         try {
           if (guestMode) {
-            const setting = await worldAPI.demoSettings();
+            const setting = await api.demoSettings();
             const limit = Math.max(0, Number(setting.attempts_per_level_per_game ?? 1));
             const key = `pl-demo-used:${level?.game_id || 'game'}:${championMode ? 'champion' : Number(selectedLevel?.level || 0)}`;
             const used = JSON.parse(window.localStorage.getItem(key) || '[]');
@@ -495,7 +497,7 @@ export default function FreeWorldNumberSequenceV3({
             }
             window.localStorage.setItem(key, JSON.stringify([...used, new Date().toISOString()]));
           } else {
-            await worldAPI.claimDemo(
+            await api.claimDemo(
               Number(selectedLevel?.level || level?.level || 0),
               String(level?.game_id || 'unknown'),
               Number(level?.champion_stage || championMeta?.stage || 0),
@@ -791,9 +793,9 @@ export default function FreeWorldNumberSequenceV3({
       try {
         const response =
           championMode
-            ? await worldContestAPI
+            ? await contestApi
                 .startChampionSession()
-            : await worldAPI
+            : await api
                 .startSession(
                   Number(
                     selectedLevel?.level,
@@ -905,11 +907,11 @@ export default function FreeWorldNumberSequenceV3({
 
           const response =
             championMode
-              ? await worldContestAPI
+              ? await contestApi
                   .beginChampionSession(
                     session?.session_id,
                   )
-              : await worldAPI
+              : await api
                   .beginSession(
                     session?.session_id,
                   );
@@ -1053,7 +1055,7 @@ if (
 
         const response =
           championMode
-            ? await worldContestAPI
+            ? await contestApi
                 .submitChampionSession({
                   session_id:
                     session.session_id,
@@ -1071,7 +1073,7 @@ if (
 
                   telemetry: gameplayTelemetrySnapshot(),
                 })
-            : await worldAPI
+            : await api
                 .submitSession({
                   session_id:
                     session.session_id,
@@ -1117,7 +1119,7 @@ if (
           } else {
             try {
               const summary =
-                await worldAPI
+                await api
                   .attemptSummary(
                     Number(
                       selectedLevel?.level,
@@ -1391,7 +1393,7 @@ if (
 
       try {
         const response =
-          await worldAPI
+          await api
             .reserveTokenRetry(
               championMode
                 ? 0

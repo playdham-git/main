@@ -1,4 +1,4 @@
-"""Separate, opt-in configuration and gameplay for future Free World GCs."""
+"""Separate, opt-in configuration and gameplay for future Mini World GCs."""
 from __future__ import annotations
 
 import secrets
@@ -281,7 +281,7 @@ class ActivateFutureGCInput(BaseModel):
 @admin_router.post("/competitions/{gc_number}/schedule")
 async def schedule_future_gc_model(gc_number: int, payload: ScheduleFutureGCInput, request: Request):
     await require_super_admin(request)
-    raise HTTPException(status_code=410, detail="Schedules come only from the Free World scheduler. Use Apply to Future GC.")
+    raise HTTPException(status_code=410, detail="Schedules come only from the Mini World scheduler. Use Apply to Future GC.")
 
 
 @admin_router.post("/competitions/{gc_number}/activate")

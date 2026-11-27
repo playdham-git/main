@@ -40,7 +40,7 @@ export default function DashboardUserStats({ period }) {
         <Tile testid="stat-total-users" label="Registered users" value={n(users.registered_total)} sub="as of period end" />
         <Tile testid="stat-signups" label="New signups" value={n(users.signups)} sub="in period" />
         <Tile testid="stat-active" label="Active users" value={n(users.active)} sub="unique, in period" />
-        <Tile testid="stat-free-world" label="Free World players" value={n(worlds.free_world?.participants)} sub="in period" />
+        <Tile testid="stat-free-world" label="Mini World players" value={n(worlds.free_world?.participants)} sub="in period" />
         <Tile testid="stat-paid-world" label="Paid World players" value={n(worlds.paid_world?.participants)} sub="in period" />
         <Tile testid="stat-challenges" label="Challenge players" value={n(worlds.impossible_challenges?.participants)} sub="in period" />
         <Tile testid="stat-paid-entries" label="Paid contest entries" value={n(worlds.paid_world?.entries)} sub="in period" />

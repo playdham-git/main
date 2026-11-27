@@ -842,6 +842,72 @@ export const worldAPI = {
 
 };
 
+export const prizeWorldsAPI = {
+  list: () => api.get('/prize-worlds').then(r => r.data),
+  get: (worldId) => api.get(`/prize-worlds/${encodeURIComponent(worldId)}`).then(r => r.data),
+  start: (worldId, payload) => api.post(`/prize-worlds/${encodeURIComponent(worldId)}/session/start`, payload).then(r => r.data),
+  submit: (worldId, payload) => api.post(`/prize-worlds/${encodeURIComponent(worldId)}/session/submit`, payload).then(r => r.data),
+  leaderboard: (worldId, params) => api.get(`/prize-worlds/${encodeURIComponent(worldId)}/leaderboard`, { params }).then(r => r.data),
+  monthlyLeaderboard: (worldId, month) => api.get(`/prize-worlds/${encodeURIComponent(worldId)}/monthly-leaderboard`, { params: { month } }).then(r => r.data),
+  adminSettings: () => api.get('/admin/prize-worlds/settings').then(r => r.data),
+  saveSettings: (worldId, config) => api.put(`/admin/prize-worlds/settings/${encodeURIComponent(worldId)}`, config).then(r => r.data),
+  launch: (worldId, payload) => api.post(`/admin/prize-worlds/settings/${encodeURIComponent(worldId)}/launch`, payload).then(r => r.data),
+  launchAll: (payload) => api.post('/admin/prize-worlds/launch-all', payload).then(r => r.data),
+  reset: (worldId, name) => api.post(`/admin/prize-worlds/settings/${encodeURIComponent(worldId)}/reset`, {
+    confirmation: `RESET ${String(name).toUpperCase()}`,
+  }).then(r => r.data),
+  forWorld: (worldId) => {
+    const base = `/prize-worlds/${encodeURIComponent(worldId)}`;
+    const championship = () => api.get(base).then(r => r.data?.championship?.championship_number);
+    return {
+      state: () => api.get(`${base}/state`).then(r => r.data),
+      level: (level) => api.get(`${base}/level/${level}`).then(r => r.data),
+      attemptSummary: (level) => api.get(`${base}/attempts/${level}`).then(r => r.data),
+      startSession: async (level) => {
+        const championship_number = await championship();
+        return api.post(`${base}/session/start`, { championship_number, level }).then(r => r.data);
+      },
+      beginSession: (session_id) => api.post(`${base}/session/begin`, { session_id }).then(r => r.data),
+      submitSession: (payload) => api.post(`${base}/session/submit`, payload).then(r => r.data),
+      startChampionSession: async () => {
+        const championship_number = await championship();
+        return api.post(`${base}/session/start`, { championship_number, level: 'champion' }).then(r => r.data);
+      },
+      beginChampionSession: (session_id) => api.post(`${base}/session/begin`, { session_id }).then(r => r.data),
+      submitChampionSession: (payload) => api.post(`${base}/session/submit`, payload).then(r => r.data),
+      championStatus: async () => ({ attempts: { free_attempts_available: 1, total_attempts_available: 1, unlimited_free_attempts: true } }),
+      demoSettings: () => Promise.resolve({ attempts_per_level_per_game: 1 }),
+      claimDemo: () => Promise.resolve({ ok: true }),
+      unlimitedGames: () => Promise.resolve({ enabled: false }),
+      uiTheme: worldAPI.uiTheme,
+      mapTheme: worldAPI.mapTheme,
+      avatarCatalog: worldAPI.avatarCatalog,
+      setAvatar: worldAPI.setAvatar,
+      purchaseAvatar: worldAPI.purchaseAvatar,
+      reserveTokenUnlock: () => Promise.reject(new Error('Token unlock is disabled in Prize Worlds')),
+      championLeaderboard: async (championshipNumber) => {
+        const number = championshipNumber || await championship();
+        const [board, world] = await Promise.all([
+          api.get(`${base}/leaderboard`, { params: { championship_number: number, level: 'champion' } }).then(r => r.data),
+          api.get(base).then(r => r.data),
+        ]);
+        return {
+          ...board,
+          contest: {
+            contest_number: number,
+            name: world?.name,
+            end_at: world?.championship?.schedule?.champion?.closes_at,
+          },
+          champion_prize: world?.championship?.champion_prize,
+          rank_prizes: world?.championship?.config_snapshot?.champion_rank_prizes?.map(weight =>
+            Math.round((world?.championship?.champion_prize || 0) * Number(weight || 0) * 100) / 100
+          ),
+        };
+      },
+    };
+  },
+};
+
 export const practiceAPI = {
   leaderboard: (gameId, limit = 20) => api.get('/games/practice/leaderboard', { params: { game_id: gameId || undefined, limit } }).then(r => r.data),
   event: (game_id, level, outcome) => api.post('/games/practice/event', { game_id, level, outcome }).catch(() => {}),

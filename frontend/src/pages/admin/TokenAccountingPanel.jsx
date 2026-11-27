@@ -11,10 +11,10 @@ const CATEGORIES = [
 const SOURCES = [
   ['all', 'All sources'], ['topup', 'Top-ups'], ['signup', 'Signup'], ['referral', 'Referral'],
   ['admin', 'Admin grants'], ['influencer', 'Influencer'], ['promotion', 'Promotion'],
-  ['free_world', 'Free World'], ['paid_world', 'Paid World'], ['impossible_challenges', 'Impossible Challenges'],
+  ['free_world', 'Mini World'], ['paid_world', 'Paid World'], ['impossible_challenges', 'Impossible Challenges'],
   ['cashout', 'Cashouts'], ['refund', 'Refunds'], ['admin_adjustment', 'Admin adjustments'],
 ];
-const WORLDS = [['all', 'All worlds'], ['free_world', 'Free World'], ['paid_world', 'Paid World'], ['impossible_challenges', 'Impossible Challenges']];
+const WORLDS = [['all', 'All worlds'], ['free_world', 'Mini World'], ['paid_world', 'Paid World'], ['impossible_challenges', 'Impossible Challenges']];
 const number = (value) => value == null ? 'Unavailable' : Number(value).toLocaleString(undefined, { maximumFractionDigits: 2 });
 const dateText = (value) => value ? new Date(value).toLocaleString() : '—';
 

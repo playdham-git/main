@@ -4,7 +4,7 @@ import WinnersGallery from '../components/home/WinnersGallery';
 import Reviews from '../components/home/Reviews';
 import TrustBadges from '../components/home/TrustBadges';
 import InstallPrompt from '../world/components/InstallPrompt';
-import GameArena from './GameArena';
+import PrizeWorlds from '../components/home/PrizeWorlds';
 
 // Playdham home: banner sliders, recent winners, quick navigation and the
 // free games grid (in place of the old draws / contests sections).
@@ -18,9 +18,7 @@ export default function Home() {
 
         <WinnersGallery title="Recent Winners" />
 
-        <section data-testid="home-free-games">
-          <GameArena />
-        </section>
+        <PrizeWorlds />
 
         <Reviews />
 

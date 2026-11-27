@@ -43,9 +43,9 @@ HOME_DIAL_PREFIX = '+91'
 
 PERMISSIONS = [
     ('allow_registration', 'Registration'), ('allow_login', 'Login'), ('allow_browsing', 'Website browsing'),
-    ('allow_free_games', 'Free World non-prize games'), ('allow_leaderboards', 'Leaderboard viewing'),
+    ('allow_free_games', 'Mini World non-prize games'), ('allow_leaderboards', 'Leaderboard viewing'),
     ('allow_paid_browsing', 'Paid World browsing'), ('allow_paid_contests', 'Paid contest participation'),
-    ('allow_free_world_prizes', 'Free World prize participation'), ('allow_promo_draws', 'Promotional draw participation'),
+    ('allow_free_world_prizes', 'Mini World prize participation'), ('allow_promo_draws', 'Promotional draw participation'),
     ('allow_wallet_topups', 'Wallet top-ups'), ('allow_prize_claims', 'Prize claims / withdrawals'),
     ('require_email_otp', 'Require email OTP'), ('require_phone_otp', 'Require phone OTP'),
 ]

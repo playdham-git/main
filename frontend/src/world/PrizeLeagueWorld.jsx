@@ -37,6 +37,7 @@ import WorldAlertPopup from './components/WorldAlertPopup';
 import {
   useEffect,
   useState,
+  useMemo,
 } from 'react';
 
 import WorldCanvas
@@ -54,6 +55,7 @@ import FreeWorldNumberSequence
 
 import './styles/world.css';
 import { ChampionStage } from './components/ChampionStage';
+import { prizeWorldsAPI } from '../lib/api';
 
 
 function dispatchWorldEvent(name) {
@@ -62,10 +64,17 @@ function dispatchWorldEvent(name) {
   );
 }
 
-export default function PrizeLeagueWorld() {
+export default function PrizeLeagueWorld({ worldId = null }) {
   const navigate =
     useNavigate();
   const [searchParams] = useSearchParams();
+  const playerApi = useMemo(() => worldId ? prizeWorldsAPI.forWorld(worldId) : worldAPI, [worldId]);
+  const worldLabel = worldId ? {
+    mega: { name: 'Mega World', levels: 30, prize: 10_000, increment: 0 },
+    ultra: { name: 'Ultra World', levels: 10, prize: 500, increment: 500 },
+    legends: { name: 'Legends World', levels: 15, prize: 1_000, increment: 1_000 },
+  }[worldId] : null;
+  const contestApi = useMemo(() => worldId ? playerApi : worldContestAPI, [playerApi, worldId]);
   const sharedLeaderboard = searchParams.get('leaderboard') === '1';
   const sharedLeaderboardView = searchParams.get('view') === 'level' ? 'level' : 'championship';
   const sharedLeaderboardGc = searchParams.get('champ') || searchParams.get('gc') || '';
@@ -97,11 +106,15 @@ export default function PrizeLeagueWorld() {
     useState(false);
   const [flowStage, setFlowStage] = useState('instructions');
   const [unlimitedOn, setUnlimitedOn] = useState(false);
-  useEffect(() => { worldAPI.unlimitedGames().then((r) => setUnlimitedOn(Boolean(r?.enabled))).catch(() => setUnlimitedOn(true)); }, []);
+  useEffect(() => { playerApi.unlimitedGames().then((r) => setUnlimitedOn(Boolean(r?.enabled))).catch(() => setUnlimitedOn(true)); }, [playerApi]);
   useEffect(() => {
+    if (worldId) {
+      setWorldPaused(null);
+      return undefined;
+    }
     applyWorldTheme(cachedWorldThemeId());
-    worldAPI.uiTheme().then((r) => r?.theme_id && applyWorldTheme(r.theme_id)).catch(() => {});
-  }, []);
+    playerApi.uiTheme().then((r) => r?.theme_id && applyWorldTheme(r.theme_id)).catch(() => {});
+  }, [playerApi]);
 
   const [futureGcModel, setFutureGcModel] = useState(null);
   const [worldPaused, setWorldPaused] = useState(null);
@@ -112,16 +125,17 @@ export default function PrizeLeagueWorld() {
     check();
     const timer = setInterval(() => { if (document.visibilityState === 'visible') check(); }, 30000);
     return () => { active = false; clearInterval(timer); };
-  }, []);
+  }, [worldId]);
 
   useEffect(() => {
+    if (worldId) return undefined;
     let active = true;
     worldGcCompetitionAPI.activeModel().then((result) => {
       if (active && result?.gc_number) setActiveGc(result.gc_number);
       if (active && result?.active && result.model === 'every_level') setFutureGcModel(result);
     }).catch(() => {});
     return () => { active = false; };
-  }, []);
+  }, [worldId]);
 
   // Active gameplay owns the viewport. Hide site chrome and lock document scrolling.
   useEffect(() => {
@@ -141,7 +155,7 @@ export default function PrizeLeagueWorld() {
   ] = useState(sharedLeaderboard);
 
   // Measure the real site header (nav + announcement bar) height and expose it
-  // as a CSS var so the Free World map, popups and leaderboard start just below
+  // as a CSS var so the Mini World map, popups and leaderboard start just below
   // the announcement bar instead of being hidden under it.
   useEffect(() => {
     const applyTopbarHeight = () => {
@@ -254,7 +268,7 @@ export default function PrizeLeagueWorld() {
         }
 
         const response =
-          await worldAPI.level(level);
+          await playerApi.level(level);
 
         setLevelData(response);
         setGameFlowOpen(true);
@@ -321,7 +335,7 @@ export default function PrizeLeagueWorld() {
 
         try {
           const state =
-            await worldAPI.state();
+            await playerApi.state();
 
           const champion =
             state?.champion || {};
@@ -334,7 +348,7 @@ export default function PrizeLeagueWorld() {
           let championGame = null;
           try {
             const champStatus =
-              await worldContestAPI.championStatus();
+              await contestApi.championStatus();
             championAttempts =
               champStatus?.attempts || null;
             championGame =
@@ -483,10 +497,29 @@ export default function PrizeLeagueWorld() {
   return (
     <div className="pl-world-page">
       <WorldAlertPopup />
+      {worldLabel && <div
+        data-testid="active-prize-world-label"
+        style={{
+          position: 'fixed',
+          zIndex: 61,
+          top: 'calc(var(--pl-topbar-h, 113px) + 12px)',
+          left: 16,
+          padding: '10px 14px',
+          borderRadius: 14,
+          background: '#071A10',
+          border: '1px solid #FFD54A',
+          color: '#fff',
+          boxShadow: '0 10px 30px rgba(0,0,0,.3)',
+          fontSize: 13,
+          fontWeight: 900,
+        }}
+      >
+        {worldLabel.name} · {worldLabel.levels} levels → Champion · ₹{worldLabel.prize.toLocaleString('en-IN')}{worldLabel.increment ? ` + ₹${worldLabel.increment.toLocaleString('en-IN')}/championship` : ' every championship'}
+      </div>}
       {worldPaused && <div role="status" data-testid="free-world-paused-banner" style={{ position: 'fixed', left: '50%', transform: 'translateX(-50%)', top: 'calc(var(--pl-topbar-h, 113px) + 12px)', zIndex: 60, background: '#174126', color: '#FFD54A', border: '1px solid #FFD54A', borderRadius: 999, padding: '10px 18px', fontWeight: 800, fontSize: 14, maxWidth: '92vw', textAlign: 'center' }}>{worldPaused}</div>}
 
       {!showWorldLeaderboard && (
-<WorldCanvas />
+<WorldCanvas api={playerApi} worldId={worldId} />
       )}
 
       {selectedLevel && (levelBusy || levelError) && (
@@ -526,19 +559,17 @@ export default function PrizeLeagueWorld() {
 
       <div
         className="pl-world-promo-ticker pl-world-promo-ticker-top"
-        aria-label="Playdham Free World information"
+        aria-label="Playdham Mini World information"
       >
         <div className="pl-world-promo-track">
 
-          <span>1,000 LEVELS</span>
+          <span>{worldLabel ? `${worldLabel.levels} LEVELS` : '1,000 LEVELS'}</span>
           <b aria-hidden="true">&bull;</b>
 
           <span>100 CHAMPIONSHIPS</span>
           <b aria-hidden="true">&bull;</b>
 
-          <span>
-            UP TO {'\u20B9'}5,45,000 IN PRIZES
-          </span>
+          <span>{worldId ? 'WORLD-SPECIFIC PRIZES & INCREMENTS' : <>UP TO {'\u20B9'}5,45,000 IN PRIZES</>}</span>
           <b aria-hidden="true">&bull;</b>
 
           <span>PLAY</span>
@@ -550,15 +581,13 @@ export default function PrizeLeagueWorld() {
           <span>WIN</span>
           <b aria-hidden="true">&bull;</b>
 
-          <span>1,000 LEVELS</span>
+          <span>{worldLabel ? `${worldLabel.levels} LEVELS` : '1,000 LEVELS'}</span>
           <b aria-hidden="true">&bull;</b>
 
           <span>100 CHAMPIONSHIPS</span>
           <b aria-hidden="true">&bull;</b>
 
-          <span>
-            UP TO {'\u20B9'}5,45,000 IN PRIZES
-          </span>
+          <span>{worldId ? 'WORLD-SPECIFIC PRIZES & INCREMENTS' : <>UP TO {'\u20B9'}5,45,000 IN PRIZES</>}</span>
           <b aria-hidden="true">&bull;</b>
 
           <span>PLAY</span>
@@ -612,7 +641,7 @@ export default function PrizeLeagueWorld() {
           <Minus size={20} />
         </button>
       </motion.div>
-      {/* Playdham Free World navigation */}
+      {/* Playdham Mini World navigation */}
       <nav
         className="pl-world-primary-nav"
         aria-label="Playdham World navigation"
@@ -851,6 +880,8 @@ export default function PrizeLeagueWorld() {
             levelData={levelData}
             championMode={championMode}
             championMeta={selectedLevel}
+            api={playerApi}
+            contestApi={contestApi}
             onStageChange={setFlowStage}
             guestMode={
               !user &&
@@ -865,7 +896,7 @@ export default function PrizeLeagueWorld() {
               setTimeout(() => window.dispatchEvent(new CustomEvent('pl-santa-celebrate', { detail: { kind } })), 400);
               try {
                 const refreshed =
-                  await worldAPI.level(
+                  await playerApi.level(
                     selectedLevel.level,
                   );
 
@@ -888,6 +919,8 @@ export default function PrizeLeagueWorld() {
 
       <FreeWorldLeaderboard
         open={showWorldLeaderboard}
+        api={playerApi}
+        worldId={worldId}
         activeGc={activeGc}
         initialView={sharedLeaderboardView}
         initialGc={sharedLeaderboardGc}

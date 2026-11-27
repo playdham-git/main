@@ -36,7 +36,7 @@ export default function GameplayInvestigationAdmin() {
     <main className="space-y-5">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-black text-slate-900"><ShieldCheck className="h-6 w-6 text-rose-600" /> Gameplay Investigation</h1>
-        <p className="mt-1 text-sm text-slate-500">Review server timing, input cadence, browser evidence, game attempts and fair-play signals for Paid World and Free World.</p>
+        <p className="mt-1 text-sm text-slate-500">Review server timing, input cadence, browser evidence, game attempts and fair-play signals for Paid World and Mini World.</p>
       </div>
 
       <section className="border border-slate-200 bg-white p-4">

@@ -205,7 +205,7 @@ export default function Login() {
  Play. Compete.<br />
  <span className="pl-gold-text">Win amazing prizes.</span>
  </h2>
- <p className="pd-auth-rise pd-auth-rise-2 text-white/80 text-lg max-w-md">100+ free skill games with unlimited levels. Climb the Free World and win real cash.</p>
+ <p className="pd-auth-rise pd-auth-rise-2 text-white/80 text-lg max-w-md">100+ free skill games with unlimited levels. Climb the Mini World and win real cash.</p>
  <div className="pd-auth-rise pd-auth-rise-3 space-y-3 pt-4 max-w-md">
  <div className="pd-auth-glass flex items-center gap-4 rounded-2xl p-4">
  <div className="pd-auth-icon w-11 h-11 rounded-xl flex items-center justify-center"><Trophy className="w-5 h-5 text-[#FFD54A]" /></div>

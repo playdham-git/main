@@ -40,7 +40,7 @@ export default function WorldThemePicker() {
   };
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5" data-testid="section-world-theme">
-      <h2 className="mb-1 flex items-center gap-2 text-lg font-extrabold text-slate-900"><Palette className="h-5 w-5 text-[#1BD961]" /> Free World Colour Theme</h2>
+      <h2 className="mb-1 flex items-center gap-2 text-lg font-extrabold text-slate-900"><Palette className="h-5 w-5 text-[#1BD961]" /> Mini World Colour Theme</h2>
       <p className="mb-4 text-xs text-slate-500">Pick one of 100 themes, check the preview, then apply. Changes colours of level popups, game screens and leaderboards for every player.</p>
       <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
         <div className="grid max-h-[460px] grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-4" data-testid="world-theme-grid">

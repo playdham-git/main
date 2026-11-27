@@ -9,7 +9,7 @@ import { GAME_MAP } from '../../components/games';
 import { GamePreviewDialog } from '../../components/games/GamePreviewDialog';
 
 const gcOptions = Array.from({ length: 50 }, (_, index) => index + 4);
-const gameNames = { ...Object.fromEntries(GAME_CATALOG.map((g) => [g.id, g.label])), colour_match: 'Colour Match (Free World, server-checked)' };
+const gameNames = { ...Object.fromEntries(GAME_CATALOG.map((g) => [g.id, g.label])), colour_match: 'Colour Match (Mini World, server-checked)' };
 const allGameIds = GAME_CATALOG.map((g) => g.id);
 const defaultRewards = { '1': 5, '2': 4, '3': 3, '4': 2, '5': 1 };
 const fieldClass = 'h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm disabled:bg-slate-100 disabled:text-slate-400';
@@ -120,7 +120,7 @@ export default function WorldGCCompetitionAdmin() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-950">GC Competition Settings</h1>
-          <p className="mt-1 text-sm text-slate-500">Model, game and Bonus Tokens per GC. Dates and times always come from the Free World scheduler.</p>
+          <p className="mt-1 text-sm text-slate-500">Model, game and Bonus Tokens per GC. Dates and times always come from the Mini World scheduler.</p>
         </div>
         <label className="w-44"><span className={labelClass}>GC selection</span>
           <select className={fieldClass} value={gcNumber} onChange={(event) => setGcNumber(Number(event.target.value))} data-testid="gc-select">
@@ -145,7 +145,7 @@ export default function WorldGCCompetitionAdmin() {
             </div>)}
             <div className="rounded-md border border-amber-200 bg-amber-50 p-2" data-testid="gc-level-state-champion"><div className="font-bold">Champion</div><div className="text-slate-500">{londonTime(states?.champion?.opens_at)} → {londonTime(states?.champion?.closes_at)}</div><div className="font-semibold">{states?.champion?.game_id ? gameNames[states.champion.game_id] : 'Existing settings'}</div></div>
           </div>
-          <p className="text-xs text-slate-500">Read-only schedule (IST). Use the existing +24h Champion extension in Free World Admin for any time change.</p>
+          <p className="text-xs text-slate-500">Read-only schedule (IST). Use the existing +24h Champion extension in Mini World Admin for any time change.</p>
         </section>
 
         {isActiveGc && <div className="flex gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950" data-testid="gc-live-rules">
@@ -184,7 +184,7 @@ export default function WorldGCCompetitionAdmin() {
               return <article key={n} className={`rounded-lg border p-4 ${locked ? 'border-slate-200 bg-slate-50' : 'border-slate-200 bg-white'}`} data-testid={`gc-level-card-${n}`}>
                 <div className="mb-3 flex items-center justify-between"><h3 className="font-semibold text-slate-800">Level {n}</h3>{locked && <span className="flex items-center gap-1 text-xs font-semibold text-slate-500"><Lock className="h-3 w-3" /> Opened — existing settings kept</span>}</div>
                 {locked ? <div className="space-y-2 text-sm text-slate-600" data-testid={`gc-level-locked-${n}`}><p>Running: <b>{gameNames[states?.levels?.[n - 1]?.effective_game_id] || states?.levels?.[n - 1]?.effective_game_id || 'Number Sequence'}</b>{states?.levels?.[n - 1]?.applied_model === 'every_level' ? ' · Every-Level Bonus Tokens' : ''}</p>{(row.game_id && row.game_id !== states?.levels?.[n - 1]?.effective_game_id) && <p role="note" className="rounded-md border border-amber-300 bg-amber-50 p-2 font-semibold text-amber-900" data-testid={`gc-level-locked-notice-${n}`}>Level {n} is already open. Its game is locked to protect existing player progress. Your new selection ({gameNames[row.game_id] || row.game_id}) has not been applied to this level.</p>}</div> : <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                  <GameFields row={row} disabled={locked} options={gameOptions} onPreview={(r) => setGamePreview({ row: r, label: `${draft.model === 'every_level' ? 'Free World Every-Level' : 'Free World Champion-Only'} · GC ${gcNumber} · Level ${n}` })} onChange={(patch) => updateLevel(n, patch)} />
+                  <GameFields row={row} disabled={locked} options={gameOptions} onPreview={(r) => setGamePreview({ row: r, label: `${draft.model === 'every_level' ? 'Mini World Every-Level' : 'Mini World Champion-Only'} · GC ${gcNumber} · Level ${n}` })} onChange={(patch) => updateLevel(n, patch)} />
                   {draft.model === 'every_level' && [1, 2, 3, 4, 5].map((rank) => <label key={rank}><span className={labelClass}>{rank}{['st', 'nd', 'rd', 'th', 'th'][rank - 1]} place · Bonus Tokens</span><input className={fieldClass} disabled={locked} type="number" min="0" max="500" step="1" value={row.bonus_rewards?.[String(rank)] ?? defaultRewards[String(rank)]} onChange={(e) => updateLevel(n, { bonus_rewards: { ...defaultRewards, ...row.bonus_rewards, [String(rank)]: Number(e.target.value) } })} data-testid={`gc-bonus-${n}-${rank}`} /></label>)}
                 </div>}
               </article>;
@@ -194,7 +194,7 @@ export default function WorldGCCompetitionAdmin() {
           <section className="rounded-lg border border-slate-200 bg-white p-4" data-testid="gc-champion-settings">
             <h2 className="font-bold text-slate-900">Champion Level game</h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              <GameFields row={draft.champion || {}} onPreview={(r) => setGamePreview({ row: r, label: `${draft.model === 'every_level' ? 'Free World Every-Level' : 'Free World Champion-Only'} · GC ${gcNumber} · Champion Level` })} disabled={(isActiveGc && !states.champion_unopened) || status === 'completed'} options={gameOptions} onChange={(patch) => setDraft((cur) => ({ ...cur, champion: { ...cur.champion, ...patch } }))} />
+              <GameFields row={draft.champion || {}} onPreview={(r) => setGamePreview({ row: r, label: `${draft.model === 'every_level' ? 'Mini World Every-Level' : 'Mini World Champion-Only'} · GC ${gcNumber} · Champion Level` })} disabled={(isActiveGc && !states.champion_unopened) || status === 'completed'} options={gameOptions} onChange={(patch) => setDraft((cur) => ({ ...cur, champion: { ...cur.champion, ...patch } }))} />
             </div>
             <p className="mt-2 text-xs text-slate-500">Champion prizes stay in the existing World Champion prize settings.</p>
           </section>

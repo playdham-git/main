@@ -1739,7 +1739,7 @@
 
 
 /* =========================================================
-   FREE WORLD — NUMBER SEQUENCE GAME FLOW
+   MINI WORLD — NUMBER SEQUENCE GAME FLOW
    Instructions → Demo → Official → Result
    ========================================================= */
 
@@ -2624,7 +2624,7 @@
 
 
 /* =========================================================
-   FREE WORLD — PHASE 2C REVISED
+   MINI WORLD — PHASE 2C REVISED
    ========================================================= */
 
 .pl-free-demo-actions {
@@ -2778,7 +2778,7 @@
 
 
 /* ============================================================
-   FREE WORLD FINAL FIXED HUD 2026
+   MINI WORLD FINAL FIXED HUD 2026
    ============================================================ */
 
 /*
@@ -3452,7 +3452,7 @@ button.is-active small {
 }
 
 /* ============================================================
-   FREE WORLD REAL HEADER MATCH V2
+   MINI WORLD REAL HEADER MATCH V2
    Exact PrizeLeagueLogo component used by main site/login.
    ============================================================ */
 
@@ -3999,7 +3999,7 @@ button small {
 
 
 /* ============================================================
-   FREE WORLD SINGLE HEADER FINAL V3
+   MINI WORLD SINGLE HEADER FINAL V3
    ============================================================ */
 
 
@@ -4422,11 +4422,11 @@ button small {
 
 
 /* ============================================================
-   FREE WORLD SHARED HEADER AND POSITION V4
+   MINI WORLD SHARED HEADER AND POSITION V4
    ============================================================ */
 
 /*
- * The real PublicLayout Header is now the ONLY Free World header.
+ * The real PublicLayout Header is now the ONLY Mini World header.
  */
 .pl-world-final-hud {
   display: none !important;
@@ -4491,13 +4491,13 @@ button small {
 
 
 /* ============================================================
-   FREE WORLD BELOW REAL HEADER V5
-   Real Paid Leagues Header stays above Free World.
+   MINI WORLD BELOW REAL HEADER V5
+   Real Paid Leagues Header stays above Mini World.
    ============================================================ */
 
 
 /*
- * Original Free World was:
+ * Original Mini World was:
  *
  * position: fixed;
  * inset: 0;
@@ -4505,7 +4505,7 @@ button small {
  *
  * That covered the real PublicLayout / Paid Leagues header.
  *
- * Free World must begin BELOW the shared header.
+ * Mini World must begin BELOW the shared header.
  */
 .pl-world-page {
   position: fixed !important;
@@ -4524,7 +4524,7 @@ button small {
 
 
 /*
- * Keep the real shared header above the Free World.
+ * Keep the real shared header above the Mini World.
  */
 body [data-testid="site-header"] {
   position: relative;
@@ -4534,7 +4534,7 @@ body [data-testid="site-header"] {
 
 
 /*
- * Free World ticker belongs immediately below
+ * Mini World ticker belongs immediately below
  * the actual Paid Leagues header.
  */
 .pl-world-page .pl-world-promo-ticker-top {
@@ -4752,7 +4752,7 @@ body [data-testid="site-header"] {
   .pl-special-fab-ring { animation: none !important; opacity: 1 !important; }
 }
 
-/* Mobile accessibility: keep the shared Free World game controls reachable. */
+/* Mobile accessibility: keep the shared Mini World game controls reachable. */
 @media (max-width: 640px), (max-height: 680px) {
   .pl-free-game-shell {
     overflow-x: hidden;
@@ -4773,7 +4773,7 @@ body [data-testid="site-header"] {
   }
 }
 
-/* Free World active gameplay: full-viewport screen, never a popup. */
+/* Mini World active gameplay: full-viewport screen, never a popup. */
 @media (max-width: 900px) {
   body:has(.fwv3-overlay) .pl-world-promo-ticker,
   body:has(.fwv3-overlay) .pl-world-primary-nav,

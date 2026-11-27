@@ -24,7 +24,7 @@ TICKER_SETTINGS = "ticker"
 DEFAULT_TICKER_DURATION_SECONDS = 30
 FALLBACKS = [
     {"id": "default:skill", "text": "100+ Free Games — No Deposit Needed", "icon": "🎉"},
-    {"id": "default:contests", "text": "Climb the Free World and Win Real Cash", "icon": "⚡"},
+    {"id": "default:contests", "text": "Climb the Mini World and Win Real Cash", "icon": "⚡"},
     {"id": "default:prizes", "text": "Refer Friends, Earn Winnings", "icon": "🏆"},
     {"id": "default:weekly", "text": "Unlimited levels in every game — play free, every day", "icon": "✨"},
 ]

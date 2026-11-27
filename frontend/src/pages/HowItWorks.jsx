@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import useSeo from '../hooks/useSeo';
 
 const NOTES = [
-  { Icon: ShieldCheck,    title: 'Fair & transparent', text: 'Every winner is verified. Free World and Challenge results follow the published rules.' },
+  { Icon: ShieldCheck,    title: 'Fair & transparent', text: 'Every winner is verified. Mini World and Challenge results follow the published rules.' },
   { Icon: Trophy,         title: 'Real prizes',        text: 'Real cash winnings, paid to your bank after verification.' },
   { Icon: HeartHandshake, title: 'Responsible play',   text: '18+ only. Every game is free to play — no deposit needed.' },
 ];
@@ -13,7 +13,7 @@ export default function HowItWorks() {
   useSeo({
     title: 'How Playdham Works | Free Skill Games India',
     description:
-      'Learn how Playdham works — India\u2019s free skill games platform. Play 100+ free games, climb the Free World and win real cash. 18+, no deposit needed.',
+      'Learn how Playdham works — India\u2019s free skill games platform. Play 100+ free games, climb the Mini World and win real cash. 18+, no deposit needed.',
     keywords:
       'free skill games India, play and win, no deposit games, skill games India, Playdham',
     canonical: 'https://www.playdham.com/how-it-works',

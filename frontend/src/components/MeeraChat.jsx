@@ -53,7 +53,7 @@ export default function MeeraChat({ theme = 'light', onActionsExecuted, publicMo
     'How does Playdham work?',
     'Is this legal in India?',
     'How do I enter for free by post?',
-    'How do Free World prizes work?',
+    'How do Mini World prizes work?',
     'How do winners get paid?',
   ];
   const quickSuggestions = publicMode ? publicSuggestions : adminSuggestions;
