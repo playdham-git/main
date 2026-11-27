@@ -881,3 +881,9 @@ Root causes fixed:
 ## 2026-11 — World selection page removed
 - Removed /choose-world selector, admin World Selection Design page, selection-image APIs/uploads and assets; login/signup/Free World exit now land on Home (/).
 - Referral admin label fixed (₹ cash winning), signup token bonus disabled, Winnings pill no-wrap. Tested: iteration_77 (100%).
+
+## 2026-11 — Switched to Emergent-managed sign-in (Clerk)
+- /sign-in, /sign-up (email+password with email code, Google). Legacy /login, /admin/login, /forgot-password, /auth-callback redirect; legacy login/register/session/password-reset/bootstrap endpoints retired.
+- backend/auth.py get_current_user verifies Clerk tokens; users auto-provisioned/linked by verified email (users.clerk_user_id). ADMIN_EMAIL=adminplaydham@gmail.com becomes super_admin on first sign-in.
+- New users must finish DOB/terms/mobile OTP (Twilio Verify) before playing. Twilio keys NOT yet added -> SMS returns 503 friendly message; players cannot finish signup until keys are added.
+- Tested: iteration_78 (backend 100%, frontend 100%).

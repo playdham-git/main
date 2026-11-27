@@ -1,0 +1,37 @@
+{
+  "summary": "Tested the switch to Emergent-managed Clerk sign-in, backend and frontend, against the public URL. Everything requested passes. Backend: 20/20 pytest checks pass. /api/clerk/config returns enabled=true. /auth/me returns 401 with no token or a bad token. With a Clerk token it returns 200 with method=clerk, role=user, email_verified=true, phone_verification_required=true and public_id PL10001. A brand-new +clerk_test email got a new public_id (PL10002) on its first /auth/me, and the second call returned the same user. The legacy endpoints login, register, session, bootstrap-admin, password-reset/send and otp/login-verify all return 404 or 405. wallet/me, winnings/wallet and users/notifications return 200 with a token; wallet/me returns 401 without one. Two admin endpoints return 403 for the player. world/contest/enter and games/session/start return 403 PHONE_VERIFICATION_REQUIRED. otp/send returns 503 'Mobile verification is not available yet. Please try again later.' This is expected because Twilio is not configured. Frontend: /sign-in and /sign-up show the Clerk card with Continue with Google and an email field, with no horizontal overflow at 1920px or 375px. /login, /admin/login, /forgot-password and /auth-callback redirect to /sign-in. /login?tab=signup redirects to /sign-up. A ?ref= code is still saved to localStorage before the redirect. The header Sign in links point to /sign-in. Signing in with a ticket lands on / with the header showing 'Hi, player1+clerk…' and a Winnings pill. The finalize modal appears and cannot be dismissed with Esc or a click outside. TermsGate does not appear (0 elements). Country + DOB leads to the mobile step, and Send code shows the toast 'Could not send code — Mobile verification is not available yet…'. Sign out from the modal goes to the signed-out /sign-in page. /, /free-world and /world load for signed-out visitors with no page errors. /challenges redirects to / because the real route is /challenge, which is what the nav uses.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "provision_clerk_user", "issue": "A new user's display name defaults to the part of the email before the @ (e.g. 'player1+clerk_test'), and the header shows it as 'Hi, player1+clerk…'. Consider asking for a name in the finalize step."},
+      {"endpoint": "allocate_user_public_id", "issue": "A PL public id is taken on the first /auth/me, before the user finishes the finalize step. Accounts that are never finished still use up ids. This only matters cosmetically."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Finalize modal (mobile 375px)", "issues": ["The floating assistant (robot) button sits on top of the modal and partly covers the right edge of the Country and Mobile number fields.", "The modal runs edge to edge at 375px, with no side margin.", "The analytics consent banner and the PWA install prompt still show under or next to the mandatory modal."]},
+      {"screen": "Finalize modal DOB", "issues": ["The date of birth field uses the browser's native date picker (type=date), not the shadcn calendar."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/e2e_public/test_iter78_clerk_auth.py", "/app/test_reports/pytest/iter78_clerk.xml"],
+  "action_items": [
+    "Optional: hide the floating assistant, analytics banner and PWA prompt while the finalize or PhoneGate modal is open, or put them below it.",
+    "Optional: use a nicer default display name than the email prefix for Clerk users.",
+    "Expected limitation (not a bug): mobile OTP returns 503 until Twilio Verify keys are added, so new users cannot finish the finalize step and cannot play."
+  ],
+  "critical_code_review_comments": [
+    "ClerkAuthProvider returns null until /api/clerk/config responds. If config fails after 20 retries (about 30s), the whole app, including signed-out public pages, is replaced by 'Sign-in is unavailable'. Consider rendering public routes without Clerk as a fallback.",
+    "Several links still point to /login (PrizeLeagueWorld.jsx:507, FreeWorldAvatarPicker.jsx:70, referral/influencer share links /login?tab=signup&ref=...). They work through LegacyAuthRedirect, and the ref is saved by AcquisitionTracker, but any other query params (such as next) are dropped. Point them straight to /sign-in or /sign-up.",
+    "Dead legacy pages are still in the tree (Login.jsx, AdminLogin.jsx, ForgotPassword.jsx, AuthCallback.jsx) and still link to /login. They are safe to delete.",
+    "PhoneGate EXEMPT_PREFIXES lists '/sign-in' twice (harmless).",
+    "provision_clerk_user links an existing legacy account by matching email when the Clerk email is verified. This is reasonable, but it means a legacy staff account (admin, operator) keeps its role when someone with that verified email signs in through Clerk. Confirm that is intended."
+  ],
+  "updated_files": ["/app/tests/e2e_public/test_iter78_clerk_auth.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "One temporary Clerk user test_iter78_<hex>+clerk_test@example.com was created and then deleted from Clerk. Its Playdham user (user_00812b1079d8, PL10002) was deleted from Mongo by user_id. The test player player1+clerk_test@example.com (PL10001) was not changed: the finalize step was never completed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "backend/tests/conftest.py blocks all non-loopback network, so the live tests are in /app/tests/e2e_public/. Run: cd /app/tests/e2e_public && python -m pytest test_iter78_clerk_auth.py -c /dev/null --rootdir=. For UI sign-in, /tmp/ticket.py <email> prints a Clerk sign_in_token; open /sign-in?__clerk_ticket=<ticket>. Finalize modal testids: google-finalize-modal, gf-country (popover, then gf-country-search and gf-country-option-IN), gf-dob, gf-step1-next, gf-phone, gf-send-otp, gf-signout. A country must be chosen or step 1 shows a toast and does not advance. The Challenges route is /challenge."
+}

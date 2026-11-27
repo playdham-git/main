@@ -163,7 +163,7 @@ async def provision_clerk_user(db, clerk_id: str) -> dict:
         raise HTTPException(status_code=403, detail='Please verify your email address to continue.')
     admins = {e.strip().lower() for e in os.environ.get('ADMIN_EMAIL', '').split(',') if e.strip()}
     now = datetime.now(timezone.utc)
-    name = ' '.join(x for x in [profile.get('first_name'), profile.get('last_name')] if x) or email.split('@')[0]
+    name = ' '.join(x for x in [profile.get('first_name'), profile.get('last_name')] if x) or email.split('@')[0].split('+')[0]
     via_google = any((a.get('provider') or '').endswith('google') for a in profile.get('external_accounts') or [])
     existing = await db.users.find_one({'email': email}, {'_id': 0, 'user_id': 1, 'clerk_user_id': 1, 'role': 1})
     if existing and existing.get('clerk_user_id') not in (None, clerk_id):
