@@ -78,10 +78,43 @@ export function worldChampionName(worldId, championshipNumber) {
 export function worldMapStyle(worldId, championshipNumber, layout, baseHeight) {
   if (!WORLD_NAMES[worldId]) return null;
   const start = (Math.max(1, Number(championshipNumber)) - 1) * layout.layers;
-  const urls = Array.from({ length: layout.layers }, (_, j) => `url(${mapContext(`./${worldId}-${((start + j) % 10) + 1}.jpg`)})`);
+  const file = (j, suffix) => `url(${mapContext(`./${worldId}-${((start + j) % 10) + 1}${suffix}.jpg`)})`;
+  const urls = Array.from({ length: layout.layers }, (_, j) => file(j, ''));
   return {
     '--pd-map-bg': urls.join(', '),
+    '--pd-map-bg-sm': urls.map((_, j) => file(j, '-sm')).join(', '),
     '--pd-map-size': urls.map(() => `auto ${baseHeight}px`).join(', '),
     '--pd-map-pos': urls.map((_, j) => `center bottom ${j * baseHeight}px`).join(', '),
+  };
+}
+
+const LANDMARKS = {
+  india: ['Taj Mahal', 'India Gate', 'Gateway of India', 'Amer Fort', 'Kerala Backwaters', 'Meenakshi Temple', 'Golden Temple', 'City Palace, Udaipur', 'Thiksey Monastery, Ladakh', 'Hampi'],
+  mega: ['Taj Mahal', 'Mysore Palace', 'Golden Temple', 'Hawa Mahal', 'Gateway of India', 'Qutub Minar', 'Meenakshi Temple', 'Victoria Memorial', 'Charminar', 'India Gate'],
+  ultra: ['Kerala Backwaters', 'Pangong Lake', 'Valley of Flowers', 'Radhanagar Beach', 'Rann of Kutch', 'Munnar Tea Gardens', 'Sundarbans', 'Living Root Bridges', 'Jaisalmer Desert', 'Goa Coast'],
+  legends: ['Hampi', 'Konark Sun Temple', 'Khajuraho', 'Ellora Caves', 'Varanasi Ghats', 'Sanchi Stupa', 'Rameswaram', 'Mahabalipuram', 'Chittorgarh Fort', 'Kedarnath'],
+};
+
+// Landmark painted on the map layer the player is looking at (null when the map has no landmark).
+export function landmarkAt(worldId, mapTheme, championshipNumber, layerIndex, layers) {
+  const c = Math.max(1, Number(championshipNumber));
+  if (LANDMARKS[worldId]) return LANDMARKS[worldId][((c - 1) * layers + layerIndex) % 10];
+  if (!worldId && mapTheme === 'india' && c <= 10) return LANDMARKS.india[c - 1];
+  return null;
+}
+
+const entryContext = require.context('./assets/entry', false, /\.jpg$/);
+const ENTRY_TAGLINES = { mini: 'Festival of Skill', mega: 'Royal Riches Await', ultra: 'Into the Wild', legends: 'Rise of the Legends' };
+
+export function worldEntry(worldId) {
+  const key = ENTRY_TAGLINES[worldId] ? worldId : 'mini';
+  return {
+    key,
+    name: `${key.toUpperCase()} WORLD`,
+    tagline: ENTRY_TAGLINES[key],
+    style: {
+      '--pd-entry-bg': `url(${entryContext(`./${key}.jpg`)})`,
+      '--pd-entry-bg-sm': `url(${entryContext(`./${key}-sm.jpg`)})`,
+    },
   };
 }

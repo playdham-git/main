@@ -33,7 +33,10 @@ import FreeWorldAvatarPicker from './FreeWorldAvatarPicker';
 import MapAvatar from './MapAvatar';
 import '../styles/world2d.css';
 import '../styles/festiveMaps.css';
-import { sectionLayout, worldChampionName, worldMapStyle } from '../prizeWorldLayout';
+import { sectionLayout, worldChampionName, worldMapStyle, worldEntry } from '../prizeWorldLayout';
+import { LandmarkBadge } from './LandmarkBadge';
+import '../styles/mobileMaps.css';
+import '../styles/worldEntry.css';
 import '../styles/indiaMaps.css';
 import FreeWorldIntroVideo from './FreeWorldIntroVideo';
 import TokenIcon from '../../components/TokenIcon';
@@ -1850,12 +1853,18 @@ function SeasonStart({
   journeyWalking,
   onStartJourney,
   normalLevelCount = 10,
+  worldId = null,
 }) {
+  const entry = useMemo(() => worldEntry(worldId), [worldId]);
   return (
     <div
       id="pl2d-season-start"
-      className="pl2d-season-start"
+      className={`pl2d-season-start pd-entry${journeyWalking ? ' is-entering' : ''}`}
+      data-entry={entry.key}
+      data-testid={`world-entry-${entry.key}`}
+      style={entry.style}
     >
+      <div className="pd-entry-art" aria-hidden="true" />
       <div
         className="pl2d-entrance-mountains"
         aria-hidden="true"
@@ -1880,13 +1889,15 @@ function SeasonStart({
           WELCOME TO
         </small>
 
-        <strong>
-          PLAYDHAM
+        <strong data-testid="world-entry-name">
+          {entry.name}
         </strong>
 
         <span>
           SEASON 1
         </span>
+
+        <em className="pd-entry-tagline" data-testid="world-entry-tagline">{entry.tagline}</em>
 
         <p>
           {(normalLevelCount * 100).toLocaleString('en-IN')} Levels • 100 Championships • One Journey
@@ -2127,7 +2138,8 @@ export default function WorldCanvas({
   const [worldState, setWorldState] =
     useState(previewState);
   const normalLevelCount = Number(worldState?.normal_level_count || 10);
-  const sectionHeight = useMemo(() => sectionLayout(normalLevelCount, CHAMPIONSHIP_HEIGHT).height, [normalLevelCount]);
+  const worldLayout = useMemo(() => sectionLayout(normalLevelCount, CHAMPIONSHIP_HEIGHT), [normalLevelCount]);
+  const sectionHeight = worldLayout.height;
 
   const [stateLoading, setStateLoading] =
     useState(!previewState);
@@ -3459,6 +3471,7 @@ export default function WorldCanvas({
 
         <SeasonStart
           normalLevelCount={normalLevelCount}
+          worldId={worldId}
           avatarId={avatarId}
           showAvatar={
             isAtJourneyStart &&
@@ -3473,6 +3486,8 @@ export default function WorldCanvas({
         />
       </div>
       
+      <LandmarkBadge viewportRef={viewportRef} worldId={worldId} mapTheme={mapTheme.theme} layers={worldLayout.layers} baseHeight={CHAMPIONSHIP_HEIGHT} />
+
       <FreeWorldLeaderboard
         open={showFreeLeaderboard}
         onClose={() => {

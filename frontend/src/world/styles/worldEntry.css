@@ -1,0 +1,59 @@
+/* Per-world painted entrances + landmark badge. */
+.pl2d-season-start.pd-entry { isolation: isolate; }
+.pd-entry-art {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--pd-entry-bg); background-size: cover; background-position: center bottom; background-repeat: no-repeat;
+  transform-origin: 50% 62%;
+  animation: pd-entry-drift 18s ease-in-out infinite alternate;
+  transition: transform 2.4s cubic-bezier(0.45, 0, 0.2, 1), filter 2.4s ease;
+}
+.pd-entry-art::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(4, 14, 9, 0.78) 0%, rgba(4, 14, 9, 0.25) 30%, rgba(4, 14, 9, 0) 55%, rgba(4, 14, 9, 0.45) 100%);
+}
+.pd-entry.is-entering .pd-entry-art { animation: none; transform: scale(1.45); filter: brightness(1.15) saturate(1.1); }
+@media (max-width: 768px) { .pd-entry-art { background-image: var(--pd-entry-bg-sm); } }
+
+.pd-entry .pl2d-entrance-mountains,
+.pd-entry .pl2d-gate-wall,
+.pd-entry .pl2d-gate-tower,
+.pd-entry .pl2d-gate-arch,
+.pd-entry .pl2d-open-gate,
+.pd-entry .pl2d-gate-ground-road { display: none !important; }
+
+.pd-entry .pl2d-entrance-heading strong {
+  background: linear-gradient(180deg, #FFF6C7 0%, #FFD54A 45%, #E9A700 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  filter: drop-shadow(0 4px 18px rgba(233, 167, 0, 0.45));
+  letter-spacing: 0.06em;
+}
+.pd-entry .pl2d-entrance-heading small,
+.pd-entry .pl2d-entrance-heading span,
+.pd-entry .pl2d-entrance-heading p { color: #fff !important; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6); }
+.pd-entry-tagline {
+  display: inline-block; margin-top: 10px; padding: 6px 14px; border-radius: 9999px;
+  background: rgba(7, 26, 16, 0.6); border: 1px solid rgba(255, 213, 74, 0.55);
+  color: #FFD54A; font-size: 11px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  animation: pd-entry-pop 0.7s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes pd-entry-drift { from { transform: scale(1.02) translateY(0); } to { transform: scale(1.1) translateY(-1.5%); } }
+@keyframes pd-entry-pop { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: none; } }
+
+.pd-landmark-badge {
+  position: fixed; z-index: 60; left: 50%; transform: translateX(-50%);
+  top: calc(var(--pl-topbar-h, 113px) + 70px);
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 9999px;
+  background: rgba(7, 26, 16, 0.78); border: 1px solid rgba(255, 213, 74, 0.6); color: #fff;
+  font-size: 13px; font-weight: 600; white-space: nowrap; pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  animation: pd-badge-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pd-landmark-badge svg { color: #FFD54A; }
+.pd-landmark-badge strong { color: #FFD54A; font-weight: 800; }
+@keyframes pd-badge-in { from { opacity: 0; transform: translate(-50%, -8px) scale(0.96); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .pd-entry-art, .pd-landmark-badge, .pd-entry-tagline { animation: none; } }
+.pd-entry .pl2d-gate-light { opacity: 0.28 !important; mix-blend-mode: screen; }
+.pd-entry .pl2d-gate-path { opacity: 0.55; }
+.pl2d-season-start.pd-entry::before { opacity: 0.38 !important; mix-blend-mode: soft-light; }
+.pl2d-season-start.pd-entry::after { opacity: 0.25 !important; }

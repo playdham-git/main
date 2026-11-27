@@ -1,0 +1,34 @@
+/* Phones load a centre-cropped lighter copy of each 4K map; computers keep the full 4K version. */
+@media (max-width: 768px) {
+  html body .pl1000-section[data-championship="1"]:not(.pl1000-section-placeholder) { background-image: url('../assets/champ-1-sm.jpg') !important; }
+  html body .pl1000-section[data-championship="2"]:not(.pl1000-section-placeholder) { background-image: url('../assets/champ-2-sm.jpg') !important; }
+  html body .pl1000-section[data-championship="3"]:not(.pl1000-section-placeholder) { background-image: url('../assets/champ-3-sm.jpg') !important; }
+  html body .pl1000-section[data-championship="4"]:not(.pl1000-section-placeholder) { background-image: url('../assets/champ-4-sm.jpg') !important; }
+  html body .pl1000-section[data-championship="5"]:not(.pl1000-section-placeholder) { background-image: url('../assets/champ-5-sm.jpg') !important; }
+  html body .pl1000-section[data-championship="6"]:not(.pl1000-section-placeholder) { background-image: url('../assets/champ-6-sm.jpg') !important; }
+  html body .pl1000-section[data-championship="7"]:not(.pl1000-section-placeholder) { background-image: url('../assets/champ-7-sm.jpg') !important; }
+  html body .pl1000-section[data-championship="8"]:not(.pl1000-section-placeholder) { background-image: url('../assets/champ-8-sm.jpg') !important; }
+  html body .pl1000-section[data-championship="9"]:not(.pl1000-section-placeholder) { background-image: url('../assets/champ-9-sm.jpg') !important; }
+  html body .pl1000-section[data-championship="10"]:not(.pl1000-section-placeholder) { background-image: url('../assets/champ-10-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="festive"] .pl1000-section[data-championship="1"]:not(.pl1000-section-placeholder) { background-image: url('../assets/festive/champ-1-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="festive"] .pl1000-section[data-championship="2"]:not(.pl1000-section-placeholder) { background-image: url('../assets/festive/champ-2-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="festive"] .pl1000-section[data-championship="3"]:not(.pl1000-section-placeholder) { background-image: url('../assets/festive/champ-3-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="festive"] .pl1000-section[data-championship="4"]:not(.pl1000-section-placeholder) { background-image: url('../assets/festive/champ-4-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="festive"] .pl1000-section[data-championship="5"]:not(.pl1000-section-placeholder) { background-image: url('../assets/festive/champ-5-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="festive"] .pl1000-section[data-championship="6"]:not(.pl1000-section-placeholder) { background-image: url('../assets/festive/champ-6-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="festive"] .pl1000-section[data-championship="7"]:not(.pl1000-section-placeholder) { background-image: url('../assets/festive/champ-7-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="festive"] .pl1000-section[data-championship="8"]:not(.pl1000-section-placeholder) { background-image: url('../assets/festive/champ-8-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="festive"] .pl1000-section[data-championship="9"]:not(.pl1000-section-placeholder) { background-image: url('../assets/festive/champ-9-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="festive"] .pl1000-section[data-championship="10"]:not(.pl1000-section-placeholder) { background-image: url('../assets/festive/champ-10-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="1"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-1-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="2"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-2-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="3"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-3-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="4"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-4-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="5"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-5-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="6"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-6-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="7"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-7-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="8"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-8-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="9"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-9-sm.jpg') !important; }
+  html body .pl2d-world[data-map-theme="india"] .pl1000-section[data-championship="10"]:not(.pl1000-section-placeholder) { background-image: url('../assets/india/champ-10-sm.jpg') !important; }
+  html body .pl2d-world[data-world-id] .pl1000-section.pd-prize-map[data-championship]:not(.pl1000-section-placeholder) { background-image: var(--pd-map-bg-sm) !important; }
+}
