@@ -161,6 +161,12 @@ def _normalize_game_row(row: dict, label: str) -> dict:
     game_config = row.get("game_config") or {}
     if not isinstance(game_config, dict):
         raise ValueError(f"{label} game_config must be an object")
+    from services import pro_games
+    if game_id in pro_games.GAMES:
+        try:
+            pro_games.check_config(game_id, game_config)
+        except ValueError as exc:
+            raise ValueError(f"{label}: {exc}") from exc
     normalized = {**row, "game_id": game_id, "game_config": deepcopy(game_config)}
     return _normalize_prize_row(normalized, label)
 

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="14" time="3.217" timestamp="2026-11-27T20:18:51.889657+00:00" hostname="agent-env-22e30372-06c0-4622-ac94-f01a8abfcabf"><testcase classname="test_prize_world_gc_live_iter81" name="test_settings_has_three_prize_worlds_with_launch" time="1.853" /><testcase classname="test_prize_world_gc_live_iter81" name="test_ultra_is_live_and_legends_scheduled" time="0.000" /><testcase classname="test_prize_world_gc_live_iter81" name="test_relaunch_already_launched_world_409" time="0.084" /><testcase classname="test_prize_world_gc_live_iter81" name="test_reschedule_started_championship_409" time="0.091" /><testcase classname="test_prize_world_gc_live_iter81" name="test_reschedule_into_past_422" time="0.071" /><testcase classname="test_prize_world_gc_live_iter81" name="test_scheduled_launch_deducts_prize_funding" time="0.000"><failure message="AssertionError: funding balance not decremented: 50000 (launch_world $set overwrites the $inc)&#10;assert 50000 == 49000">worlds = {'mega': {'world_id': 'mega', 'auto_approve_next': False, 'champion': {'game_id': 'memory_match', 'game_config': {'dif...', 'game_config': {'difficulty': 10}, 'winner_count': 5, 'rank_prizes': []}, 'champion_level_duration_hours': 48, ...}}
+
+    def test_scheduled_launch_deducts_prize_funding(worlds):
+        legends = worlds["legends"]
+        if legends["launch"]["state"] != "scheduled":
+            pytest.skip("legends not scheduled")
+        # Tester set funding to 50000 in the UI, then scheduled. C1 commitment = champion prize 1000 + level prizes 0.
+&gt;       assert legends["prize_funding_balance"] == 49000, (
+            f"funding balance not decremented: {legends['prize_funding_balance']} (launch_world $set overwrites the $inc)")
+E       AssertionError: funding balance not decremented: 50000 (launch_world $set overwrites the $inc)
+E       assert 50000 == 49000
+
+test_prize_world_gc_live_iter81.py:75: AssertionError</failure></testcase><testcase classname="test_prize_world_gc_live_iter81" name="test_ultra_state_level2_time_locked_until_ist_midnight" time="0.415" /><testcase classname="test_prize_world_gc_live_iter81" name="test_legends_scheduled_levels_all_time_locked" time="0.101" /><testcase classname="test_prize_world_gc_live_iter81" name="test_legends_session_start_before_launch_rejected" time="0.083" /><testcase classname="test_prize_world_gc_live_iter81" name="test_session_start_accepts_numeric_level" time="0.089" /><testcase classname="test_prize_world_gc_live_iter81" name="test_session_start_locked_level2_rejected" time="0.088" /><testcase classname="test_prize_world_gc_live_iter81" name="test_attempt_summary_best_time" time="0.086"><failure message="AssertionError: best_verified_time_ms is hard-coded to None&#10;assert None is not None">player = &lt;requests.sessions.Session object at 0xfba86b89ee50&gt;
+
+    def test_attempt_summary_best_time(player):
+        r = player.get(f"{BASE_URL}/api/prize-worlds/ultra/attempts/1")
+        assert r.status_code == 200
+&gt;       assert r.json()["best_verified_time_ms"] is not None, "best_verified_time_ms is hard-coded to None"
+E       AssertionError: best_verified_time_ms is hard-coded to None
+E       assert None is not None
+
+test_prize_world_gc_live_iter81.py:121: AssertionError</failure></testcase><testcase classname="test_prize_world_gc_live_iter81" name="test_ultra_analytics" time="0.084" /><testcase classname="test_prize_world_gc_live_iter81" name="test_analytics_requires_admin" time="0.080" /></testsuite></testsuites>

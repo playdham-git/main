@@ -108,6 +108,20 @@ PRESETS = {
 }
 
 
+def check_config(game_id: str, config: dict) -> None:
+    """Reject admin values players would never actually get."""
+    for key, label, kind, allowed, _ in GAMES[game_id]["fields"]:
+        value = config.get(key)
+        if value in (None, "") or kind == "bool":
+            continue
+        if kind == "select" and str(value) not in map(str, allowed):
+            raise ValueError(f"{label}: {value} is not allowed (choose {', '.join(map(str, allowed))})")
+        if kind != "select" and not allowed[0] <= int(value) <= allowed[1]:
+            raise ValueError(f"{label} must be between {allowed[0]} and {allowed[1]}")
+    if config.get("difficulty") not in (None, "", *DIFFICULTIES):
+        raise ValueError(f"Difficulty must be one of {', '.join(DIFFICULTIES)}")
+
+
 def resolve_config(game_id: str, config: dict | None) -> dict:
     """Defaults <- difficulty preset <- explicit admin values, clamped to each field's allowed range."""
     if game_id not in GAMES:

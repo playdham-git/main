@@ -14,7 +14,7 @@ const inputClass = 'mt-1 h-9 w-full rounded-md border border-slate-300 bg-white 
 
 function Field({ field, value, onChange, disabled, testid }) {
   if (field.type === 'bool') return <label className="flex items-center gap-2 text-xs font-semibold text-slate-600"><input type="checkbox" disabled={disabled} data-testid={testid} checked={Boolean(value)} onChange={(e) => onChange(e.target.checked)} />{field.label}</label>;
-  if (field.type === 'select') return <label className="text-xs font-semibold text-slate-600">{field.label}<select disabled={disabled} data-testid={testid} value={value ?? ''} onChange={(e) => onChange(e.target.value)} className={inputClass}><option value="">(difficulty preset)</option>{field.options.map((o) => <option key={o} value={o}>{o.replace(/_/g, ' ')}</option>)}</select></label>;
+  if (field.type === 'select') return <label className="text-xs font-semibold text-slate-600">{field.label}<select disabled={disabled} data-testid={testid} value={value ?? ''} onChange={(e) => onChange(field.options.find((o) => String(o) === e.target.value) ?? '')} className={inputClass}><option value="">(difficulty preset)</option>{field.options.map((o) => <option key={o} value={o}>{String(o).replace(/_/g, ' ')}</option>)}</select></label>;
   return <label className="text-xs font-semibold text-slate-600">{field.label}<input disabled={disabled} data-testid={testid} type="number" min={field.range?.[0]} max={field.range?.[1]} value={value ?? ''} placeholder={field.range ? `${field.range[0]}–${field.range[1]}` : ''} onChange={(e) => onChange(e.target.value === '' ? '' : Number(e.target.value))} className={inputClass} /></label>;
 }
 

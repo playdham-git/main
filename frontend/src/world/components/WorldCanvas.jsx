@@ -139,8 +139,8 @@ function LevelCountdownBadge({
   const days = Math.floor(left / 86400);
   const hours = Math.floor((left % 86400) / 3600);
   const minutes = Math.floor((left % 3600) / 60);
-  // DD:HH:MM when days remain, HH:MM under a day, MM:SS in the final hour.
-  const val = days > 0 ? `${p2(days)}:${p2(hours)}:${p2(minutes)}` : left >= 3600 ? `${p2(hours)}:${p2(minutes)}` : `${p2(minutes)}:${p2(left % 60)}`;
+  // '3d 4h 05m' when days remain, HH:MM under a day, MM:SS in the final hour.
+  const val = days > 0 ? `${days}d ${hours}h ${p2(minutes)}m` : left >= 3600 ? `${p2(hours)}:${p2(minutes)}` : `${p2(minutes)}:${p2(left % 60)}`;
 
   return (
     <span

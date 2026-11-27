@@ -908,3 +908,12 @@ Root causes fixed:
 ## 2026-11-27 — Homepage world banners
 - Added AI banner art for Mini/Mega/Ultra/Legends on the homepage "Choose your world" section (`components/home/PrizeWorlds.jsx`, assets in `src/assets/world-banners/`, 3840px for desktop + 960px `-sm` for phones via <picture>).
 - Advanced Skill Games system (pro_games) still IN PROGRESS / not fully verified — resume: wire ProGameLevelEditor into admin, end-to-end test.
+
+## 2026-11-27 — GC Settings for all 4 worlds + launch scheduling + analytics
+- /admin/world-gc-settings now has world tabs Mini | Mega | Ultra | Legends (components/admin/prizeworld/*). Mini keeps its own engine/settings (now with Pro game difficulty/variation fields); /admin/prize-worlds shows the 3 prize worlds.
+- Per world: Launch & schedule panel (IST date/time, Schedule launch, Launch now, Reschedule until start), World rules form, per-championship level games (Default + per-championship overrides; started championships locked in UI and API), live preview for every game, attempts analytics (per level, per player, per attempt, CSV).
+- Schedule = Mini World rules: L1 opens at start, level N opens 00:00 IST day N, opened levels stay playable until Champion closes; next championship auto-starts (auto_approve_next set on launch).
+- Launch archives preview championships softly (negative numbers, status superseded); funding checked BEFORE archiving; funding deducted correctly.
+- Pro game configs validated on save (invalid variation values rejected). Player best verified time now returned.
+- Test player: pwtester@playdham.com (see test_credentials.md). Ultra World is LIVE (Championship 1), Legends scheduled, Mega preview (needs ₹10,000 funding to launch).
+- Not done: Mini World was NOT moved onto the shared engine (its 14k-line engine has tokens/avatars/cohorts; moving would reset player progress).

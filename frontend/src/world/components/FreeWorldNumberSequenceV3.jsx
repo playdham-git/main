@@ -2477,7 +2477,9 @@ if (
                   : (
                       championMode
                         ? 'This Champion run was not verified as complete.'
-                        : (gameGuide?.mistakes || `${gameName} was not completed.`)
+                        : clientScore?.solved
+                          ? 'Your run could not be verified, so it was not counted. Please try again.'
+                          : (gameGuide?.mistakes || `${gameName} was not completed.`)
                     )
             }
           </p>
@@ -2513,7 +2515,7 @@ if (
                 {clientScore
                   ? (clientScore.total != null
                       ? `${clientScore.correct} / ${clientScore.total}`
-                      : (clientScore.solved ? 'Solved' : 'Not solved'))
+                      : (clientScore.solved && success ? 'Solved' : clientScore.solved ? 'Not verified' : 'Not solved'))
                   : `${correctCount} / ${target}`}
               </strong>
 

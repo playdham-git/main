@@ -33,6 +33,7 @@ export function ChampionshipLevels({ config, onChange, launch, worldId, onPrevie
     const entry = next.championship_overrides?.[String(n)];
     if (!entry) return;
     if (level === 'champion') delete entry.champion; else entry.levels = (entry.levels || []).filter((r) => r.level !== level);
+    if (!entry.champion && !(entry.levels || []).length) delete next.championship_overrides[String(n)];
     onChange(next);
   };
   const cards = [...config.levels.map((l) => l.level), 'champion'];

@@ -256,10 +256,20 @@ async def world_level(world_id: str, level: int, request: Request):
 @router.get("/{world_id}/attempts/{level}")
 async def world_attempts(world_id: str, level: int, request: Request):
     level_data = await world_level(world_id, level, request)
+    best = None
+    try:
+        user = await get_current_user(request)
+        champ = await _current_championship(get_db(), _world_id(world_id))
+        row = await get_db().prize_world_scores.find_one(
+            {"world_id": _world_id(world_id), "championship_number": champ["championship_number"],
+             "level_key": f"L{level}", "user_id": user["user_id"]}, {"_id": 0, "duration_ms": 1})
+        best = row.get("duration_ms") if row else None
+    except HTTPException:
+        pass
     return {
         "level": level,
         "attempts": level_data["level"]["attempts"],
-        "best_verified_time_ms": None,
+        "best_verified_time_ms": best,
     }
 
 
@@ -274,7 +284,7 @@ async def _current_championship(db, world_id: str):
 
 class StartInput(BaseModel):
     championship_number: int = Field(..., ge=1, le=1000)
-    level: str
+    level: int | str
 
 
 class SubmitInput(BaseModel):
@@ -537,6 +547,14 @@ async def update_settings(world_id: str, payload: dict, request: Request):
     db = get_db()
     existing = await get_config(db, world_id)
     payload = {k: v for k, v in payload.items() if k not in {"launch", "_id", "updated_at", "created_at", "launch_at", "enabled_at"}}
+    now = datetime.now(timezone.utc)
+    started = {r["championship_number"] for r in await db.prize_world_championships.find(
+        {"world_id": world_id, "championship_number": {"$gt": 0}, "start_at": {"$lte": now}},
+        {"_id": 0, "championship_number": 1}).to_list(1000)}
+    before = existing.get("championship_overrides") or {}
+    for key, value in (payload.get("championship_overrides") or {}).items():
+        if str(key).isdigit() and int(key) in started and value != before.get(str(key)):
+            raise HTTPException(422, f"Championship {key} has already started; its games are locked")
     try:
         normalized = normalize_world_config(world_id, payload, existing)
     except ValueError as exc:
@@ -576,13 +594,17 @@ async def launch_world(world_id: str, payload: LaunchInput, request: Request):
     config = await get_config(db, world_id)
     config.pop("_id", None)
     now = datetime.now(timezone.utc)
+    commitment = champion_prize_for(config, 1) + sum(sum(r.get("rank_prizes") or []) for r in config.get("levels") or [])
+    if not payload.preview_mode and int(config.get("prize_funding_balance") or 0) < commitment:
+        raise HTTPException(409, f"Insufficient prize funding: ₹{commitment:,} needed for Championship 1")
     await _supersede_previews(db, world_id, now)
     created = await _create_championship(
         db, world_id, config, payload.start_at, 1, now, preview_mode=payload.preview_mode
     )
     await db.prize_world_settings.update_one(
         {"world_id": world_id},
-        {"$set": {**{k: v for k, v in config.items() if k not in {"created_at", "created_by"}},
+        {"$set": {**{k: v for k, v in config.items()
+                     if k not in {"created_at", "created_by", "prize_funding_balance", "active_championship_number"}},
                   "enabled": True, "enabled_at": now, "enabled_by": admin.get("user_id"),
                   "preview_mode": payload.preview_mode, "auto_approve_next": True,
                   "launch_at": _aware(payload.start_at), "updated_at": now}},
