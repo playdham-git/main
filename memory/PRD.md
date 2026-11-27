@@ -904,3 +904,7 @@ Root causes fixed:
 - LandmarkBadge: "You are at <landmark>" for the map layer in view (prize worlds always; Mini only with india map theme).
 - Phones (<=768px) load centre-cropped -sm copies of every map/entrance (styles/mobileMaps.css, --pd-map-bg-sm); desktop keeps 4K.
 - Tested iteration_80 (heading visibility fixed after).
+
+## 2026-11-27 — Homepage world banners
+- Added AI banner art for Mini/Mega/Ultra/Legends on the homepage "Choose your world" section (`components/home/PrizeWorlds.jsx`, assets in `src/assets/world-banners/`, 3840px for desktop + 960px `-sm` for phones via <picture>).
+- Advanced Skill Games system (pro_games) still IN PROGRESS / not fully verified — resume: wire ProGameLevelEditor into admin, end-to-end test.
