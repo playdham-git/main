@@ -25,8 +25,8 @@ export default function TermsGate() {
   const [dismissed, setDismissed] = useState(false);   // client-side only for this session
 
   const path = typeof window !== 'undefined' ? window.location.pathname : '/';
-  const isAuthFlow = path.startsWith('/login')
-    || path.startsWith('/admin/login')
+  const isAuthFlow = path.startsWith('/login') || path.startsWith('/sign-in') || path.startsWith('/sign-up')
+    || path.startsWith('/sign-in')
     || path.startsWith('/auth')
     || path.startsWith('/legal');
 
@@ -36,6 +36,7 @@ export default function TermsGate() {
     user &&
     !isAuthFlow &&
     !dismissed &&
+    user.method !== 'clerk' &&
     !user.terms_accepted_at;
 
   const accept = async () => {

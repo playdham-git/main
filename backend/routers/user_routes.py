@@ -297,19 +297,8 @@ async def upload_kyc_document(request: Request, kind: str, file: UploadFile = Fi
 
 
 async def _resolve_user_from_token(db, token: Optional[str]):
-    if not token:
-        return None
-    uid = decode_jwt(token)
-    if uid:
-        u = await db.users.find_one({'user_id': uid}, {'_id': 0, 'password_hash': 0})
-        if u:
-            return u
-    sess = await db.user_sessions.find_one({'session_token': token}, {'_id': 0})
-    if sess:
-        u = await db.users.find_one({'user_id': sess['user_id']}, {'_id': 0, 'password_hash': 0})
-        if u:
-            return u
-    return None
+    from auth import user_from_token
+    return await user_from_token(token, db)
 
 
 @router.get('/kyc/file/{file_id}')
@@ -321,7 +310,7 @@ async def get_kyc_file(file_id: str, request: Request, auth: Optional[str] = Que
 
     header = request.headers.get('Authorization') or ''
     token = header.split(' ', 1)[1].strip() if header.lower().startswith('bearer ') else None
-    token = token or auth or request.cookies.get('session_token')
+    token = token or auth or request.cookies.get('__session')
 
     requester = await _resolve_user_from_token(db, token)
     if not requester:

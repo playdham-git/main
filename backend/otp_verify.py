@@ -112,7 +112,7 @@ def twilio_verify_client() -> tuple[Client, str]:
     service_sid = os.environ.get('TWILIO_VERIFY_SERVICE_SID')
 
     if not sid or not token or not service_sid:
-        raise HTTPException(status_code=503, detail='Verification service not configured')
+        raise HTTPException(status_code=503, detail='Mobile verification is not available yet. Please try again later.')
 
     return Client(sid, token), service_sid
 

@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Users, Package, ShoppingBag, Trophy, BarChart3, LogOut, Shield, CreditCard, Settings as SettingsIcon, ShieldCheck, Wallet as WalletIcon, Gamepad2, Menu, X, ClipboardList, FileText, Building2, Mailbox, Gift, Banknote, Bell, Medal, LifeBuoy, Handshake, CalendarCog, Megaphone, Globe2 } from 'lucide-react';
+import { LayoutDashboard, Users, Trophy, BarChart3, LogOut, Shield, Settings as SettingsIcon, ShieldCheck, Wallet as WalletIcon, Gamepad2, Menu, X, ClipboardList, FileText, Building2, Gift, Banknote, Bell, Medal, LifeBuoy, Handshake, CalendarCog, Megaphone, Globe2 } from 'lucide-react';
+import Package from 'lucide-react/dist/esm/icons/package';
+import ShoppingBag from 'lucide-react/dist/esm/icons/shopping-bag';
+import CreditCard from 'lucide-react/dist/esm/icons/credit-card';
+import Mailbox from 'lucide-react/dist/esm/icons/mailbox';
 import { useAuth } from '../../context/AuthContext';
 import PrizeLeagueLogo from '../layout/PrizeLeagueLogo';
 import MeeraChat from '../MeeraChat';
@@ -57,7 +61,7 @@ export default function AdminLayout() {
 
  useEffect(() => {
  if (loading) return;
- if (!user) nav('/admin/login', { replace: true });
+ if (!user) nav('/sign-in', { replace: true });
  else if (user.role === 'influencer') nav('/influencer', { replace: true });
  else if (!['admin', 'super_admin', 'operator', 'support'].includes(user.role)) nav('/', { replace: true });
  }, [user, loading, nav]);
@@ -95,7 +99,7 @@ export default function AdminLayout() {
  <div className="p-3 border-t border-white/10 space-y-1" onClick={onNav}>
  <button
  data-testid="admin-logout"
- onClick={async () => { await logout(); window.location.href = '/admin/login'; }}
+ onClick={async () => { await logout(); window.location.href = '/sign-in'; }}
  className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-rose-300 hover:bg-rose-500/10"
  ><LogOut className="w-4 h-4" /> Sign out</button>
  </div>

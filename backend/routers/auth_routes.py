@@ -142,6 +142,58 @@ async def _default_legacy_user_country(db, user: dict) -> None:
         user['country_of_residence'] = fresh['country_of_residence']
 
 
+def _clerk_profile(clerk_id: str) -> dict:
+    import requests
+    r = requests.get(f'https://api.clerk.com/v1/users/{clerk_id}', timeout=10,
+                     headers={'Authorization': f"Bearer {os.environ['CLERK_SECRET_KEY']}", 'User-Agent': 'playdham-app'})
+    r.raise_for_status()
+    return r.json()
+
+
+async def provision_clerk_user(db, clerk_id: str) -> dict:
+    """First Clerk sign-in: link to the user with the same verified email, or create a new Playdham user."""
+    from starlette.concurrency import run_in_threadpool
+    profile = await run_in_threadpool(_clerk_profile, clerk_id)
+    primary_id = profile.get('primary_email_address_id')
+    emails = profile.get('email_addresses') or []
+    primary = next((e for e in emails if e.get('id') == primary_id), emails[0] if emails else {})
+    email = (primary.get('email_address') or '').lower()
+    verified = (primary.get('verification') or {}).get('status') == 'verified'
+    if not email or not verified:
+        raise HTTPException(status_code=403, detail='Please verify your email address to continue.')
+    admins = {e.strip().lower() for e in os.environ.get('ADMIN_EMAIL', '').split(',') if e.strip()}
+    now = datetime.now(timezone.utc)
+    name = ' '.join(x for x in [profile.get('first_name'), profile.get('last_name')] if x) or email.split('@')[0]
+    via_google = any((a.get('provider') or '').endswith('google') for a in profile.get('external_accounts') or [])
+    existing = await db.users.find_one({'email': email}, {'_id': 0, 'user_id': 1, 'clerk_user_id': 1, 'role': 1})
+    if existing and existing.get('clerk_user_id') not in (None, clerk_id):
+        raise HTTPException(status_code=409, detail='This email is linked to another account.')
+    if existing:
+        update = {'clerk_user_id': clerk_id, 'email_verified': True,
+                  'email_verified_at': now, 'last_login_at': now}
+        if email in admins:
+            update['role'] = 'super_admin'
+        await db.users.update_one({'user_id': existing['user_id']}, {'$set': update, '$addToSet': {'login_methods': 'clerk'}})
+    else:
+        public_id = await allocate_user_public_id(db)
+        user_obj = User(email=email, email_verified=True, email_verified_at=now, name=name, public_id=public_id,
+                        picture=profile.get('image_url'), method='clerk',
+                        role='super_admin' if email in admins else 'user',
+                        free_world_started_global_contest=await _world_signup_contest(db, now))
+        doc = user_obj.model_dump()
+        doc.update({'clerk_user_id': clerk_id, 'acquisition_type': 'unresolved', 'promotion_eligibility_status': 'pending',
+                    'signup_bonus_offer_eligible': False, 'email_verified_source': 'google' if via_google else 'clerk',
+                    'login_methods': ['clerk'], 'last_login_at': now})
+        try:
+            await db.users.insert_one(doc)
+        except Exception:
+            # A parallel first request may have created the user already.
+            pass
+    user = await db.users.find_one({'clerk_user_id': clerk_id}, {'_id': 0, 'password_hash': 0})
+    await _assert_login_allowed(db, user)
+    return user
+
+
 async def _assert_login_allowed(db, user: dict) -> None:
     from services.country_policy import user_access
     if user.get('role') in _PRIVILEGED_ROLES:
@@ -1058,3 +1110,7 @@ async def set_sms_consent(inp: SmsConsentInput, request: Request):
     await db.users.update_one({'user_id': user['user_id']}, {'$set': update})
     fresh = await db.users.find_one({'user_id': user['user_id']}, {'_id': 0, 'password_hash': 0})
     return {'ok': True, 'user': _to_public(fresh)}
+
+_RETIRED_PATHS = {'/api/auth/register', '/api/auth/login', '/api/auth/session', '/api/auth/bootstrap-admin',
+                  '/api/auth/password-reset/send', '/api/auth/password-reset/confirm'}
+router.routes[:] = [r for r in router.routes if getattr(r, 'path', '') not in _RETIRED_PATHS]

@@ -5,8 +5,15 @@ export const API = `${BACKEND_URL}/api`;
 
 export const api = axios.create({ baseURL: API, withCredentials: true });
 
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('gz_token');
+// Clerk session token getter, set by AuthProvider; lastToken serves direct file links.
+let tokenGetter = null;
+let lastToken = '';
+export const setTokenGetter = (fn) => { tokenGetter = fn; if (!fn) lastToken = ''; };
+export const authToken = () => lastToken;
+
+api.interceptors.request.use(async (config) => {
+  const token = tokenGetter ? await tokenGetter() : null;
+  lastToken = token || '';
   if (token) config.headers.Authorization = `Bearer ${token}`;
   if ((config.method || 'get').toLowerCase() !== 'get') getCache.clear();
   return config;
@@ -22,7 +29,7 @@ const rawGet = api.get.bind(api);
 api.get = (url, config) => {
   const dedupeOnly = DEDUPE_GET.some((re) => re.test(url));
   if (!dedupeOnly && !CACHEABLE_GET.some((re) => re.test(url))) return rawGet(url, config);
-  const key = `${localStorage.getItem('gz_token') || ''}|${url}|${JSON.stringify(config?.params || {})}`;
+  const key = `${tokenGetter ? 'auth' : 'anon'}|${url}|${JSON.stringify(config?.params || {})}`;
   const hit = getCache.get(key);
   if (hit && Date.now() - hit.at < (dedupeOnly ? 1500 : CACHE_TTL_MS)) return hit.promise;
   const promise = rawGet(url, config).catch((err) => { getCache.delete(key); throw err; });

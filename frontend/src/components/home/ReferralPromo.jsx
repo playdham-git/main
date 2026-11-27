@@ -84,7 +84,7 @@ export default function ReferralPromo() {
                 <>
                   <div className="text-lg font-display font-bold">Ready to invite friends?</div>
                   <p className="text-white/80 text-sm mt-1">Sign up to get your personal invite link and start earning referral reward tokens.</p>
-                  <Link to="/login?tab=signup" className="mt-4 inline-block">
+                  <Link to="/sign-up" className="mt-4 inline-block">
                     <Button className="bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600 text-white shadow-lg">
                       Sign up free <ArrowRight className="w-4 h-4 ml-1" />
                     </Button>

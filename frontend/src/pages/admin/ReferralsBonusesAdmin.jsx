@@ -1,19 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Gift,
-  Users,
-  Coins,
-  Search,
-  CheckCircle2,
-  Clock,
-  CreditCard,
-  Ticket,
-  RefreshCw,
-  Save,
-  Plus,
-  Zap as Power,
-} from 'lucide-react';
+import { Gift, Users, Coins, Search, CheckCircle2, Clock, Ticket, RefreshCw, Save, Plus, Zap as Power } from 'lucide-react';
+import CreditCard from 'lucide-react/dist/esm/icons/credit-card';
 
 import { api, offersAPI } from '../../lib/api';
 import { refreshActiveOffer } from '../../lib/useActiveOffer';

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { adminAPI } from '../../lib/api';
+import { adminAPI, authToken } from '../../lib/api';
 import { Button } from '../../components/ui/button';
 import { Check, X, Clock, Shield, FileText } from 'lucide-react';
 import { useToast } from '../../hooks/use-toast';
@@ -60,12 +60,12 @@ export default function KycAdmin() {
                 {(k.passport_url || k.address_proof_url) && (
                   <div className="flex flex-wrap gap-2 pt-2">
                     {k.passport_url && (
-                      <a href={`${k.passport_url}${k.passport_url.includes('?') ? '&' : '?'}auth=${localStorage.getItem('gz_token') || ''}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 hover:bg-teal-200 font-medium">
+                      <a href={`${k.passport_url}${k.passport_url.includes('?') ? '&' : '?'}auth=${authToken() || ''}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 hover:bg-teal-200 font-medium">
                         📄 View ID / Passport
                       </a>
                     )}
                     {k.address_proof_url && (
-                      <a href={`${k.address_proof_url}${k.address_proof_url.includes('?') ? '&' : '?'}auth=${localStorage.getItem('gz_token') || ''}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 font-medium">
+                      <a href={`${k.address_proof_url}${k.address_proof_url.includes('?') ? '&' : '?'}auth=${authToken() || ''}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 font-medium">
                         📄 View Address Proof
                       </a>
                     )}

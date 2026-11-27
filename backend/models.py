@@ -215,7 +215,7 @@ class User(BaseModel):
     username: Optional[str] = None  # auto-generated: firstname + DOB-day + NN
     picture: Optional[str] = None
     password_hash: Optional[str] = None  # only for email/password users
-    method: Literal['email', 'google'] = 'email'
+    method: Literal['email', 'google', 'clerk'] = 'email'
     role: Literal['user', 'admin', 'super_admin', 'operator', 'support', 'influencer'] = 'user'
     must_change_password: bool = False  # forced on Super Admin first login
     free_world_started_global_contest: Optional[int] = None

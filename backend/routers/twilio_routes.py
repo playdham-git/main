@@ -17,7 +17,7 @@ from typing import Optional
 
 from pydantic import BaseModel, Field
 
-from auth import create_jwt, get_current_user
+from auth import get_current_user
 from models import UserPublic
 from otp_verify import _is_prod, normalize_phone, twilio_verify_client
 
@@ -186,27 +186,4 @@ async def verify_and_bind(inp: VerifyOtpInput, request: Request):
     return {
         'ok': True,
         'user': _to_public(updated),
-    }
-
-
-@router.post('/login-verify')
-async def login_via_otp(inp: VerifyOtpInput):
-    """Verify OTP and return a JWT for the user whose verified phone matches."""
-    from deps import get_db
-    from otp_verify import verify_twilio_otp
-    db = get_db()
-
-    phone = await verify_twilio_otp(inp.phone, inp.code)
-
-    user = await db.users.find_one({'phone': phone, 'phone_verified': True}, {'_id': 0, 'password_hash': 0})
-    if not user:
-        raise HTTPException(status_code=404, detail='No account found for this phone. Please sign up first.')
-    from services.country_policy import user_access
-    if not (await user_access(db, user))['permissions'].get('allow_login', True):
-        raise HTTPException(status_code=403, detail='Login is not available in your country.')
-
-    token = create_jwt(user['user_id'])
-    return {
-        'user': _to_public(user),
-        'token': token,
     }

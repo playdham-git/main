@@ -1043,7 +1043,7 @@ if (
           window.setTimeout(
             () => {
               window.location.href =
-                '/login';
+                '/sign-in';
             },
             1500,
           );
