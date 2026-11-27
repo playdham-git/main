@@ -8,6 +8,7 @@ import { useToast } from '../hooks/use-toast';
 import { ShieldCheck, Lock } from 'lucide-react';
 import PrizeLeagueLogo from '../components/layout/PrizeLeagueLogo';
 import BackButton from '../components/BackButton';
+import '../styles/auth.css';
 
 export default function AdminLogin() {
  const { login } = useAuth();
@@ -39,13 +40,14 @@ export default function AdminLogin() {
  };
 
  return (
- <div className="min-h-screen flex items-center justify-center px-4 py-12 pl-hero-bg relative overflow-hidden">
+ <div className="pd-auth pd-auth-dark min-h-screen flex items-center justify-center px-4 py-12 pl-hero-bg relative overflow-hidden" data-testid="admin-login-page">
+ <div className="absolute inset-0 pd-auth-pattern pointer-events-none" />
  <div className="absolute top-0 left-0 w-96 h-96 bg-[#1BD961]/40 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
  <div className="absolute bottom-0 right-0 w-[32rem] h-[32rem] bg-[#FFD54A]/15 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
 
  <div className="relative w-full max-w-md">
  <BackButton className="mb-6 text-white/60 hover:text-[#FFD54A]" />
- <div className="pl-glass rounded-2xl shadow-2xl p-8">
+ <div className="pl-glass pd-auth-rise rounded-3xl shadow-2xl p-8 sm:p-10 border border-white/10">
  <div className="flex items-center gap-3 mb-6">
  <PrizeLeagueLogo size={44} />
  <div className="ml-auto text-[10px] uppercase tracking-widest font-bold text-[#FFD54A]/80 flex items-center gap-1"><ShieldCheck className="w-3.5 h-3.5" /> Staff</div>
@@ -54,9 +56,9 @@ export default function AdminLogin() {
  <p className="text-sm text-white/60 mb-6">Restricted access. Staff accounts only.</p>
 
  <form onSubmit={submit} className="space-y-4">
- <div><Label className="text-white/80 mb-1 block">Work email</Label><Input name="email" type="email" required placeholder="admin@playdham.com" className="bg-white/5 border-white/10 text-white placeholder:text-white/40" /></div>
- <div><Label className="text-white/80 mb-1 block">Password</Label><Input name="password" type="password" required placeholder="••••••••" className="bg-white/5 border-white/10 text-white placeholder:text-white/40" /></div>
- <Button type="submit" disabled={busy} className="w-full h-11 pl-btn-gold font-extrabold hover:brightness-105">
+ <div><Label className="text-white/80 mb-1 block">Work email</Label><Input name="email" type="email" required placeholder="admin@playdham.com" className="h-12 bg-white/5 border-white/10 text-white placeholder:text-white/40" /></div>
+ <div><Label className="text-white/80 mb-1 block">Password</Label><Input name="password" type="password" required placeholder="••••••••" className="h-12 bg-white/5 border-white/10 text-white placeholder:text-white/40" /></div>
+ <Button type="submit" disabled={busy} data-testid="admin-login-submit" className="w-full h-12 pl-btn-gold font-extrabold hover:brightness-105">
  {busy ? 'Signing in…' : <><Lock className="w-4 h-4 mr-1" /> Sign in to admin</>}
  </Button>
  </form>

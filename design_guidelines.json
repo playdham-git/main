@@ -1,0 +1,105 @@
+{
+  "theme": "hybrid_light_with_dark_brand_panel",
+  "project_title": "Playdham Auth Experience (Login & Signup Polish)",
+  "context": "Indian free skill-games web app login & signup pages. Strictly preserve layout, UX flow, tabs, fields, steps, testIds, and business logic while dramatically elevating visual aesthetics.",
+  "colors": {
+    "brand_primary_green": "#1BD961",
+    "brand_secondary_green": "#36E677",
+    "brand_deep_green": "#0D2A1A",
+    "brand_obsidian_green": "#071A10",
+    "brand_accent_gold": "#FFD54A",
+    "brand_accent_gold_rich": "#E9A700",
+    "brand_accent_gold_light": "#FFE68A",
+    "surface_form_bg": "#FFFFFF",
+    "surface_form_subtle": "#F8FAFC",
+    "border_subtle": "rgba(226, 232, 240, 0.8)",
+    "border_focus_green": "rgba(27, 217, 97, 0.6)",
+    "text_headings": "#0F172A",
+    "text_body": "#334155",
+    "text_muted": "#64748B"
+  },
+  "typography": {
+    "headings_font": "Poppins, sans-serif",
+    "body_font": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    "hero_h1_size": "text-4xl sm:text-5xl lg:text-5xl font-extrabold tracking-tight leading-[1.15]",
+    "form_h1_size": "text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight",
+    "step_heading_size": "text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight",
+    "label_size": "text-xs font-semibold text-slate-700 uppercase tracking-wider"
+  },
+  "layout_and_containers": {
+    "desktop_split": "grid lg:grid-cols-12 min-h-screen bg-slate-50/50",
+    "left_brand_panel": "hidden lg:flex lg:col-span-5 xl:col-span-5 relative flex-col justify-between p-10 xl:p-14 text-white pl-hero-bg overflow-hidden border-r border-emerald-900/40",
+    "right_form_panel": "col-span-12 lg:col-span-7 xl:col-span-7 flex flex-col justify-center items-center px-4 py-8 sm:px-8 sm:py-12 relative overflow-y-auto",
+    "form_card_wrapper": "w-full max-w-lg bg-white rounded-3xl p-6 sm:p-10 shadow-[0_20px_50px_rgba(15,23,42,0.06)] border border-slate-100/90 relative z-10",
+    "mobile_brand_strip": "lg:hidden flex items-center justify-between w-full max-w-lg mb-6 px-1"
+  },
+  "visual_enhancers": {
+    "left_panel_textures": [
+      "Subtle geometric Indian jaali / rangoli SVG background pattern at 5% opacity to evoke Indian gaming authenticity without distraction.",
+      "Dual ambient glow orbs with blur-3xl: top-right in warm gold (#FFD54A/20) and bottom-left in vivid emerald (#36E677/25) with staggered pl-float animation.",
+      "Refined glass feature pills (pl-glass-panel) with 1px border-white/15, subtle backdrop-blur-md, and gold gradient icon container with warm inner glow.",
+      "Decorative floating game token badge showing '100+ Free Skill Games' with gold micro-star embellishments."
+    ],
+    "right_form_refinements": [
+      "Mode switch tabs (Sign up free / Log in): Pill-segmented container with slate-100 bg, p-1.5, smooth slider feel, active tab getting crisp white bg, dark slate-900 text, and emerald badge dot.",
+      "Google Sign-In button: Crisp white with 1px border-slate-200, hover:bg-slate-50/80 hover:border-emerald-400 hover:shadow-sm transition-all duration-200 font-semibold.",
+      "OR divider: Fine hairline with letter-spacing 0.25em uppercase label, slate-400.",
+      "Input styling: Custom .pd-auth-input focus state featuring a 3px soft ring `ring-2 ring-[#1BD961]/25 border-[#1BD961]` with 0.15s ease transition.",
+      "Progress bar for 5-step wizard: Smooth rounded capsules with glowing emerald indicator, clear step counter ('Step X of 5') and active step pulse.",
+      "Gold primary buttons (.pl-btn-gold): Rich double-layer gradient with refined bottom bevel `inset 0 -2px 0 rgba(0,0,0,0.12)`, hover translateY(-1px), active scale-[0.99] with warm gold shadow."
+    ]
+  },
+  "scoped_css_spec": {
+    "wrapper_class": "pd-auth",
+    "styles_to_inject_or_apply": {
+      ".pd-auth input": "transition: border-color 0.15s ease, box-shadow 0.15s ease !important; border-radius: 0.75rem !important;",
+      ".pd-auth input:focus": "border-color: #1BD961 !important; box-shadow: 0 0 0 3px rgba(27, 217, 97, 0.2) !important; outline: none !important;",
+      ".pd-auth-badge": "background: rgba(255, 213, 74, 0.15); border: 1px solid rgba(255, 213, 74, 0.4); color: #FFD54A;",
+      ".pd-auth-glass-card": "background: rgba(13, 42, 26, 0.65); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12);",
+      ".pd-mode-tab-active": "background: #ffffff; color: #0f172a; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); font-weight: 700;",
+      ".pd-mode-tab-inactive": "color: #64748b; font-weight: 600; hover:color: #0f172a;"
+    }
+  },
+  "component_path": {
+    "login_page": "/app/frontend/src/pages/Login.jsx",
+    "signup_wizard": "/app/frontend/src/components/auth/SignupWizard.jsx",
+    "forgot_password_page": "/app/frontend/src/pages/ForgotPassword.jsx",
+    "admin_login_page": "/app/frontend/src/pages/AdminLogin.jsx"
+  },
+  "image_urls": [
+    {
+      "category": "auth_left_panel_gaming_accents",
+      "image_url": "https://images.unsplash.com/photo-1624365169106-1f1f4cd65c91?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwyfHxnb2xkJTIwY29pbnMlMjBjYXNpbm8lMjBnYW1pbmd8ZW58MHx8fHwxNzk1Nzg2NTQ5fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Premium metallic gold coins texture for subtle decorative badge or coin scatter background in left hero panel",
+      "usage_guideline": "Use as a low-opacity decorative masked background or small prize token badge element in the desktop left hero panel, never as a distracting high-contrast image"
+    },
+    {
+      "category": "auth_left_panel_tokens",
+      "image_url": "https://images.unsplash.com/photo-1624365168012-7ed139887755?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHw0fHxnb2xkJTIwY29pbnMlMjBjYXNpbm8lMjBnYW1pbmd8ZW58MHx8fHwxNzk1Nzg2NTQ5fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Gold prize tokens collection representing winnings and tournaments",
+      "usage_guideline": "Subtle thumbnail accent for 'Real cash prizes' trust element"
+    }
+  ],
+  "accessibility_and_contrast": {
+    "wcag_level": "WCAG AA compliant",
+    "focus_indicators": "High-contrast emerald ring (#1BD961) with 3px spread on all inputs and buttons",
+    "text_contrast": "Slate-900 on white form background (15.5:1 ratio), Gold text with dark emerald backdrop (7.2:1 ratio), Slate-600 secondary text (5.1:1 ratio)",
+    "reduced_motion": "All float and shimmer effects respect prefers-reduced-motion: reduce"
+  },
+  "instructions_to_main_agent": [
+    "1. Strict preservation rule: DO NOT modify any routes, API calls (authAPI, api, offersAPI), AuthContext hooks, form field names, state variables, or any data-testid attributes.",
+    "2. All existing testIds like 'login-page', 'auth-mode-tabs', 'mode-signup', 'mode-login', 'google-signin', 'login-email', 'login-password', 'email-submit', 'tab-email', 'tab-phone', 'signup-wizard', 'signup-progress', 'signup-name', 'signup-country', 'signup-email', 'signup-dob', 'signup-password', 'signup-referral-code', 'signup-step1-next', 'signup-email-otp', 'signup-send-otp', 'signup-otp', 'signup-accept-terms', 'signup-finish', 'phone-login-input', 'phone-login-send', 'phone-login-code', 'phone-login-verify' MUST be preserved exactly as they are.",
+    "3. Apply the polished scoped container class '.pd-auth' to Login.jsx, SignupWizard.jsx, ForgotPassword.jsx, and AdminLogin.jsx.",
+    "4. Elevate the desktop left hero panel in Login.jsx: incorporate a clean decorative Indian skill-game pattern overlay (subtle SVG mandala/geometric pattern at opacity-10), layered ambient blur halos, an enhanced brand pill '100% Free Skill Competitions · Legal in India (18+)', and polished glass feature cards with gold micro-accents.",
+    "5. Elevate mobile layout (<1024px): Add a sleek top brand banner header with PrizeLeagueLogo, a subtle 'Play & Win Free Prizes' pill badge, so mobile users still get the high-end gaming brand feel before the form.",
+    "6. Polish the mode switcher tabs ('Sign up free' / 'Log in'): Give it a tactile modern pill feel with an active pill background, smooth font weights, and an active green micro-pip.",
+    "7. Enhance input fields: Add comfortable padding, clean 1px border with crisp emerald focus ring (shadow-[0_0_0_3px_rgba(27,217,97,0.18)]), and crisp Lucide icons.",
+    "8. Enhance SignupWizard 5-step progress: Display a clear 'Step X of 5' indicator alongside an emerald capsule bar, clean back buttons with smooth hover feedback, and distinct OTP input boxes with high readability."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "anti_ai_slop": "Avoid generic flat grey borders and plain forms. Blend Indian gaming enthusiasm with Swiss typography discipline.",
+    "button_states": "Buttons must have explicit hover, active, and disabled styles with transitions on transform, box-shadow, and filter.",
+    "spacing_rules": "Use generous padding inside containers (p-6 to p-10) to avoid cramped inputs and labels.",
+    "font_discipline": "Keep Poppins for titles and punchy headlines, Inter for labels, inputs, and legal disclaimers."
+  }
+}

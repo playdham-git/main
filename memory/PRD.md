@@ -890,3 +890,6 @@ Root causes fixed:
 
 ## 2026-11 — Reverted to original Playdham sign-in
 - User asked to restore the previous signup page: Clerk removed fully; original /login (signup wizard, email/phone OTP, Google) and /admin/login restored. Admin password login verified.
+
+## 2026-11 — Auth pages visual polish
+- Login/signup (/login), /admin/login, /forgot-password restyled via scoped styles/auth.css (.pd-auth): patterned hero panel, ₹ coins, glass feature cards, card form, pill tabs, green focus rings, mobile brand strip. Same fields, steps, flow and test ids.

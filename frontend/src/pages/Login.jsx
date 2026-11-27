@@ -5,7 +5,8 @@ import { Button } from '../components/ui/button';
 import { Label } from '../components/ui/label';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '../components/ui/tabs';
 import { useToast } from '../hooks/use-toast';
-import { Mail, Phone, Shield, Trophy, Zap } from 'lucide-react';
+import { Mail, Phone, Shield, Sparkles, Trophy, Zap } from 'lucide-react';
+import '../styles/auth.css';
 import { useAuth } from '../context/AuthContext';
 import { authAPI } from '../lib/api';
 import PrizeLeagueLogo from '../components/layout/PrizeLeagueLogo';
@@ -185,27 +186,33 @@ export default function Login() {
  };
 
  return (
- <div className="min-h-[calc(100vh-8rem)] grid lg:grid-cols-2 relative overflow-x-clip bg-white" data-testid="login-page">
- {/* Left panel — premium purple/gold brand hero */}
- <div className="relative hidden lg:flex flex-col justify-between p-12 text-white pl-hero-bg overflow-hidden">
- <div className="absolute -top-20 -right-20 w-80 h-80 bg-[#FFD54A]/25 rounded-full blur-3xl pl-float" />
- <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-[#36E677]/30 rounded-full blur-3xl pl-float" style={{ animationDelay: '1s' }} />
- <div className="relative">
+ <div className="pd-auth pd-auth-light min-h-[calc(100vh-8rem)] grid lg:grid-cols-12 relative overflow-x-clip bg-slate-50/60" data-testid="login-page">
+ {/* Left panel — brand hero */}
+ <div className="relative hidden lg:flex lg:col-span-5 flex-col justify-between p-10 xl:p-14 text-white pl-hero-bg overflow-hidden border-r border-emerald-900/40">
+ <div className="absolute inset-0 pd-auth-pattern pointer-events-none" />
+ <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#FFD54A]/20 rounded-full blur-3xl pl-float" />
+ <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-[#36E677]/25 rounded-full blur-3xl pl-float" style={{ animationDelay: '1s' }} />
+ <div className="absolute top-[22%] right-12 w-14 h-14 rounded-full pd-auth-coin flex items-center justify-center text-[#7a5200] font-extrabold text-xl" aria-hidden="true">₹</div>
+ <div className="absolute bottom-[26%] right-28 w-8 h-8 rounded-full pd-auth-coin opacity-80" style={{ animationDelay: '1.5s' }} aria-hidden="true" />
+ <div className="relative pd-auth-rise">
  <Link to="/" className="inline-flex"><PrizeLeagueLogo size={44} /></Link>
  </div>
  <div className="relative space-y-6">
- <h2 className="font-display text-5xl font-extrabold leading-tight">
+ <span className="pd-auth-badge pd-auth-rise inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em]" data-testid="login-hero-badge">
+ <Sparkles className="w-3.5 h-3.5" /> 100+ free skill games · 18+
+ </span>
+ <h2 className="pd-auth-rise pd-auth-rise-1 font-display text-5xl font-extrabold leading-[1.12] tracking-tight">
  Play. Compete.<br />
  <span className="pl-gold-text">Win amazing prizes.</span>
  </h2>
- <p className="text-white/80 text-lg max-w-md">100+ free skill games with unlimited levels. Climb the Free World and win real cash.</p>
- <div className="space-y-3 pt-4">
- <div className="flex items-center gap-3">
- <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 backdrop-blur flex items-center justify-center"><Trophy className="w-5 h-5 text-[#FFD54A]" /></div>
+ <p className="pd-auth-rise pd-auth-rise-2 text-white/80 text-lg max-w-md">100+ free skill games with unlimited levels. Climb the Free World and win real cash.</p>
+ <div className="pd-auth-rise pd-auth-rise-3 space-y-3 pt-4 max-w-md">
+ <div className="pd-auth-glass flex items-center gap-4 rounded-2xl p-4">
+ <div className="pd-auth-icon w-11 h-11 rounded-xl flex items-center justify-center"><Trophy className="w-5 h-5 text-[#FFD54A]" /></div>
  <div><div className="font-semibold">Real prizes</div><div className="text-xs text-white/60">Verified winners, delivered per T&amp;Cs</div></div>
  </div>
- <div className="flex items-center gap-3">
- <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 backdrop-blur flex items-center justify-center"><Zap className="w-5 h-5 text-[#FFD54A]" /></div>
+ <div className="pd-auth-glass flex items-center gap-4 rounded-2xl p-4">
+ <div className="pd-auth-icon w-11 h-11 rounded-xl flex items-center justify-center"><Zap className="w-5 h-5 text-[#FFD54A]" /></div>
  <div><div className="font-semibold">Always free</div><div className="text-xs text-white/60">No deposit needed · 18+ only</div></div>
  </div>
  </div>
@@ -214,38 +221,42 @@ export default function Login() {
  </div>
 
  {/* Right form panel */}
- <div className="flex items-center justify-center px-4 py-12">
- <div className="w-full max-w-md">
- <div className="lg:hidden mb-6"><PrizeLeagueLogo size={40} emblemOnly /></div>
+ <div className="lg:col-span-7 flex flex-col items-center justify-center px-4 py-8 sm:px-8 sm:py-12">
+ <div className="lg:hidden w-full max-w-lg mb-5 pd-auth-mobile-strip relative overflow-hidden rounded-2xl px-4 py-3 flex items-center justify-between" data-testid="login-mobile-brand">
+ <div className="absolute inset-0 pd-auth-pattern pointer-events-none" />
+ <Link to="/" className="relative inline-flex"><PrizeLeagueLogo size={34} /></Link>
+ <span className="relative pd-auth-badge rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider">Play &amp; win free</span>
+ </div>
+ <div className="pd-auth-card w-full max-w-lg rounded-3xl p-6 sm:p-10">
 
- <div className="flex gap-1 p-1 bg-slate-100 rounded-xl mb-6" data-testid="auth-mode-tabs">
+ <div className="flex gap-1 p-1.5 bg-slate-100 rounded-2xl mb-7" data-testid="auth-mode-tabs">
  <button
  onClick={() => setMode('register')}
  data-testid="mode-signup"
- className={`flex-1 py-2 rounded-lg text-sm font-bold transition-colors ${mode === 'register' ? 'bg-white text-[#1BD961] shadow' : 'text-slate-500'}`}
+ className={`pd-mode-tab flex-1 py-2.5 rounded-xl text-sm font-bold ${mode === 'register' ? 'pd-mode-tab-active' : 'pd-mode-tab-inactive'}`}
  >Sign up free</button>
  <button
  onClick={() => setMode('login')}
  data-testid="mode-login"
- className={`flex-1 py-2 rounded-lg text-sm font-bold transition-colors ${mode === 'login' ? 'bg-white text-[#1BD961] shadow' : 'text-slate-500'}`}
+ className={`pd-mode-tab flex-1 py-2.5 rounded-xl text-sm font-bold ${mode === 'login' ? 'pd-mode-tab-active' : 'pd-mode-tab-inactive'}`}
  >Log in</button>
  </div>
 
- <h1 className="font-display text-3xl font-extrabold text-slate-900">
+ <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
  {mode === 'login' ? 'Welcome back!' : 'Create your free account'}
  </h1>
- <p className="text-sm text-slate-500 mb-5">
+ <p className="text-sm text-slate-500 mt-1 mb-6">
  {mode === 'login' ? 'Great to see you again.' : 'Create your account — Indian accounts also verify a mobile number.'}
  </p>
 
- <Button onClick={google} disabled={googleBusy} variant="outline" className="w-full h-11 gap-2 border-slate-200 hover:bg-slate-50 hover:border-[#1BD961]/40 font-semibold" data-testid="google-signin">
+ <Button onClick={google} disabled={googleBusy} variant="outline" className="w-full h-12 gap-2 rounded-xl border-slate-200 bg-white hover:bg-slate-50 hover:border-[#1BD961]/60 hover:shadow-sm transition-[background-color,border-color,box-shadow] duration-200 font-semibold" data-testid="google-signin">
  <GoogleIcon /> Continue with Google
  </Button>
 
- <div className="flex items-center gap-2 my-4">
- <div className="flex-1 h-px bg-slate-100" />
- <span className="text-xs text-slate-400 uppercase tracking-widest">OR</span>
- <div className="flex-1 h-px bg-slate-100" />
+ <div className="flex items-center gap-3 my-5">
+ <div className="flex-1 h-px bg-slate-200/80" />
+ <span className="text-[10px] text-slate-400 uppercase tracking-[0.25em] font-semibold">OR</span>
+ <div className="flex-1 h-px bg-slate-200/80" />
  </div>
 
  {mode === 'register' ? (
@@ -276,7 +287,7 @@ export default function Login() {
  type="submit"
  disabled={busy}
  data-testid="email-submit"
- className="w-full h-11 pl-btn-gold font-extrabold text-slate-900 hover:brightness-105"
+ className="w-full h-12 pl-btn-gold font-extrabold text-slate-900 hover:brightness-105"
  >
  {busy ? 'Please wait…' : 'Log in →'}
  </Button>
@@ -288,7 +299,7 @@ export default function Login() {
  </Tabs>
  )}
 
- <p className="text-[11px] text-slate-400 text-center mt-5">
+ <p className="text-[11px] text-slate-400 text-center mt-6 leading-relaxed">
  By continuing you agree to our <Link to="/terms" className="underline hover:text-[#1BD961]">Terms</Link> and <Link to="/privacy" className="underline hover:text-[#1BD961]">Privacy Policy</Link>. You confirm you&apos;re 18 or older.
  </p>
  <p className="text-xs text-slate-400 text-center mt-3">

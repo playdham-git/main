@@ -14,6 +14,7 @@ import { Label } from '../components/ui/label';
 import { Button } from '../components/ui/button';
 import { useToast } from '../hooks/use-toast';
 import { authAPI } from '../lib/api';
+import '../styles/auth.css';
 import PrizeLeagueLogo from '../components/layout/PrizeLeagueLogo';
 import BackButton from '../components/BackButton';
 
@@ -134,7 +135,7 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-8rem)] bg-slate-50 flex items-center justify-center px-4 py-12">
+    <div className="pd-auth pd-auth-light min-h-[calc(100vh-8rem)] bg-slate-50/60 flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
         <Link
           to="/"
@@ -144,7 +145,7 @@ export default function ForgotPassword() {
           <PrizeLeagueLogo size={42} />
         </Link>
 
-        <div className="rounded-3xl border border-slate-100 bg-white shadow-xl p-6 md:p-8">
+        <div className="pd-auth-card rounded-3xl p-6 md:p-10">
           {step !== 'success' && (
             <div className="flex items-center gap-2 mb-6">
               {['phone', 'code', 'password'].map((name, index) => {
