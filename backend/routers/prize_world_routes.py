@@ -11,6 +11,7 @@ from pymongo.errors import DuplicateKeyError
 
 from auth import get_current_user, require_admin, require_verified_user
 from deps import get_db
+from services import pro_games
 from services.gameplay_integrity import assess_gameplay_integrity
 from services.gameplay_telemetry import client_gameplay_evidence
 from services.prize_worlds import (
@@ -336,7 +337,12 @@ async def start_session(world_id: str, payload: StartInput, request: Request):
     session_id = f"PW-{world_id.upper()}-{secrets.token_hex(16).upper()}"
     game_config = dict(row.get("game_config") or {})
     expected_taps = None
-    if row["game_id"] == "number_sequence":
+    pro_secret = None
+    if row["game_id"] in pro_games.GAMES:
+        # Different-but-equal: same admin parameters, fresh server seed per session; the solution never leaves the server.
+        pro_cfg, puzzle, pro_secret = pro_games.generate(row["game_id"], game_config)
+        game_config = {**pro_cfg, "puzzle": puzzle}
+    elif row["game_id"] == "number_sequence":
         target = int(game_config.get("target_number", 20))
         expected_taps = list(range(1, target + 1))
         game_config["count"] = target
@@ -344,7 +350,7 @@ async def start_session(world_id: str, payload: StartInput, request: Request):
         "session_id": session_id, "world_id": world_id,
         "championship_number": payload.championship_number, "level_key": level_key,
         "user_id": user["user_id"], "game_id": row["game_id"], "game_config": game_config,
-        "config_snapshot": deepcopy(row), "expected_taps": expected_taps,
+        "config_snapshot": deepcopy(row), "expected_taps": expected_taps, "pro_secret": pro_secret,
         "started_at": None, "status": "created", "created_at": now,
     }
     await db.prize_world_sessions.insert_one(dict(session))
@@ -398,6 +404,13 @@ async def submit_session(world_id: str, payload: SubmitInput, request: Request):
     server_elapsed_ms = max(0, int((now - started).total_seconds() * 1000))
     expected = session.get("expected_taps")
     exact_valid = expected is None or payload.taps == expected
+    pro_penalty, pro_detail = 0, None
+    if session.get("pro_secret"):
+        cfg = session["game_config"]
+        exact_valid, pro_penalty, pro_detail = pro_games.validate(session["game_id"], cfg, cfg["puzzle"], session["pro_secret"], payload.taps)
+        limit = cfg.get("time_limit_s")
+        if limit and server_elapsed_ms > int(limit) * 1000 + 1500:
+            exact_valid = False
     plausible = payload.duration_ms <= server_elapsed_ms + 1500 and server_elapsed_ms >= 100
     passed = bool(payload.solved and exact_valid and plausible)
     prior = await db.prize_world_scores.find(
@@ -408,19 +421,20 @@ async def submit_session(world_id: str, payload: SubmitInput, request: Request):
         game_type=session["game_id"], target_ms=max(server_elapsed_ms, 60_000),
         duration_ms=server_elapsed_ms, claimed_duration_ms=payload.duration_ms,
         solved=passed, prior_results=prior, telemetry=client_gameplay_evidence(request, payload.telemetry),
-        required_actions=len(expected) if expected else 1,
+        required_actions=len(expected) if expected else max(1, len(payload.taps)) if session.get("pro_secret") else 1,
     )
     if integrity["status"] != "clear":
         passed = False
     update = await db.prize_world_sessions.update_one(
         {"session_id": payload.session_id, "status": "playing"},
         {"$set": {"status": "submitted", "submitted_at": now, "duration_ms": server_elapsed_ms,
-                  "passed": passed, "integrity": integrity}},
+                  "passed": passed, "integrity": integrity, "pro_detail": pro_detail, "penalty_ms": pro_penalty}},
     )
     if update.modified_count != 1:
         raise HTTPException(409, "Session state changed; result was not saved")
     if not passed:
-        return {"passed": False, "duration_ms": server_elapsed_ms, "verified": False, "integrity_status": integrity["status"]}
+        return {"passed": False, "duration_ms": server_elapsed_ms, "verified": False, "integrity_status": integrity["status"], "detail": pro_detail}
+    server_elapsed_ms += pro_penalty  # ranked time includes mistake / extra-move penalties
 
     score_key = {"world_id": world_id, "championship_number": session["championship_number"],
                  "level_key": session["level_key"], "user_id": user["user_id"]}

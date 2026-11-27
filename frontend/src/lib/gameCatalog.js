@@ -2,6 +2,14 @@
 import { ARCADE_CATALOG } from './arcadeMeta';
 import { GAMES_V3_CATALOG } from '../components/games/premium/batch6';
 export const GAME_CATALOG = [
+  { id: 'pro_number_sequence', label: 'Number Sequence Pro', category: 'Pro Skill' },
+  { id: 'pro_hanoi', label: 'Tower of Hanoi Pro', category: 'Pro Skill' },
+  { id: 'pro_ball_sort', label: 'Ball Sort Pro', category: 'Pro Skill' },
+  { id: 'pro_water_sort', label: 'Water Sort Pro', category: 'Pro Skill' },
+  { id: 'pro_slider', label: 'Sliding Puzzle Pro', category: 'Pro Skill' },
+  { id: 'pro_memory_grid', label: 'Memory Grid Pro', category: 'Pro Skill' },
+  { id: 'pro_reaction', label: 'Reaction Pro', category: 'Pro Skill' },
+  { id: 'pro_maze', label: 'Maze Pro', category: 'Pro Skill' },
   { id: 'jigsaw_3x3', label: 'Image Jigsaw (3×3)', category: 'Puzzles' },
   { id: 'jigsaw_4x4', label: 'Image Jigsaw (4×4)', category: 'Puzzles' },
   { id: 'slider_puzzle', label: '15-Slider Puzzle', category: 'Puzzles' },

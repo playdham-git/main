@@ -262,6 +262,8 @@ from routers.prize_world_routes import (
 app.include_router(country_public_router)
 app.include_router(country_admin_router)
 app.include_router(auth_router)
+from routers.pro_game_routes import router as pro_game_router  # noqa: E402
+app.include_router(pro_game_router)
 app.include_router(push_router)
 app.include_router(winnings_router)
 app.include_router(winnings_admin_router)

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { prizeWorldsAPI } from '../../lib/api';
 import { useToast } from '../../hooks/use-toast';
+import { ProGameLevelEditor } from '../../components/admin/ProGameLevelEditor';
 
 export default function PrizeWorldAdmin() {
   const { toast } = useToast();
@@ -82,7 +83,8 @@ export default function PrizeWorldAdmin() {
         <div><h2 className="text-lg font-black">{world.name}</h2><p className="text-xs text-slate-500">Edit level prizes, winner counts, rank distributions, games, variations, difficulty, timings, funding and monthly leaderboards below.</p></div>
         <div className="flex gap-2"><button type="button" disabled={busy} onClick={save} className="rounded-xl bg-emerald-600 px-4 py-2 font-bold text-white disabled:opacity-50">Save settings</button><button type="button" disabled={busy || world.enabled} onClick={launch} className="rounded-xl bg-amber-500 px-4 py-2 font-bold text-white disabled:opacity-50">Launch preview</button><button type="button" disabled={busy} onClick={reset} className="rounded-xl bg-rose-600 px-4 py-2 font-bold text-white disabled:opacity-50">Reset this world</button></div>
       </div>
-      <label className="mb-2 block text-xs font-black uppercase tracking-wide text-slate-500">World configuration JSON</label>
+      <ProGameLevelEditor worldId={selected} config={(() => { try { return JSON.parse(text); } catch { return world; } })()} onApply={(next) => { setText(JSON.stringify(next, null, 2)); toast({ title: 'Level updated — press Save settings to keep it' }); }} />
+      <label className="mb-2 mt-4 block text-xs font-black uppercase tracking-wide text-slate-500">World configuration JSON</label>
       <textarea value={text} onChange={event => setText(event.target.value)} spellCheck={false} className="h-[650px] w-full rounded-xl border border-slate-300 bg-slate-950 p-4 font-mono text-xs text-emerald-100" />
       <div className="mt-3 rounded-lg bg-amber-50 p-3 text-xs text-amber-900"><b>Preview:</b> launch-all and preview launches bypass funding only for evaluation; reset removes that world’s preview records. Set <code>auto_approve_next</code> and a funded balance for normal championship automation.</div>
     </section>}

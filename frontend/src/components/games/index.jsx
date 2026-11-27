@@ -672,7 +672,10 @@ import { PremiumEmojiRiddle, PremiumJigsaw, PremiumNumberSequence, PremiumPatter
 import { PremiumColorMatch, PremiumOddOne, PremiumSimon, PremiumTrivia, PremiumWhack } from './premium/batch2';
 import { PremiumMathSprint, PremiumMemory, PremiumReaction, PremiumTargetTap, PremiumWordUnscramble } from './premium/batch1';
 
+import { ProGame, PRO_GAME_IDS } from './pro/ProGames';
+
 export const GAME_MAP = {
+  ...Object.fromEntries(PRO_GAME_IDS.map((id) => [id, (config, onComplete) => <ProGame gameId={id} config={config} onComplete={onComplete} />])),
   memory_match: (config, onComplete) => <PremiumMemory config={config} onComplete={onComplete} />,
   number_sequence: (config, onComplete) => <PremiumNumberSequence config={config} onComplete={onComplete} />,
   target_tap: (config, onComplete) => <PremiumTargetTap config={config} onComplete={onComplete} />,
