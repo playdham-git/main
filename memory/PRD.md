@@ -898,3 +898,9 @@ Root causes fixed:
 - Mini prize world removed; Free World renamed "Mini World" everywhere (₹500 +₹100). Prize Worlds: Mega (30 lv, flat ₹10,000), Ultra (10 lv, ₹500 +₹500), Legends (15 lv, ₹1,000 +₹1,000).
 - Sections scale with level count (frontend/src/world/prizeWorldLayout.js): same 280px node spacing, continuous road; per-world champion names; per-world 10 India 4K maps (assets/prize/{mega,ultra,legends}-N.jpg, stacked per section).
 - Fixed: every championship card showed the current championship prize. Tested iteration_79 (100%).
+
+## 2026-11 — World entrances, landmark badge, lighter maps
+- Each world (Mini/Mega/Ultra/Legends) has its own painted entrance (assets/entry, styles/worldEntry.css) with world name + tagline; zoom-in on Start Journey.
+- LandmarkBadge: "You are at <landmark>" for the map layer in view (prize worlds always; Mini only with india map theme).
+- Phones (<=768px) load centre-cropped -sm copies of every map/entrance (styles/mobileMaps.css, --pd-map-bg-sm); desktop keeps 4K.
+- Tested iteration_80 (heading visibility fixed after).
