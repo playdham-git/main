@@ -34,10 +34,10 @@ export default function Header() {
  const { pathname } = useLocation();
  const { user, logout } = useAuth();
 const minimalWorldHeader =
-   (pathname === '/login' || pathname.startsWith('/sign-in') || pathname.startsWith('/sign-up'));
+   pathname === '/login';
 
  const isLoginHeader =
-   (pathname === '/login' || pathname.startsWith('/sign-in') || pathname.startsWith('/sign-up'));
+   pathname === '/login';
 
  const isFreeWorldHeader =
    pathname === '/world';
@@ -153,7 +153,7 @@ const minimalWorldHeader =
        <>
         {!user ? (
          <Link
-          to="/sign-in"
+          to="/login"
           className="inline-flex items-center gap-2 rounded-full border border-[#FFD54A]/45 bg-[#FFD54A]/10 px-3 sm:px-4 py-2 text-[#FFD54A] transition hover:bg-[#FFD54A]/20"
           aria-label="Sign up"
           data-testid="world-header-signup"
@@ -247,7 +247,7 @@ const minimalWorldHeader =
  <>
  {/* Mobile-only Sign in icon */}
  <Link
- to="/sign-in"
+ to="/login"
  className={isFreeWorldHeader
   ? "hidden"
   : "sm:hidden p-2 rounded-lg hover:bg-white/5"
@@ -257,7 +257,7 @@ const minimalWorldHeader =
  >
  <User className="w-5 h-5 text-white/85" />
  </Link>
- <Link to="/sign-in" className={isFreeWorldHeader ? "hidden" : "hidden sm:inline-flex"} data-testid="header-signin">
+ <Link to="/login" className={isFreeWorldHeader ? "hidden" : "hidden sm:inline-flex"} data-testid="header-signin">
  <Button variant="ghost" size="sm" className="text-white/90 hover:text-white hover:bg-white/10">
  <User className="w-4 h-4 mr-1" /> Sign in
  </Button>
@@ -352,7 +352,7 @@ const minimalWorldHeader =
    >
      {!user ? (
        <Link
-         to="/sign-in"
+         to="/login"
          data-testid="free-world-signup"
          className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-2.5 py-1.5 text-white hover:bg-white/10 transition whitespace-nowrap"
          aria-label="Sign up"
@@ -496,7 +496,7 @@ const minimalWorldHeader =
  </>
   ) : (
  <div className="mt-6 space-y-3">
- <Link to="/sign-in" onClick={() => setOpen(false)}>
+ <Link to="/login" onClick={() => setOpen(false)}>
  <button className="w-full py-3 rounded-full border border-white/20 text-white font-bold">Sign in</button>
  </Link>
  </div>

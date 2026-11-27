@@ -109,10 +109,10 @@ export default function ReferAndEarnCard() {
                 )
               ) : (
                 <div className="mt-6 flex gap-3 flex-wrap">
-                  <Link to="/sign-up" data-testid="refer-signup">
+                  <Link to="/login?tab=signup" data-testid="refer-signup">
                     <button className="pl-btn-gold px-6 py-3 rounded-full font-extrabold">Sign up to get your code</button>
                   </Link>
-                  <Link to="/sign-in">
+                  <Link to="/login">
                     <button className="px-6 py-3 rounded-full border border-white/20 text-white font-bold hover:bg-white/10">Log in</button>
                   </Link>
                 </div>

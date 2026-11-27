@@ -5,7 +5,7 @@ import { signupChallengeAPI } from '../../lib/api';
 
 const SignupChallengeScreen = lazy(() => import('./SignupChallengeScreen'));
 const REF_KEY = 'pl_sc_ref';
-const HIDDEN = ['/admin', '/production', '/sign-in', '/sign-up', '/login', '/signup', '/register', '/auth', '/forgot-password', '/legal'];
+const HIDDEN = ['/admin', '/production', '/login', '/signup', '/register', '/auth', '/forgot-password', '/legal'];
 
 function useReferralCapture() {
   const { search } = useLocation();

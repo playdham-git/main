@@ -51,7 +51,7 @@ export default function MySupportTickets({ user, onBack, focusCaseId = null }) {
     } finally { setBusy(false); }
   };
 
-  if (!user) return <div className="pl-support-ticket-view"><button type="button" onClick={onBack} className="pl-support-back"><ArrowLeft size={14} />Support options</button><div className="pl-support-signed-out"><TicketCheck size={26} /><b>Sign in to view support tickets</b><p>Your tickets are private to your account. You can still talk to the AI assistant or create a guest ticket.</p><Link className="pl-support-submit px-4 py-2" to="/sign-in">Sign in</Link></div></div>;
+  if (!user) return <div className="pl-support-ticket-view"><button type="button" onClick={onBack} className="pl-support-back"><ArrowLeft size={14} />Support options</button><div className="pl-support-signed-out"><TicketCheck size={26} /><b>Sign in to view support tickets</b><p>Your tickets are private to your account. You can still talk to the AI assistant or create a guest ticket.</p><Link className="pl-support-submit px-4 py-2" to="/login">Sign in</Link></div></div>;
 
   return (
     <div className="pl-support-ticket-view" data-testid="support-my-tickets-view">

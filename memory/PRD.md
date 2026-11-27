@@ -887,3 +887,6 @@ Root causes fixed:
 - backend/auth.py get_current_user verifies Clerk tokens; users auto-provisioned/linked by verified email (users.clerk_user_id). ADMIN_EMAIL=adminplaydham@gmail.com becomes super_admin on first sign-in.
 - New users must finish DOB/terms/mobile OTP (Twilio Verify) before playing. Twilio keys NOT yet added -> SMS returns 503 friendly message; players cannot finish signup until keys are added.
 - Tested: iteration_78 (backend 100%, frontend 100%).
+
+## 2026-11 — Reverted to original Playdham sign-in
+- User asked to restore the previous signup page: Clerk removed fully; original /login (signup wizard, email/phone OTP, Google) and /admin/login restored. Admin password login verified.

@@ -194,11 +194,6 @@ async def diagnostics_find_authorized_db():
 
 
 app.include_router(api_router)
-try:  # launched as `backend.server` (the default)
-    from backend.clerk_auth import clerk_router, require_user  # noqa: F401
-except ModuleNotFoundError:  # launched from inside backend/ as `server`
-    from clerk_auth import clerk_router, require_user  # noqa: F401
-app.include_router(clerk_router)  # /api/clerk/config and /api/__clerk/*
 
 # Feature routers
 from routers.auth_routes import router as auth_router
@@ -476,7 +471,6 @@ async def _do_core_indexes():
         ('users',                 [('email', 1)],         {'unique': True}),
         ('users',                 [('public_id', 1)],     {'unique': True, 'partialFilterExpression': {'public_id': {'$type': 'string'}}, 'name': 'ux_users_public_id_str'}),
         ('users',                 [('user_id', 1)],       {'unique': True}),
-        ('users',                 [('clerk_user_id', 1)], {'unique': True, 'partialFilterExpression': {'clerk_user_id': {'$type': 'string'}}, 'name': 'ux_users_clerk_id'}),
         ('contests',              [('slug', 1)],          {'unique': True, 'sparse': True}),
         ('contests',              [('contest_id', 1)],    {'unique': True}),
         ('orders',                [('order_id', 1)],      {'unique': True}),

@@ -173,7 +173,7 @@ export default function GlobalSupportAssistant() {
   // Launcher only on the main Paid World / Free World screens and the signup page (an opened ticket view stays open).
   const path = location.pathname.replace(/\/+$/, '') || '/';
   const allowedHere = ['/', '/world', '/free-world'].includes(path) || (path === '/login' && signupMode);
-  if (!position || fullscreen || staffArea || user?.phone_verification_required || (!allowedHere && !open)) return null;
+  if (!position || fullscreen || staffArea || (!allowedHere && !open)) return null;
 
   return (
     <>

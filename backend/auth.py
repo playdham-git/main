@@ -67,36 +67,49 @@ async def exchange_emergent_session(session_id: str) -> Optional[dict]:
             return None
 
 
-def _request_token(request: Request) -> Optional[str]:
-    auth = request.headers.get('Authorization') or ''
-    if auth.lower().startswith('bearer '):
-        return auth.split(' ', 1)[1].strip() or None
-    return request.cookies.get('__session') or None
-
-
-async def user_from_token(token: Optional[str], db=None) -> Optional[dict]:
-    """Verify a Clerk session token and return the app user (created on first sign-in)."""
-    if not token or not os.environ.get('CLERK_SECRET_KEY'):
-        return None
-    from clerk_auth import verify_session_token
-    from server import db_ref
-    from routers.auth_routes import provision_clerk_user
-    _db = db or db_ref()
-    try:
-        claims = verify_session_token(token)
-    except HTTPException:
-        return None
-    clerk_id = claims['sub']
-    user = await _db.users.find_one({'clerk_user_id': clerk_id}, {'_id': 0, 'password_hash': 0})
-    return user or await provision_clerk_user(_db, clerk_id)
-
-
 async def get_current_user(request: Request, db=None):
-    """Resolve the signed-in Playdham user from the Clerk session token, or raise 401."""
-    user = await user_from_token(_request_token(request), db)
-    if not user:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='Not authenticated')
-    return user
+    """Resolve current user from either:
+       - Bearer <jwt> (email/password login)
+       - Cookie 'session_token' or Bearer <emergent_session_token> (Google)
+    Returns dict user document (with _id removed) or raises 401.
+    """
+    from server import db_ref  # circular-safe
+    _db = db or db_ref()
+
+    auth = request.headers.get('Authorization') or ''
+    token = None
+    if auth.lower().startswith('bearer '):
+        token = auth.split(' ', 1)[1].strip()
+    # cookie fallback (Emergent Google flow)
+    cookie_token = request.cookies.get('session_token')
+
+    # 1) Try JWT (email/password)
+    if token:
+        user_id = decode_jwt(token)
+        if user_id:
+            user = await _db.users.find_one({'user_id': user_id}, {'_id': 0, 'password_hash': 0})
+            if user:
+                return user
+
+    # 2) Try Emergent session_token (either bearer or cookie)
+    for t in [token, cookie_token]:
+        if not t:
+            continue
+        sess = await _db.user_sessions.find_one({'session_token': t}, {'_id': 0})
+        if not sess:
+            continue
+        expires_at = sess.get('expires_at')
+        if isinstance(expires_at, str):
+            expires_at = datetime.fromisoformat(expires_at)
+        if expires_at and expires_at.tzinfo is None:
+            expires_at = expires_at.replace(tzinfo=timezone.utc)
+        if expires_at and expires_at < datetime.now(timezone.utc):
+            continue
+        user = await _db.users.find_one({'user_id': sess['user_id']}, {'_id': 0, 'password_hash': 0})
+        if user:
+            return user
+
+    raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='Not authenticated')
 
 
 _STAFF_ROLES = ('admin', 'super_admin', 'operator', 'support')
@@ -119,7 +132,7 @@ def _as_utc(value) -> Optional[datetime]:
 def email_is_verified(user: dict) -> bool:
     """Email is verified by an email code, or because the user signed in with Google for that address."""
     return (user.get('email_verified') is True or _as_utc(user.get('email_verified_at')) is not None
-            or user.get('method') in ('google', 'clerk') or 'google' in (user.get('login_methods') or []))
+            or user.get('method') == 'google' or 'google' in (user.get('login_methods') or []))
 
 
 def phone_is_verified(user: dict) -> bool:
@@ -134,7 +147,7 @@ def phone_gate_blocks(user: dict) -> bool:
     if user.get('phone_otp_required') is False:
         return False
     # Google accounts must always verify; legacy email accounts stay exempt unless enforced.
-    if user.get('method') in ('google', 'clerk'):
+    if user.get('method') == 'google':
         return True
     if (os.environ.get('PHONE_GATE_ENFORCE_LEGACY') or '').lower() == 'true':
         return True

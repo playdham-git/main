@@ -24,9 +24,11 @@ const FAQ = lazy(() => import('./pages/FAQ'));
 const Home = lazy(() => import('./pages/Home'));
 const SpecialChallenge = lazy(() => import('./pages/SpecialChallenge'));
 const SpecialChallengeAdmin = lazy(() => import('./pages/admin/SpecialChallengeAdmin'));
+const Login = lazy(() => import('./pages/Login'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
 const MyAccount = lazy(() => import('./pages/MyAccount'));
-import { SignInPage, SignUpPage, LegacyAuthRedirect } from './pages/ClerkAuthPages';
-import ClerkAuthProvider from './components/auth/ClerkAuthProvider';
+import AuthCallback from './pages/AuthCallback';
+const AdminLogin = lazy(() => import('./pages/AdminLogin'));
 
 import AdminLayout from './components/admin/AdminLayout';
 const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
@@ -147,11 +149,23 @@ function GlobalPageNavigation() {
 
 
 function AppRouter() {
+  const location = useLocation();
 
   /*
    * Emergent Google OAuth can return with #session_id=...
    * Handle it before normal route rendering.
    */
+  if (
+    location.hash &&
+    location.hash.includes('session_id=')
+  ) {
+    return (
+      <>
+        <AuthCallback />
+        <GlobalPageNavigation />
+      </>
+    );
+  }
 
   return (
     <>
@@ -206,15 +220,12 @@ function AppRouter() {
 
         <Route
           path="/login"
-          element={<LegacyAuthRedirect />}
+          element={<Login />}
         />
-
-        <Route path="/sign-in/*" element={<SignInPage />} />
-        <Route path="/sign-up/*" element={<SignUpPage />} />
 
         <Route
           path="/forgot-password"
-          element={<LegacyAuthRedirect />}
+          element={<ForgotPassword />}
         />
 
 
@@ -353,7 +364,7 @@ function AppRouter() {
 
       <Route
         path="/admin/login"
-        element={<LegacyAuthRedirect />}
+        element={<AdminLogin />}
       />
 
       <Route
@@ -368,7 +379,7 @@ function AppRouter() {
 
       <Route
         path="/auth-callback"
-        element={<LegacyAuthRedirect />}
+        element={<AuthCallback />}
       />
 
 
@@ -548,9 +559,9 @@ function App() {
   return (
     <div className="App">
 
-      <BrowserRouter>
-        <ClerkAuthProvider>
-        <AuthProvider>
+      <AuthProvider>
+
+        <BrowserRouter>
 
           {/* Acquisition tracking */}
           <AcquisitionTracker />
@@ -596,9 +607,9 @@ function App() {
             closeButton
           />
 
-        </AuthProvider>
-        </ClerkAuthProvider>
-      </BrowserRouter>
+        </BrowserRouter>
+
+      </AuthProvider>
 
     </div>
   );

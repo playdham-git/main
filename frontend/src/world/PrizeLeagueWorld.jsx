@@ -205,7 +205,7 @@ export default function PrizeLeagueWorld() {
         if (!user) {
 
           if (level !== 1) {
-            navigate('/sign-in');
+            navigate('/login');
             return;
           }
 
@@ -215,7 +215,7 @@ export default function PrizeLeagueWorld() {
             ) === '1';
 
           if (guestAttemptUsed) {
-            navigate('/sign-in');
+            navigate('/login');
             return;
           }
 
@@ -297,7 +297,7 @@ export default function PrizeLeagueWorld() {
       async (event) => {
 
         if (!user) {
-          navigate('/sign-in');
+          navigate('/login');
           return;
         }
 

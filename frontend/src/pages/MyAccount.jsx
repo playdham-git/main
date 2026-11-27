@@ -92,7 +92,7 @@ export default function MyAccount() {
 
   useEffect(() => {
     if (loading) return undefined;
-    if (!user) { nav('/sign-in', { replace: true }); return undefined; }
+    if (!user) { nav('/login', { replace: true }); return undefined; }
     userAPI.me()
       .then(me => setProfile({
         name: me.name || '',

@@ -61,7 +61,7 @@ export default function AdminLayout() {
 
  useEffect(() => {
  if (loading) return;
- if (!user) nav('/sign-in', { replace: true });
+ if (!user) nav('/admin/login', { replace: true });
  else if (user.role === 'influencer') nav('/influencer', { replace: true });
  else if (!['admin', 'super_admin', 'operator', 'support'].includes(user.role)) nav('/', { replace: true });
  }, [user, loading, nav]);
@@ -99,7 +99,7 @@ export default function AdminLayout() {
  <div className="p-3 border-t border-white/10 space-y-1" onClick={onNav}>
  <button
  data-testid="admin-logout"
- onClick={async () => { await logout(); window.location.href = '/sign-in'; }}
+ onClick={async () => { await logout(); window.location.href = '/admin/login'; }}
  className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-rose-300 hover:bg-rose-500/10"
  ><LogOut className="w-4 h-4" /> Sign out</button>
  </div>

@@ -43,7 +43,7 @@ export default function InfluencerDashboard() {
   };
 
   useEffect(() => {
-    if (!loading && !user) navigate('/sign-in', { replace: true });
+    if (!loading && !user) navigate('/admin/login', { replace: true });
     else if (!loading && user?.role !== 'influencer') navigate('/', { replace: true });
   }, [loading, user, navigate]);
 
@@ -86,7 +86,7 @@ export default function InfluencerDashboard() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
           <div><p className="text-xs font-bold uppercase tracking-widest text-emerald-700">Playdham partner</p><h1 className="text-xl font-black">{report?.influencer?.display_name || user.name || 'Your dashboard'}</h1></div>
-          <div className="flex gap-2"><Button variant="outline" onClick={refresh} disabled={busy}><RefreshCw className="mr-2 h-4 w-4" /> Refresh</Button><Button variant="outline" onClick={async () => { await logout(); navigate('/sign-in', { replace: true }); }}>Sign out</Button></div>
+          <div className="flex gap-2"><Button variant="outline" onClick={refresh} disabled={busy}><RefreshCw className="mr-2 h-4 w-4" /> Refresh</Button><Button variant="outline" onClick={async () => { await logout(); navigate('/admin/login', { replace: true }); }}>Sign out</Button></div>
         </div>
       </header>
 
